@@ -32,6 +32,7 @@ import {
 import { getAgentById, agents, getRelatedAgents } from '../data/agents';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
+import { AgentSignalForm } from '../components/AgentSignalForm';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Zap, Network, Database, Radio, BookOpen, Shield, Globe, Scale,
@@ -186,6 +187,18 @@ const AgentDetail = () => {
                 </span>
                 <p className="text-white/80 italic">"{agent.oath}"</p>
               </div>
+
+              {/* Action Trigger */}
+              <div className="flex items-center gap-4">
+                <a
+                  href="#agent-signal-interface"
+                  data-cursor="pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-mostar-yellow-600 to-amber-600 hover:from-mostar-yellow-500 hover:to-amber-500 text-black font-cinzel font-semibold tracking-wider rounded-sm transition-all shadow-lg"
+                >
+                  <span>Transmit Signal to {agent.name}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
 
             {/* Right: Image */}
@@ -320,6 +333,13 @@ const AgentDetail = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Grid Telemetry Transmission Form Section */}
+      <section id="agent-signal-interface" className="section-padding bg-black/40 relative border-t border-b border-white/10">
+        <div className="container-custom max-w-4xl">
+          <AgentSignalForm agent={agent} />
         </div>
       </section>
 

@@ -14,6 +14,7 @@ import {
 import { getGuardianById, guardians, getRelatedGuardians } from '../data/guardians';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
+import { GuardianPetitionForm } from '../components/GuardianPetitionForm';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   sentinel: Shield,
@@ -177,6 +178,18 @@ const GuardianDetail = () => {
                 </span>
                 <p className="text-white/80">{guardian.manifestation}</p>
               </div>
+
+              {/* Petition CTA */}
+              <div className="flex items-center gap-4">
+                <a
+                  href="#guardian-petition-interface"
+                  data-cursor="pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-mostar-yellow-600 to-amber-600 hover:from-mostar-yellow-500 hover:to-amber-500 text-black font-cinzel font-semibold tracking-wider rounded-sm transition-all shadow-lg"
+                >
+                  <span>Petition Guardian {guardian.name}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -275,6 +288,13 @@ const GuardianDetail = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Covenant Petition & Ethical Audit Form Section */}
+      <section id="guardian-petition-interface" className="section-padding bg-black/40 relative border-t border-b border-white/10">
+        <div className="container-custom max-w-4xl">
+          <GuardianPetitionForm guardian={guardian} />
         </div>
       </section>
 

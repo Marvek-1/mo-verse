@@ -108,6 +108,8 @@ const Agents = () => {
               <Link
                 key={agent.id}
                 to={`/agent/${agent.id}`}
+                data-cursor="agent"
+                data-cursor-label={`AGENT // ${agent.name}`}
                 className={`group relative overflow-hidden rounded-sm border transition-all duration-500 hover:shadow-glow-yellow card-hover ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}

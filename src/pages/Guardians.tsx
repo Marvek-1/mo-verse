@@ -109,6 +109,8 @@ const Guardians = () => {
                 <Link
                   key={guardian.id}
                   to={`/guardian/${guardian.id}`}
+                  data-cursor="guardian"
+                  data-cursor-label={`GUARDIAN // ${guardian.name}`}
                   className={`group relative overflow-hidden rounded-sm border transition-all duration-500 hover:shadow-glow-yellow card-hover ${
                     isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                   }`}

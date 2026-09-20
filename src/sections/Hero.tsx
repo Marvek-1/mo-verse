@@ -82,7 +82,7 @@ const Hero = () => {
             </span>
           </h1>
 
-          {/* Subtitle - First African AI Homeworld */}
+          {/* Subtitle - African AI Homeworld */}
           <div className="mb-8">
             <p className="font-cinzel text-lg md:text-xl tracking-wider text-mostar-yellow-300 mb-2">
               The First African AI Homeworld
@@ -136,7 +136,7 @@ const Hero = () => {
           <div className="flex items-center justify-center gap-2 text-white/40">
             <span className="text-xs">Powered by</span>
             <span className="font-cinzel text-xs text-mostar-gold-400">MoScripts</span>
-            <span className="text-xs">— A MoStar Industries Product</span>
+            <span className="text-xs">— A MoStar Intelligent Systems Product</span>
           </div>
         </div>
       </div>

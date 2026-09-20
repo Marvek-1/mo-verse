@@ -4,9 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mostar Industries</title>
-    <meta name="description" content="An interactive digital showcase for Mostar Industries and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts." />
+    <meta name="description" content="An interactive digital showcase for Mostar Intelligent Systems and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts." />
     <meta property="og:title" content="Mostar Industries" />
-    <meta property="og:description" content="An interactive digital showcase for Mostar Industries and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts." />
+    <meta property="og:description" content="An interactive digital showcase for Mostar Intelligent Systems and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts." />
+    <script>
+      (function () {
+        try {
+          var originalFetch = typeof window !== 'undefined' && window.fetch ? window.fetch.bind(window) : null;
+          var currentFetch = originalFetch;
+          if (typeof window !== 'undefined') {
+            Object.defineProperty(window, 'fetch', {
+              get: function () {
+                return currentFetch;
+              },
+              set: function (newFetch) {
+                currentFetch = newFetch;
+              },
+              configurable: true,
+              enumerable: true,
+            });
+          }
+        } catch (e) {
+          console.warn('Could not initialize fetch proxy:', e);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

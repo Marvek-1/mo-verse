@@ -58,7 +58,10 @@ const Footer = () => {
                   Mostar
                 </span>
                 <span className="font-cinzel text-xs tracking-wider text-white/40">
-                  INDUSTRIES
+                  Intelligent
+                </span>
+                <span className="font-cinzel text-xs tracking-wider text-white/40">
+                  Systems
                 </span>
               </div>
             </a>
@@ -163,7 +166,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/40 text-sm">
-            {currentYear} Mostar Industries. All rights reserved.
+            {currentYear} Mostar Intelligent Systems. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">
