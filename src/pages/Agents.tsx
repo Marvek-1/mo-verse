@@ -5,9 +5,17 @@ import { agents } from '../data/agents';
 import Navigation from '../sections/Navigation';
 import Footer from '../sections/Footer';
 
+const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
+  id: i,
+  left: `${((i * 31 + 7) % 94) + 3}%`,
+  top: `${((i * 47 + 19) % 94) + 3}%`,
+  delay: `${(i * 0.3) % 5}s`,
+  duration: `${4 + (i * 0.4) % 4}s`,
+}));
+
 const Agents = () => {
   const [scrollY, setScrollY] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,7 +26,6 @@ const Agents = () => {
   }, []);
 
   useEffect(() => {
-    setIsVisible(true);
     window.scrollTo(0, 0);
   }, []);
 
@@ -40,15 +47,15 @@ const Agents = () => {
 
         {/* Animated particles */}
         <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          {[...Array(20)].map((_, i) => (
+          {PARTICLES.map((p) => (
             <div
-              key={i}
+              key={p.id}
               className="absolute w-1 h-1 bg-mostar-yellow-400/40 rounded-full animate-float"
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 6}s`,
-                animationDuration: `${4 + Math.random() * 4}s`,
+                left: p.left,
+                top: p.top,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
               }}
             />
           ))}

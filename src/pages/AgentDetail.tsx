@@ -39,12 +39,20 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Fingerprint, GitBranch, Lock, ShieldCheck, Link, Star, FileText, Users
 };
 
+const PARTICLES = Array.from({ length: 15 }, (_, i) => ({
+  id: i,
+  left: `${((i * 37 + 13) % 94) + 3}%`,
+  top: `${((i * 53 + 29) % 94) + 3}%`,
+  delay: `${(i * 0.4) % 5}s`,
+  duration: `${4 + (i * 0.5) % 4}s`,
+}));
+
 const AgentDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const agent = id ? getAgentById(id) : undefined;
   const [scrollY, setScrollY] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible] = useState(true);
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -56,7 +64,6 @@ const AgentDetail = () => {
   }, []);
 
   useEffect(() => {
-    setIsVisible(true);
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -100,15 +107,15 @@ const AgentDetail = () => {
 
         {/* Animated particles */}
         <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          {[...Array(15)].map((_, i) => (
+          {PARTICLES.map((p) => (
             <div
-              key={i}
+              key={p.id}
               className={`absolute w-1 h-1 rounded-full animate-float ${agent.color.replace('text-', 'bg-')}/40`}
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 6}s`,
-                animationDuration: `${4 + Math.random() * 4}s`,
+                left: p.left,
+                top: p.top,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
               }}
             />
           ))}

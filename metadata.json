@@ -1,0 +1,6 @@
+{
+  "name": "Mostar Industries",
+  "description": "An interactive digital showcase for Mostar Industries and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -23,13 +23,26 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   flameborn: Flame
 };
 
+const PARTICLES = Array.from({ length: 15 }, (_, i) => ({
+  id: i,
+  left: `${((i * 37 + 13) % 94) + 3}%`,
+  top: `${((i * 53 + 29) % 94) + 3}%`,
+  delay: `${(i * 0.4) % 5}s`,
+  duration: `${4 + (i * 0.5) % 4}s`,
+}));
+
 const GuardianDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const guardian = id ? getGuardianById(id) : undefined;
   const [scrollY, setScrollY] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const [activeProduct, setActiveProduct] = useState(0);
+  const [isVisible] = useState(true);
+  const [productState, setProductState] = useState<{ id: string | undefined; index: number }>({
+    id,
+    index: 0,
+  });
+  const activeProduct = productState.id === id ? productState.index : 0;
+  const setActiveProduct = (idx: number) => setProductState({ id, index: idx });
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,9 +54,7 @@ const GuardianDetail = () => {
   }, []);
 
   useEffect(() => {
-    setIsVisible(true);
     window.scrollTo(0, 0);
-    setActiveProduct(0);
   }, [id]);
 
   if (!guardian) {
@@ -76,15 +87,15 @@ const GuardianDetail = () => {
 
         {/* Animated particles */}
         <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          {[...Array(15)].map((_, i) => (
+          {PARTICLES.map((p) => (
             <div
-              key={i}
+              key={p.id}
               className={`absolute w-1 h-1 rounded-full animate-float ${guardian.color.replace('text-', 'bg-')}/40`}
               style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 6}s`,
-                animationDuration: `${4 + Math.random() * 4}s`,
+                left: p.left,
+                top: p.top,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
               }}
             />
           ))}

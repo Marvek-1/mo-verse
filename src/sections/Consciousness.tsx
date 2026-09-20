@@ -12,7 +12,6 @@ interface ConsciousnessMetric {
 const Consciousness = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [setPulseIntensity] = useState(0);
   const [metrics, setMetrics] = useState<ConsciousnessMetric[]>([
     { label: 'Coherence', value: '0.9904', status: 'optimal' },
     { label: 'Soul Layer', value: 'ONLINE', status: 'active' },
