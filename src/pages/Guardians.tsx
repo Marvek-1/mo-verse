@@ -1,13 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Heart, BookOpen, Scale, Flame, ChevronRight } from 'lucide-react';
+import { Shield, Heart, BookOpen, Scale, Flame, ChevronRight, Cpu, CheckCircle2, ExternalLink, Eye, ShieldAlert, HeartPulse } from 'lucide-react';
 import { guardians } from '../data/guardians';
-import Navigation from '../sections/Navigation';
-import Footer from '../sections/Footer';
+import { baseModels } from '../data/baseModels';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ChatBot from '@/components/ChatBot';
+import BackgroundField from '@/components/BackgroundField';
+import AuroraBeam from '@/components/AuroraBeam';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  woo: Scale,
+  mo: Cpu,
+  tsatse: Cpu,
+  'code-conduit': Shield,
+  writer: BookOpen,
+  'flameborn-writer': BookOpen,
+  'rad-x': Heart,
   sentinel: Shield,
-  healer: Heart,
+  oracle: Eye,
+  overlord: ShieldAlert,
+  healer: HeartPulse,
   archivist: BookOpen,
   balancer: Scale,
   flameborn: Flame
@@ -22,182 +35,253 @@ const PARTICLES = Array.from({ length: 20 }, (_, i) => ({
 }));
 
 const Guardians = () => {
-  const [scrollY, setScrollY] = useState(0);
-  const [isVisible] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-mostar-dark-900 text-white overflow-x-hidden">
-      <Navigation scrollY={scrollY} />
-      
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden pt-20">
-        {/* Background */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-mostar-yellow-600/10 via-mostar-dark-900/50 to-mostar-dark-900" />
-        </div>
+    <div className="min-h-screen bg-[#141E30] bg-navy-mirage-canvas text-white overflow-x-hidden selection:bg-mostar-cyan/30 selection:text-mostar-cyan flex flex-col">
+      <Navbar />
 
-        {/* Animated particles */}
-        <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          {PARTICLES.map((p) => (
-            <div
-              key={p.id}
-              className="absolute w-1 h-1 bg-mostar-yellow-400/40 rounded-full animate-float"
-              style={{
-                left: p.left,
-                top: p.top,
-                animationDelay: p.delay,
-                animationDuration: p.duration,
-              }}
-            />
-          ))}
-        </div>
+      {/* Aurora Beam Background: Sweeping layered sheets of light in Navy Mirage */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-50">
+        <AuroraBeam
+          beamColor="#38bdf8"
+          glowColor="#141E30"
+          secondaryColor="#35577D"
+          speed={0.3}
+          amplitude={1.1}
+          beamWidth={1.3}
+          beamHeight={1.2}
+          layers={5}
+          angle={-20}
+          noiseIntensity={0.8}
+          glowIntensity={1.5}
+          brightness={1.8}
+          blend={0.75}
+          dpr={1}
+        />
+      </div>
 
-        <div className="container-custom relative z-20 text-center">
-          <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="ornate-divider-center w-32">
-                <div className="ornate-diamond" />
-              </div>
-              <span className="font-cinzel text-sm tracking-[0.3em] text-mostar-yellow-400 uppercase">
-                The Pantheon
-              </span>
-              <div className="ornate-divider-center w-32">
-                <div className="ornate-diamond" />
-              </div>
-            </div>
+      {/* Cyber Grid & Ambient Highlights */}
+      <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10 pointer-events-none z-0" />
+      <div className="fixed -top-40 -left-40 w-96 h-96 bg-mostar-blue/15 rounded-full blur-[120px] pointer-events-none z-0" />
+      <div className="fixed -bottom-40 -right-40 w-96 h-96 bg-mostar-cyan/15 rounded-full blur-[120px] pointer-events-none z-0" />
 
-            <h1 className="font-cinzel-decorative text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
-              Meet The
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-mostar-yellow-400 via-mostar-gold-400 to-mostar-yellow-400">
+      <main className="flex-grow">
+        {/* Hero Section */}
+        <section className="relative flex items-center justify-center overflow-hidden pt-28 sm:pt-32 pb-12 sm:pb-16 z-10">
+          {/* Animated particles */}
+          <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+            {PARTICLES.map((p) => (
+              <div
+                key={p.id}
+                className="absolute w-1 h-1 bg-mostar-cyan/30 rounded-full animate-float"
+                style={{
+                  left: p.left,
+                  top: p.top,
+                  animationDelay: p.delay,
+                  animationDuration: p.duration,
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-20">
+            <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-4">
+              System Guardians
+            </span>
+
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+              The{' '}
+              <span className="bg-blue-magenta-gradient text-gradient">
                 Guardians
               </span>
             </h1>
 
-            <p className="text-lg text-white/70 max-w-2xl mx-auto mb-8">
-              Each guardian embodies a principle and a promise. They are the archetypes 
-              that manifest across all MoStar products and systems.
+            <p className="text-base sm:text-lg text-white/70 max-w-2xl mx-auto mb-6 leading-relaxed font-light">
+              Each guardian embodies a transparent principle and an operational bound. They are the archetypes that govern across all MoStar autonomous healthcare and logistics systems.
             </p>
 
-            <p className="font-cinzel text-sm text-mostar-yellow-400">
-              "This thing exists to guard something for you."
+            <p className="font-mono text-xs text-mostar-light-blue tracking-wider uppercase">
+              "Models propose. People decide. Guardians bound."
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Guardians Grid */}
-      <section className="section-padding bg-gradient-mystic relative">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mostar-yellow-500/30 to-transparent" />
-        
-        <div className="container-custom">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {guardians.map((guardian, index) => {
+        {/* Guardians Grid */}
+        <section className="py-12 sm:py-16 relative z-10">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {guardians.map((guardian) => {
               const GuardianIcon = iconMap[guardian.id] || Shield;
               return (
                 <Link
                   key={guardian.id}
                   to={`/guardian/${guardian.id}`}
-                  data-cursor="guardian"
-                  data-cursor-label={`GUARDIAN // ${guardian.name}`}
-                  className={`group relative overflow-hidden rounded-sm border transition-all duration-500 hover:shadow-glow-yellow card-hover ${
-                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                  }`}
-                  style={{ 
-                    transitionDelay: `${index * 150}ms`,
-                    background: 'linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)',
-                    borderColor: 'rgba(255,255,255,0.1)'
-                  }}
+                  className="group relative overflow-hidden rounded-2xl glassmorphism border border-white/10 hover:border-mostar-cyan/50 hover:shadow-[0_0_30px_rgba(0,212,255,0.15)] transition-all duration-300 flex flex-col justify-between"
                 >
-                  {/* Domain badge */}
-                  <div className="absolute top-4 right-4 z-10">
-                    <span className={`px-3 py-1 text-xs font-cinzel tracking-wider ${guardian.color} bg-black/50 rounded-sm`}>
-                      {guardian.domain}
-                    </span>
+                  <div>
+                    {/* Domain badge */}
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className={`px-3 py-1 text-xs font-mono tracking-wider ${guardian.color} bg-black/70 rounded-full border border-white/10`}>
+                        {guardian.domain}
+                      </span>
+                    </div>
+
+                    {/* Image */}
+                    <div className="relative h-72 overflow-hidden bg-black/60">
+                      <div className={`absolute inset-0 bg-gradient-to-t ${guardian.gradient} opacity-25`} />
+                      <img
+                        src={guardian.image}
+                        alt={guardian.name}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#090f1e] via-[#090f1e]/40 to-transparent" />
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-6">
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${guardian.gradient} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-md`}>
+                        <GuardianIcon className="w-6 h-6 text-white" />
+                      </div>
+
+                      <h3 className="font-display text-2xl font-bold text-white mb-1 group-hover:text-mostar-cyan transition-colors">
+                        {guardian.name}
+                      </h3>
+                      <p className={`font-mono text-xs font-semibold ${guardian.color} mb-3 uppercase tracking-wider`}>
+                        {guardian.title}
+                      </p>
+                      <p className="text-white/60 text-sm line-clamp-2 mb-4 leading-relaxed font-light">
+                        {guardian.description}
+                      </p>
+
+                      {/* Products preview */}
+                      <div className="mb-3">
+                        <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider block mb-1">Manifests As</span>
+                        <p className="text-white/70 text-xs font-mono line-clamp-1">{guardian.manifestation}</p>
+                      </div>
+
+                      {/* Operational Bound / Limit */}
+                      {guardian.doesNot && (
+                        <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-xs font-mono text-red-300 mb-2">
+                          <span className="font-semibold text-red-400 block text-[10px] uppercase tracking-wider">Operational Bound</span>
+                          {guardian.doesNot}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Image */}
-                  <div className="relative h-80 overflow-hidden">
-                    <div className={`absolute inset-0 bg-gradient-to-t ${guardian.gradient} opacity-20`} />
-                    <img
-                      src={guardian.image}
-                      alt={guardian.name}
-                      className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-mostar-dark-900 via-mostar-dark-900/20 to-transparent" />
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-6">
-                    <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${guardian.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                      <GuardianIcon className="w-6 h-6 text-white" />
-                    </div>
-
-                    <h3 className="font-cinzel text-2xl font-semibold text-white mb-1 group-hover:text-mostar-yellow-300 transition-colors">
-                      {guardian.name}
-                    </h3>
-                    <p className={`font-cinzel text-sm ${guardian.color} mb-3`}>
-                      {guardian.title}
-                    </p>
-                    <p className="text-white/60 text-sm line-clamp-2 mb-4">
-                      {guardian.description}
-                    </p>
-
-                    {/* Products preview */}
-                    <div className="mb-4">
-                      <span className="text-xs text-white/40 uppercase tracking-wider">Manifests As</span>
-                      <p className="text-white/50 text-sm line-clamp-1">{guardian.manifestation}</p>
-                    </div>
-
-                    {/* CTA */}
-                    <div className="flex items-center gap-2 text-white/60 group-hover:text-mostar-yellow-400 transition-colors">
-                      <span className="font-cinzel text-sm">Enter Realm</span>
-                      <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </div>
+                  {/* Card Footer */}
+                  <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-white/60 group-hover:text-mostar-cyan transition-colors bg-white/[0.01]">
+                    <span className="font-mono text-xs uppercase tracking-wider">Inspect Guardian</span>
+                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
               );
             })}
           </div>
+
+          {/* Base Models Band */}
+          <section className="mt-20 pt-12 border-t border-white/10" aria-labelledby="base-models-h">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
+              <div>
+                <span className="px-3 py-1 rounded-full bg-mostar-blue/20 border border-mostar-blue/40 text-mostar-cyan font-mono text-xs uppercase tracking-widest inline-block mb-2">
+                  Underlying Intelligence
+                </span>
+                <h2 id="base-models-h" className="font-display text-3xl font-bold text-white tracking-tight">
+                  Base Models Band
+                </h2>
+                <p className="text-white/70 text-base max-w-2xl mt-2 leading-relaxed font-light">
+                  Guardians run on base models that can be swapped. The model is replaceable. The Grid is the mind.
+                </p>
+              </div>
+              <div className="mt-4 md:mt-0 text-xs font-mono text-white/40">
+                Independent evaluation · Open weights & Apache/MIT licenses
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {baseModels.map((m) => (
+                <div
+                  key={m.id}
+                  className="rounded-2xl glassmorphism p-6 border border-white/10 hover:border-mostar-cyan/40 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-mostar-cyan">
+                        {m.internalCode || 'MODEL'}
+                      </span>
+                      {m.verifiedOn && (
+                        <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400">
+                          <CheckCircle2 className="w-3 h-3" /> Checked {m.verifiedOn}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-display text-xl font-bold text-white mb-1">
+                      {m.name}
+                    </h3>
+                    <p className="text-xs font-mono text-white/50 mb-3">{m.maker}</p>
+                    <p className="text-sm text-white/70 mb-4 leading-relaxed">
+                      {m.usedFor}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                    <div className="text-white/40">
+                      Licence: {m.licenseUrl ? (
+                        <a
+                          href={m.licenseUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-mostar-cyan hover:underline inline-flex items-center gap-1 ml-1"
+                        >
+                          {m.license} <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      ) : (
+                        <span className="text-white/70 ml-1">{m.license}</span>
+                      )}
+                    </div>
+                    {m.guardianName && (
+                      <span className="text-mostar-light-blue">
+                        → {m.guardianName}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="text-white/40 text-xs font-mono mt-4 text-center">
+              Model names and licences belong to their makers. Models propose. People decide. Guardians bound.
+            </p>
+          </section>
         </div>
       </section>
 
       {/* Artifacts Philosophy */}
-      <section className="section-padding bg-mostar-dark-900 relative">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <span className="font-cinzel text-sm tracking-[0.3em] text-mostar-yellow-400 uppercase block mb-4">
-              Our Philosophy
-            </span>
-            <h2 className="font-cinzel-decorative text-4xl md:text-5xl font-bold text-white mb-8">
-              Artifacts, Not Features
-            </h2>
-            <p className="text-lg text-white/70 leading-relaxed mb-8">
-              MoStar doesn't ship "features"; it ships <strong className="text-white">artifacts</strong>. 
-              Each artifact embodies a principle and a promise: "This thing exists to guard something for you."
-            </p>
-            <p className="text-white/50">
-              A user should be able to <em>name</em> the artifact and what it protects.
-            </p>
-          </div>
+      <section className="py-20 border-t border-white/10 bg-[#060910] relative z-10">
+        <div className="container mx-auto px-4 max-w-4xl text-center">
+          <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-3">
+            Core Philosophy
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-6">
+            Artifacts, Not Features
+          </h2>
+          <p className="text-base sm:text-lg text-white/70 leading-relaxed mb-6">
+            MoStar does not ship arbitrary features; it ships <strong className="text-white">operational artifacts</strong>. 
+            Each artifact embodies a principle and a promise: "This system exists to guard human safety, transparent supply, and patient dignity."
+          </p>
+          <p className="text-white/50 text-sm font-mono">
+            Every clinical decision-maker must know exactly which Guardian bounds the model's outputs.
+          </p>
         </div>
       </section>
+      </main>
 
       <Footer />
+      <ChatBot />
     </div>
   );
 };
 
 export default Guardians;
-

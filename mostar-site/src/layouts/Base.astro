@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { PREVIEW, LAUNCHED } from '../lib/gate';
+import { navItems } from '../lib/nav';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+const path = Astro.url.pathname;
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+const robots = LAUNCHED && !PREVIEW && !noindex ? 'index, follow' : 'noindex, nofollow';
+const nav = navItems();
+const isCurrent = (href: string) => path.startsWith(href);
+const year = new Date().getFullYear();
+const legal = [
+  ['Privacy', site.legal.privacy],
+  ['Terms', site.legal.terms],
+  ['Accessibility', site.legal.accessibility],
+  ['Security contact', site.legal.security],
+].filter(([, url]) => url) as [string, string][];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#fbf8f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10151f" media="(prefers-color-scheme: dark)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('mostar.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    {PREVIEW && <div class="preview-bar" role="note">Preview build. Unapproved content is shown and tagged. Do not publish this build.</div>}
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/"><span class="mark" aria-hidden="true">M</span><span class="brand-name">MoStar <span>Intelligent Systems</span></span></a>
+        {nav.length > 0 && (
+          <nav class="nav" aria-label="Primary">
+            {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+        )}
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Dark theme" aria-pressed="false" style={nav.length === 0 ? 'margin-left:auto' : undefined}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot">
+          <div><h2>{site.name}</h2><p>{site.description}</p></div>
+          {nav.length > 0 && (
+            <div><h2>Read</h2><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></div>
+          )}
+          {legal.length > 0 && (
+            <div><h2>Legal</h2><ul>{legal.map(([label, url]) => <li><a href={url}>{label}</a></li>)}</ul></div>
+          )}
+          {site.contactEmail && (
+            <div><h2>Contact</h2><ul><li><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li></ul></div>
+          )}
+        </div>
+        <p class="legal">© {year} {site.legalName}.</p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

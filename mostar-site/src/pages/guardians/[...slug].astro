@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import guardians from '../../data/guardians.json';
+import baseModels from '../../data/baseModels.json';
+import { isVisible, isApproved, isPreviewOnly, fmtDate } from '../../lib/gate';
+
+export function getStaticPaths() {
+  const items = guardians.filter(isVisible);
+  if (items.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { kind: 'index', id: '' } },
+    ...items.map((g) => ({ params: { slug: g.id }, props: { kind: 'profile', id: g.id } })),
+  ];
+}
+
+const { kind, id } = Astro.props;
+const items = guardians.filter(isVisible);
+const guardian = kind === 'profile' ? items.find((g) => g.id === id) : undefined;
+// A base model shows only when it is approved, or in a preview build.
+const shownModels = baseModels.filter((m) => isVisible(m) && (isApproved(m) ? Boolean(m.verifiedOn && m.license) : true));
+const modelFor = (g: { baseModelId: string | null }) => shownModels.find((m) => m.id === g.baseModelId);
+---
+{guardian ? (
+  <Base title={guardian.name} description={guardian.summary}>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guardians/">Guardians</a></li><li aria-current="page">{guardian.name}</li></ol></nav>
+        <p class="kicker">{guardian.role}</p>
+        <h1>{guardian.name}{isPreviewOnly(guardian) && <span class="preview-tag">Preview: not approved</span>}</h1>
+        <p class="lede">{guardian.summary}</p>
+        <ul class="chips" style="margin-top:16px"><li class="chip chip--status" data-status={guardian.status}>Status: {guardian.status}, {fmtDate(guardian.statusAsOf)}</li></ul>
+      </div>
+      <div class="page-body prose">
+        <dl class="kv">
+          <dt>Role</dt><dd>{guardian.role}</dd>
+          <dt>Limit</dt><dd>{guardian.doesNot}</dd>
+          {guardian.traits.length > 0 && (<><dt>Character</dt><dd>{guardian.traits.join(', ')}</dd></>)}
+          {modelFor(guardian) && (<><dt>Base model</dt><dd>{modelFor(guardian)?.name}. The model can be swapped.</dd></>)}
+          {guardian.evidenceUrl && (<><dt>How to check</dt><dd><a href={guardian.evidenceUrl}>See how to check {guardian.name}</a></dd></>)}
+        </dl>
+      </div>
+    </main>
+  </Base>
+) : (
+  <Base title="The Guardians" description="Each Guardian has a role and a limit. They read, weigh, carry out and record. People decide.">
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>The Guardians</h1>
+        <p class="lede">Each Guardian has a role and a limit. They read, weigh, carry out and record. People decide.</p>
+      </div>
+      <div class="page-body">
+        <ul class="cards">
+          {items.map((g) => (
+            <li class="tile">
+              <div class="top"><span class="eyebrow">{g.role}</span><span class="chip chip--status" data-status={g.status}>{g.status}</span></div>
+              <h2><a href={`/guardians/${g.id}/`}>{g.name}</a>{isPreviewOnly(g) && <span class="preview-tag">Preview</span>}</h2>
+              <p>{g.summary}</p>
+              <p class="meta-line">Limit: {g.doesNot}</p>
+            </li>
+          ))}
+        </ul>
+
+        {shownModels.length > 0 && (
+          <section style="margin-top:56px" aria-labelledby="base-models-h">
+            <h2 id="base-models-h" style="font:700 1.5rem var(--sans);margin:0 0 8px">Base models</h2>
+            <p class="lede" style="margin:0 0 24px;color:var(--muted);font:1.125rem/1.6 var(--serif);max-width:62ch">Guardians run on base models that can be swapped. The model is replaceable. The Grid is the mind.</p>
+            <ul class="cards">
+              {shownModels.map((m) => (
+                <li class="tile">
+                  <h3>{m.name}{isPreviewOnly(m) && <span class="preview-tag">Preview</span>}</h3>
+                  <p>{m.maker}</p>
+                  <p>Used for {m.usedFor.toLowerCase()}</p>
+                  {m.license && <p class="meta-line">Licence: {m.licenseUrl ? <a href={m.licenseUrl} rel="noopener noreferrer">{m.license}</a> : m.license}</p>}
+                  {m.verifiedOn && <p class="meta-line">Checked {fmtDate(m.verifiedOn)}</p>}
+                </li>
+              ))}
+            </ul>
+            <p class="small" style="margin-top:12px">Model names and licences belong to their makers.</p>
+          </section>
+        )}
+      </div>
+    </main>
+  </Base>
+)}

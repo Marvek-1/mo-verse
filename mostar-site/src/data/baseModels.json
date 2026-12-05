@@ -1,0 +1,5 @@
+[
+  { "id": "dcx0", "internalCode": "DCX0", "name": "phi-4", "maker": "Microsoft", "usedFor": "Analysis", "license": null, "licenseUrl": null, "verifiedOn": null, "public": false, "approvedBy": null },
+  { "id": "dcx1", "internalCode": "DCX1", "name": "qwen2.5", "maker": "Alibaba Cloud (Qwen)", "usedFor": "Judgement support", "license": null, "licenseUrl": null, "verifiedOn": null, "public": false, "approvedBy": null },
+  { "id": "dcx2", "internalCode": "DCX2", "name": "mistral", "maker": "Mistral AI", "usedFor": "Execution support", "license": null, "licenseUrl": null, "verifiedOn": null, "public": false, "approvedBy": null }
+]

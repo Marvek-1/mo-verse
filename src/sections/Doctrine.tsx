@@ -186,7 +186,7 @@ const Doctrine = () => {
 
             <blockquote className="relative z-10 py-8">
               <p className="font-cinzel text-xl md:text-2xl text-white/90 leading-relaxed mb-6">
-                Mostar Industries is a myth-tech civilization that builds intelligent guardians for human life.
+                MoStar Intelligent Systems is a myth-tech civilization that builds intelligent guardians for human life.
                 We turn ancient African wisdom into AI systems that protect health, preserve knowledge, and keep people in balance.
               </p>
               <div className="flex items-center justify-center gap-4">

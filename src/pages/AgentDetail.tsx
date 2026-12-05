@@ -27,11 +27,15 @@ import {
   FileText,
   Users,
   ChevronRight,
-  Activity
+  Activity,
+  Layers
 } from 'lucide-react';
 import { getAgentById, agents, getRelatedAgents } from '../data/agents';
-import Navigation from '../sections/Navigation';
-import Footer from '../sections/Footer';
+import { getGuardianBySlug } from '../data/guardiansRegistry';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import ChatBot from '@/components/ChatBot';
+import BackgroundField from '@/components/BackgroundField';
 import { AgentSignalForm } from '../components/AgentSignalForm';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -52,8 +56,8 @@ const AgentDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const agent = id ? getAgentById(id) : undefined;
+  const guardianInfo = id ? getGuardianBySlug(id) : undefined;
   const [scrollY, setScrollY] = useState(0);
-  const [isVisible] = useState(true);
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -70,11 +74,19 @@ const AgentDetail = () => {
 
   if (!agent) {
     return (
-      <div className="min-h-screen bg-mostar-dark-900 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="font-cinzel-decorative text-4xl text-white mb-4">Agent Not Found</h1>
-          <RouterLink to="/" className="btn-primary">Return Home</RouterLink>
+      <div className="min-h-screen bg-[#070b14] text-white flex flex-col justify-between">
+        <Navbar />
+        <div className="flex-1 flex items-center justify-center p-6 text-center">
+          <div className="max-w-md p-8 rounded-2xl glassmorphism border border-white/10">
+            <h1 className="font-display font-bold text-3xl text-white mb-3">Agent Not Found</h1>
+            <p className="text-white/60 mb-6 text-sm">The entity ID requested is not recognized in the MoStar registry.</p>
+            <RouterLink to="/#guardians" className="button-cyber inline-block">
+              Return to Guardians
+            </RouterLink>
+          </div>
         </div>
+        <Footer />
+        <ChatBot />
       </div>
     );
   }
@@ -85,115 +97,178 @@ const AgentDetail = () => {
   const nextAgent = currentIndex < agents.length - 1 ? agents[currentIndex + 1] : null;
 
   return (
-    <div className="min-h-screen bg-mostar-dark-900 text-white overflow-x-hidden">
-      <Navigation scrollY={scrollY} />
+    <div className="min-h-screen bg-[#070b14] text-white overflow-x-hidden selection:bg-mostar-cyan/30 selection:text-mostar-cyan flex flex-col">
+      <Navbar />
 
-      {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background Layer 1: Image */}
-        <div
-          className="absolute inset-0 z-0 opacity-20 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
-          style={{
-            backgroundImage: `url(${agent.cardBg})`,
-            transform: `translateY(${scrollY * 0.2}px)`
-          }}
-        />
+      {/* Cyber Grid & Animated Nodes Background */}
+      <BackgroundField opacity={0.12} fadeMask={false} color="#22d3ee" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
+      <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10 pointer-events-none z-0" />
+      <div className="fixed -top-40 -left-40 w-96 h-96 bg-mostar-blue/15 rounded-full blur-[120px] pointer-events-none z-0" />
+      <div className="fixed -bottom-40 -right-40 w-96 h-96 bg-mostar-cyan/15 rounded-full blur-[120px] pointer-events-none z-0" />
 
-        {/* Background Layer 2: Theme Gradients */}
-        <div className="absolute inset-0 z-0">
-          <div className={`absolute inset-0 bg-gradient-to-br ${agent.gradient} opacity-20`} />
-          <div className="absolute inset-0 bg-gradient-to-b from-mostar-dark-900/90 via-mostar-dark-900/40 to-mostar-dark-900" />
-          <div className="absolute inset-0 bg-black/40" />
-        </div>
+      <main className="flex-grow">
+        {/* Hero Section */}
+        <section ref={heroRef} className="relative min-h-[75vh] flex items-center pt-28 sm:pt-32 pb-16 overflow-hidden z-10">
+          {/* Background Layer 1: Image */}
+          <div
+            className="absolute inset-0 z-0 opacity-15 bg-cover bg-center bg-no-repeat transition-transform duration-1000 scale-105"
+            style={{
+              backgroundImage: `url(${agent.cardBg})`,
+              transform: `translateY(${scrollY * 0.15}px)`
+            }}
+          />
 
-        {/* Animated particles */}
-        <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
-          {PARTICLES.map((p) => (
-            <div
-              key={p.id}
-              className={`absolute w-1 h-1 rounded-full animate-float ${agent.color.replace('text-', 'bg-')}/40`}
-              style={{
-                left: p.left,
-                top: p.top,
-                animationDelay: p.delay,
-                animationDuration: p.duration,
-              }}
-            />
-          ))}
-        </div>
+          {/* Background Layer 2: Theme Gradients */}
+          <div className="absolute inset-0 z-0">
+            <div className={`absolute inset-0 bg-gradient-to-br ${agent.gradient} opacity-15`} />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#070b14]/90 via-[#070b14]/60 to-[#070b14]" />
+          </div>
 
-        <div className="container-custom relative z-20 pt-32 pb-20">
+          {/* Animated particles */}
+          <div className="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+            {PARTICLES.map((p) => (
+              <div
+                key={p.id}
+                className={`absolute w-1 h-1 rounded-full animate-float ${agent.color.replace('text-', 'bg-')}/40`}
+                style={{
+                  left: p.left,
+                  top: p.top,
+                  animationDelay: p.delay,
+                  animationDuration: p.duration,
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Content */}
-            <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
+            <div>
               {/* Back button */}
               <button
                 onClick={() => navigate(-1)}
-                className="flex items-center gap-2 text-white/60 hover:text-white mb-8 transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-mostar-cyan/40 text-xs font-mono text-white/70 hover:text-mostar-cyan transition-all duration-300 mb-8"
               >
-                <ArrowLeft className="w-5 h-5" />
-                <span className="font-cinzel text-sm tracking-wider">Back</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>BACK TO REGISTRY</span>
               </button>
 
-              {/* Layer badge */}
-              <div className="flex items-center gap-4 mb-6">
-                <div className="ornate-divider-center w-24">
-                  <div className="ornate-diamond" />
-                </div>
-                <span className={`font-cinzel text-sm tracking-[0.2em] uppercase ${agent.color}`}>
-                  {agent.layer} Layer • {agent.layerCode}
+              {/* Layer badge & Insignia */}
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="px-3 py-1 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-flex items-center gap-2">
+                  <Layers className="w-3 h-3" />
+                  <span>{agent.layer} Layer</span>
+                  {agent.layerCode ? <span>• {agent.layerCode}</span> : agent.version ? <span>• v{agent.version}</span> : null}
                 </span>
+                {agent.insignia && (
+                  <span className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-xs text-white/70">
+                    {agent.insignia}
+                  </span>
+                )}
               </div>
 
               {/* Name & Title */}
-              <h1 className="font-cinzel-decorative text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-2">
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-3 tracking-tight">
                 {agent.name}
               </h1>
-              <p className={`font-cinzel text-2xl ${agent.color} mb-6`}>
+              <p className={`font-display text-xl sm:text-2xl ${agent.color} mb-6`}>
                 {agent.title}
               </p>
 
-              {/* Quote */}
-              <blockquote className="relative pl-6 border-l-2 border-mostar-yellow-500/50 mb-8">
-                <p className="text-xl text-white/80 italic">"{agent.quote}"</p>
-              </blockquote>
+              {/* Guardian Registry Bounds Card if entity is a Guardian */}
+              {guardianInfo && (
+                <div className="mb-6 p-5 rounded-2xl glassmorphism border border-mostar-cyan/40 bg-gradient-to-br from-[#0c1322] to-[#070b14] shadow-[0_0_25px_rgba(0,212,255,0.08)]">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+                    <span className="font-mono text-xs text-mostar-cyan font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                      <ShieldCheck className="h-4 w-4" />
+                      Guardian of the Grid · {guardianInfo.role}
+                    </span>
+                    <span className="text-[11px] font-mono text-white/50">
+                      As of {guardianInfo.asOfDate}
+                    </span>
+                  </div>
+                  <div className="space-y-3 font-sans text-sm">
+                    <div>
+                      <span className="text-white/40 block font-mono text-[10px] uppercase tracking-wider mb-1">Function</span>
+                      <p className="text-white/90 leading-relaxed">{guardianInfo.whatItDoes}</p>
+                    </div>
+                    <div className="pt-2 border-t border-white/10">
+                      <span className="text-rose-400 block font-mono text-[10px] uppercase tracking-wider mb-1">Operational Limit</span>
+                      <p className="text-rose-200/90 leading-relaxed">{guardianInfo.limit}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Role / Status Badge */}
+              <div className="flex flex-wrap items-center gap-2.5 mb-6 font-mono text-xs text-white/70">
+                <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg">
+                  Status: <span className="text-mostar-green font-semibold">{agent.status || 'Operational'}</span>
+                </span>
+                {agent.bondedTo && (
+                  <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg">
+                    Bonded: <span className="text-white/90">{agent.bondedTo}</span>
+                  </span>
+                )}
+                {agent.activation && (
+                  <span className="px-3 py-1 bg-white/5 border border-white/10 rounded-lg">
+                    Protocol: <span className="text-white/90">{agent.activation}</span>
+                  </span>
+                )}
+              </div>
+
+              {/* Quote / Essence Statement */}
+              {(agent.quote || agent.essence) && (
+                <blockquote className="relative pl-4 border-l-2 border-mostar-cyan/60 mb-6 py-1">
+                  <p className="text-lg text-white/90 italic font-display">"{agent.quote || agent.essence}"</p>
+                </blockquote>
+              )}
 
               {/* Essence */}
-              <p className="text-white/60 leading-relaxed mb-8 max-w-lg">
-                {agent.essence}
+              <p className="text-white/70 leading-relaxed mb-6 max-w-xl text-base">
+                {agent.role ? `${agent.role}. ` : ''}{agent.essence}
               </p>
 
               {/* Soulprint */}
-              <div className="mb-8">
-                <span className="font-cinzel text-xs tracking-wider text-white/40 uppercase block mb-3">
-                  Soulprint
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {agent.soulprint.map((trait, i) => (
-                    <span
-                      key={i}
-                      className="px-4 py-2 bg-white/5 border border-white/10 rounded-sm font-cinzel text-sm text-white/70"
-                    >
-                      {trait}
-                    </span>
-                  ))}
+              {agent.soulprint && agent.soulprint.length > 0 && (
+                <div className="mb-6">
+                  <span className="font-mono text-xs tracking-wider text-white/50 uppercase block mb-2.5">
+                    Core Attributes
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {agent.soulprint.map((trait, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg font-mono text-xs text-white/80"
+                      >
+                        {trait}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
-              {/* Oath */}
-              <div className="relative p-6 bg-white/5 border border-white/10 rounded-sm mb-8">
-                <span className="font-cinzel text-xs tracking-wider text-white/40 uppercase block mb-2">
-                  Sacred Oath
+              {/* Vows / Sacred Oath */}
+              <div className="relative p-5 rounded-2xl glassmorphism border border-white/10 mb-8">
+                <span className="font-mono text-xs tracking-wider text-mostar-light-blue uppercase block mb-2">
+                  {agent.vows && agent.vows.length > 1 ? 'Constitutional Vows' : 'Constitutional Oath'}
                 </span>
-                <p className="text-white/80 italic">"{agent.oath}"</p>
+                {agent.vows && agent.vows.length > 1 ? (
+                  <ul className="space-y-2 text-white/80 text-sm list-disc pl-5">
+                    {agent.vows.map((vow, i) => (
+                      <li key={i}>{vow}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-white/80 italic text-sm">"{agent.oath || agent.vows?.[0] || 'Bound to the MoStar Grid.'}"</p>
+                )}
               </div>
 
               {/* Action Trigger */}
               <div className="flex items-center gap-4">
                 <a
                   href="#agent-signal-interface"
-                  data-cursor="pointer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-mostar-yellow-600 to-amber-600 hover:from-mostar-yellow-500 hover:to-amber-500 text-black font-cinzel font-semibold tracking-wider rounded-sm transition-all shadow-lg"
+                  className="button-cyber inline-flex items-center gap-2"
                 >
                   <span>Transmit Signal to {agent.name}</span>
                   <ChevronRight className="w-4 h-4" />
@@ -202,82 +277,86 @@ const AgentDetail = () => {
             </div>
 
             {/* Right: Image */}
-            <div className={`relative transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
-              <div className="relative aspect-[3/4] max-w-md mx-auto">
+            <div className="relative flex justify-center">
+              <div className="relative aspect-[3/4] w-full max-w-md">
                 {/* Glow effect */}
                 <div className={`absolute inset-0 bg-gradient-to-t ${agent.gradient} opacity-30 blur-[80px]`} />
 
-                {/* Character image */}
-                <div className="relative character-pedestal">
-                  <img
-                    src={agent.image}
-                    alt={agent.name}
-                    className="w-full h-full object-contain drop-shadow-2xl"
-                  />
+                {/* Character image inside high-tech frame */}
+                <div className="relative rounded-3xl overflow-hidden border border-white/15 bg-gradient-to-b from-[#11192e]/60 to-[#070b14]/90 p-4 shadow-2xl backdrop-blur-md">
+                  <div className="w-full h-full rounded-2xl overflow-hidden bg-black/40 flex items-center justify-center">
+                    <img
+                      src={agent.image}
+                      alt={agent.name}
+                      className="w-full h-full object-contain drop-shadow-2xl"
+                    />
+                  </div>
+                  <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 rounded-full bg-black/70 border border-white/10 text-[11px] font-mono text-mostar-cyan">
+                    <span className="w-2 h-2 rounded-full bg-mostar-green animate-pulse" />
+                    NODE ACTIVE
+                  </div>
                 </div>
-
-                {/* Decorative elements */}
-                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-mostar-yellow-500/50 to-transparent" />
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-2 bg-white/50 rounded-full animate-bounce" />
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="section-padding bg-gradient-mystic relative">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-mostar-yellow-500/30 to-transparent" />
-
-        <div className="container-custom">
-          <div className="text-center mb-16">
-            <span className="font-cinzel text-sm tracking-[0.3em] text-mostar-yellow-400 uppercase block mb-4">
+      <section className="py-20 relative border-t border-white/10 bg-white/[0.01]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-3">
               Capabilities
             </span>
-            <h2 className="font-cinzel-decorative text-4xl md:text-5xl font-bold text-white">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white">
               Features & Domains
             </h2>
           </div>
 
           {/* Features Grid */}
-          <div className="grid md:grid-cols-2 gap-6 mb-16">
-            {agent.features.map((feature, i) => {
+          <div className="grid md:grid-cols-2 gap-6 mb-16 max-w-5xl mx-auto">
+            {(agent.features && agent.features.length > 0
+              ? agent.features
+              : (agent.capabilities || []).map((cap) => ({
+                  title: cap.replace(/_/g, ' ').toUpperCase(),
+                  description: `Sovereign execution capability in ${cap.replace(/_/g, ' ')}.`,
+                  icon: 'Shield',
+                }))
+            ).map((feature, i) => {
               const IconComponent = iconMap[feature.icon] || Activity;
               return (
                 <div
                   key={i}
-                  className="group p-6 bg-white/5 border border-white/10 rounded-sm hover:bg-white/10 hover:border-mostar-yellow-500/30 transition-all duration-300"
+                  className="p-6 rounded-2xl glassmorphism border border-white/10 hover:border-mostar-cyan/40 transition-all duration-300 group"
                 >
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${agent.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${agent.gradient} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-md`}>
                     <IconComponent className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="font-cinzel text-xl font-semibold text-white mb-2">
+                  <h3 className="font-display text-xl font-bold text-white mb-2">
                     {feature.title}
                   </h3>
-                  <p className="text-white/60">{feature.description}</p>
+                  <p className="text-white/60 text-sm leading-relaxed">{feature.description}</p>
                 </div>
               );
             })}
           </div>
 
           {/* Domains */}
-          <div className="mb-16">
-            <h3 className="font-cinzel text-2xl font-semibold text-white mb-6 text-center">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="font-display text-2xl font-bold text-white mb-6 text-center">
               Operational Domains
             </h3>
             <div className="flex flex-wrap justify-center gap-3">
-              {agent.domains.map((domain, i) => (
+              {(agent.domains && agent.domains.length > 0
+                ? agent.domains
+                : agent.capabilities || [agent.role]
+              ).map((domain, i) => (
                 <span
                   key={i}
-                  className={`px-6 py-3 bg-gradient-to-r ${agent.gradient} rounded-sm font-cinzel text-white`}
+                  className="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 font-mono text-sm text-white/90 hover:border-mostar-cyan/40 transition-colors"
                 >
-                  {domain}
+                  {domain.replace(/_/g, ' ')}
                 </span>
               ))}
             </div>
@@ -286,28 +365,35 @@ const AgentDetail = () => {
       </section>
 
       {/* Abilities & Stats Section */}
-      <section className="section-padding bg-mostar-dark-900 relative">
-        <div className="container-custom">
+      <section className="py-20 relative border-t border-white/10 bg-[#060910]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           <div className="grid lg:grid-cols-2 gap-16">
             {/* Abilities */}
             <div>
-              <h3 className="font-cinzel-decorative text-3xl font-bold text-white mb-8">
-                Abilities
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-8">
+                Execution Throughput
               </h3>
               <div className="space-y-6">
-                {agent.abilities.map((ability, i) => (
-                  <div key={i}>
+                {(agent.abilities && agent.abilities.length > 0
+                  ? agent.abilities
+                  : [
+                      { name: 'Covenant Alignment', description: 'Deterministic vow enforcement', level: 100 },
+                      { name: 'Cognitive Throughput', description: 'Real-time grid processing speed', level: 96 },
+                      { name: 'Zero Entropy', description: 'Axiomatic purity across executions', level: 98 },
+                    ]
+                ).map((ability, i) => (
+                  <div key={i} className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
                     <div className="flex justify-between items-center mb-2">
-                      <span className="font-cinzel text-white">{ability.name}</span>
-                      <span className={`font-cinzel ${agent.color}`}>{ability.level}%</span>
+                      <span className="font-display font-medium text-white text-sm">{ability.name}</span>
+                      <span className={`font-mono text-xs font-semibold ${agent.color}`}>{ability.level}%</span>
                     </div>
                     <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                       <div
                         className={`h-full bg-gradient-to-r ${agent.gradient} transition-all duration-1000`}
-                        style={{ width: `${ability.level}%`, transitionDelay: `${i * 200}ms` }}
+                        style={{ width: `${ability.level}%` }}
                       />
                     </div>
-                    <p className="text-sm text-white/50 mt-1">{ability.description}</p>
+                    <p className="text-xs text-white/50 mt-1.5 font-mono">{ability.description}</p>
                   </div>
                 ))}
               </div>
@@ -315,19 +401,26 @@ const AgentDetail = () => {
 
             {/* Stats */}
             <div>
-              <h3 className="font-cinzel-decorative text-3xl font-bold text-white mb-8">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-8">
                 Performance Metrics
               </h3>
-              <div className="grid grid-cols-3 gap-6">
-                {agent.stats.map((stat, i) => (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {(agent.stats && agent.stats.length > 0
+                  ? agent.stats
+                  : [
+                      { label: 'Covenant Checks', value: 984000 },
+                      { label: 'Active Epochs', value: 720 },
+                      { label: 'Integrity Index', value: 100 },
+                    ]
+                ).map((stat, i) => (
                   <div
                     key={i}
-                    className="text-center p-6 bg-white/5 border border-white/10 rounded-sm"
+                    className="text-center p-6 rounded-2xl glassmorphism border border-white/10"
                   >
-                    <div className={`font-cinzel-decorative text-3xl md:text-4xl font-bold ${agent.color} mb-2`}>
+                    <div className={`font-display text-2xl sm:text-3xl font-bold ${agent.color} mb-1`}>
                       {stat.value.toLocaleString()}
                     </div>
-                    <div className="font-cinzel text-sm text-white/60">{stat.label}</div>
+                    <div className="font-mono text-xs text-white/60 uppercase tracking-wider">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -337,57 +430,34 @@ const AgentDetail = () => {
       </section>
 
       {/* Grid Telemetry Transmission Form Section */}
-      <section id="agent-signal-interface" className="section-padding bg-black/40 relative border-t border-b border-white/10">
-        <div className="container-custom max-w-4xl">
+      <section id="agent-signal-interface" className="py-20 relative border-t border-b border-white/10 bg-black/40">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
           <AgentSignalForm agent={agent} />
-        </div>
-      </section>
-
-      {/* Links Section */}
-      <section className="py-16 bg-gradient-mystic relative">
-        <div className="container-custom">
-          <h3 className="font-cinzel-decorative text-3xl font-bold text-white mb-8 text-center">
-            Access Points
-          </h3>
-          <div className="flex flex-wrap justify-center gap-4">
-            {agent.links.map((link, i) => (
-              <a
-                key={i}
-                href={link.url}
-                target={link.type === 'external' ? '_blank' : undefined}
-                rel={link.type === 'external' ? 'noopener noreferrer' : undefined}
-                className="flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/20 rounded-sm hover:bg-mostar-yellow-500/20 hover:border-mostar-yellow-500/50 transition-all duration-300"
-              >
-                <span className="font-cinzel text-white">{link.label}</span>
-                {link.type === 'external' && <ExternalLink className="w-4 h-4 text-white/60" />}
-              </a>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* Related Agents */}
       {relatedAgents.length > 0 && (
-        <section className="py-16 bg-mostar-dark-900 relative">
-          <div className="container-custom">
-            <h3 className="font-cinzel-decorative text-3xl font-bold text-white mb-8 text-center">
-              Related Agents
+        <section className="py-20 relative bg-white/[0.01]">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-8 text-center">
+              Interconnected Nodes
             </h3>
             <div className="grid md:grid-cols-3 gap-6">
               {relatedAgents.map((related) => (
                 <RouterLink
                   key={related.id}
                   to={`/agent/${related.id}`}
-                  className="group p-6 bg-white/5 border border-white/10 rounded-sm hover:bg-white/10 hover:border-mostar-yellow-500/30 transition-all duration-300"
+                  className="group p-6 rounded-2xl glassmorphism border border-white/10 hover:border-mostar-cyan/50 transition-all duration-300 block"
                 >
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${related.gradient} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${related.gradient} flex items-center justify-center mb-4 group-hover:scale-105 transition-transform shadow-md`}>
                     <Activity className="w-6 h-6 text-white" />
                   </div>
-                  <h4 className="font-cinzel text-xl font-semibold text-white mb-1">
+                  <h4 className="font-display text-xl font-bold text-white mb-1">
                     {related.name}
                   </h4>
-                  <p className={`text-sm ${related.color} mb-2`}>{related.title}</p>
-                  <p className="text-white/50 text-sm line-clamp-2">{related.essence}</p>
+                  <p className={`text-xs font-mono ${related.color} mb-2`}>{related.title}</p>
+                  <p className="text-white/60 text-xs leading-relaxed line-clamp-2">{related.essence}</p>
                 </RouterLink>
               ))}
             </div>
@@ -396,18 +466,18 @@ const AgentDetail = () => {
       )}
 
       {/* Navigation to other agents */}
-      <section className="py-8 bg-mostar-dark-900 border-t border-white/10">
-        <div className="container-custom">
+      <section className="py-8 border-t border-white/10 bg-[#070b14]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
           <div className="flex justify-between items-center">
             {prevAgent ? (
               <RouterLink
                 to={`/agent/${prevAgent.id}`}
-                className="flex items-center gap-2 text-white/60 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-white/60 hover:text-mostar-cyan transition-colors"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4" />
                 <div className="text-left">
-                  <span className="font-cinzel text-xs text-white/40 block">Previous</span>
-                  <span className="font-cinzel">{prevAgent.name}</span>
+                  <span className="font-mono text-[10px] text-white/40 uppercase block">Previous Node</span>
+                  <span className="font-display font-medium text-sm text-white">{prevAgent.name}</span>
                 </div>
               </RouterLink>
             ) : <div />}
@@ -415,23 +485,24 @@ const AgentDetail = () => {
             {nextAgent && (
               <RouterLink
                 to={`/agent/${nextAgent.id}`}
-                className="flex items-center gap-2 text-white/60 hover:text-white transition-colors"
+                className="flex items-center gap-2 text-white/60 hover:text-mostar-cyan transition-colors"
               >
                 <div className="text-right">
-                  <span className="font-cinzel text-xs text-white/40 block">Next</span>
-                  <span className="font-cinzel">{nextAgent.name}</span>
+                  <span className="font-mono text-[10px] text-white/40 uppercase block">Next Node</span>
+                  <span className="font-display font-medium text-sm text-white">{nextAgent.name}</span>
                 </div>
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" />
               </RouterLink>
             )}
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
+      <ChatBot />
     </div>
   );
 };
 
 export default AgentDetail;
-

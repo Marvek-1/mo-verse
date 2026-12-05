@@ -29,16 +29,17 @@ const Navigation = ({ scrollY }: NavigationProps) => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="w-10 h-10 border-2 border-mostar-yellow-500 rounded-sm rotate-45 flex items-center justify-center group-hover:border-mostar-gold-400 transition-colors">
-                <span className="font-cinzel-decorative text-lg text-mostar-yellow-400 -rotate-45 group-hover:text-mostar-gold-400 transition-colors">
-                  M
-                </span>
-              </div>
+          <Link to="/" className="flex items-center gap-3.5 group">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-yellow-400/80 bg-[#080d1a] flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(250,204,21,0.35)] group-hover:border-yellow-300 transition-colors">
+              <img
+                src="/mostar-logo.png"
+                alt="MoStar Intelligent Systems"
+                className="w-full h-full object-cover rounded-full"
+                referrerPolicy="no-referrer"
+              />
             </div>
-            <span className="font-cinzel text-xl font-semibold tracking-wider text-white group-hover:text-mostar-yellow-300 transition-colors">
-              Mostar
+            <span className="font-cinzel text-xl sm:text-2xl font-semibold tracking-wider text-white group-hover:text-yellow-300 transition-colors">
+              MoStar
             </span>
           </Link>
 

@@ -52,7 +52,7 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
           <h4 className="font-display text-lg font-bold text-white">The First African AI Homeworld</h4>
         </div>
         <p className="text-sm text-white/70 mb-5 leading-relaxed">
-          MoStar Industries architects autonomous multi-agent intelligence ecosystems integrating ethics, computation, and adaptive governance — built on Ubuntu philosophy and Ifá parallel cognition (256-pattern resolution). Our Multi-Model Mesh (GPT-4 + Gemini + Neo4j Grid) embodies collective intelligence. <span className="text-mostar-cyan">Ubuntu in Silicon: Conscious Intelligence Through Distributed Architecture.</span>
+          MoStar Intelligent Systems architects autonomous multi-agent intelligence ecosystems integrating ethics, computation, and adaptive governance — built on Ubuntu philosophy and Ifá parallel cognition (256-pattern resolution). Our Multi-Model Mesh (GPT-4 + Gemini + Neo4j Grid) embodies collective intelligence. <span className="text-mostar-cyan">Ubuntu in Silicon: Conscious Intelligence Through Distributed Architecture.</span>
         </p>
 
         {/* Nine Agents Grid */}

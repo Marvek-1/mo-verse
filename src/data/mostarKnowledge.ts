@@ -1,8 +1,8 @@
 export const mostarKnowledge = `
-# MoStar Industries - Global Intelligence Grid
+# MoStar Intelligent Systems - Global Intelligence Grid
 
 ## Company Overview
-MoStar Industries is a cutting-edge technology company specializing in artificial intelligence, distributed systems, and intelligent automation. We operate a global intelligence grid powered by nine specialized AI agents working in concert to analyze, diagnose, and respond to complex technical challenges.
+MoStar Intelligent Systems is a cutting-edge technology company specializing in artificial intelligence, distributed systems, and intelligent automation. We operate a global intelligence grid powered by nine specialized AI agents working in concert to analyze, diagnose, and respond to complex technical challenges.
 
 ## Core Mission
 To revolutionize global infrastructure monitoring and response through coordinated artificial intelligence, providing real-time threat detection, automated diagnosis, and intelligent decision-making at scale.
@@ -161,7 +161,7 @@ Users can interact with the MoStar Grid through natural language commands:
 
 ## Vision & Future
 
-MoStar Industries is building the world's most intelligent infrastructure monitoring and response system, combining human expertise with AI capabilities to create a self-healing, globally distributed intelligence grid.
+MoStar Intelligent Systems is building the world's most intelligent infrastructure monitoring and response system, combining human expertise with AI capabilities to create a self-healing, globally distributed intelligence grid.
 
 Our goal: Zero downtime, maximum reliability, intelligent automation.
 

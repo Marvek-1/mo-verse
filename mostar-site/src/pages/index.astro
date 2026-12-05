@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import about from '../data/about.json';
+import universe from '../data/universe.json';
+import roadmap from '../data/roadmap.json';
+import updates from '../data/updates.json';
+import { isVisible, isPreviewOnly, siteApproved, fmtDate } from '../lib/gate';
+import { visiblePrinciples } from '../lib/principles';
+
+const approved = siteApproved();
+const principles = visiblePrinciples();
+const systems = universe.filter(isVisible).slice(0, 6);
+const next = roadmap.filter((r) => isVisible(r) && r.horizon === 'Next').slice(0, 3);
+const latest = updates.filter(isVisible).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const pad = (n: number) => String(n).padStart(2, '0');
+const showSample = principles.some((p) => p.fm.slug === 'answer-from-what-we-hold' && p.fm.published === true);
+---
+{!approved ? (
+  <Base title={site.name} noindex>
+    <main id="main" class="wrap holding">
+      <h1>{site.name}</h1>
+      <p>This site is being prepared.</p>
+    </main>
+  </Base>
+) : (
+  <Base title={site.name}>
+    <main id="main">
+      <section class="hero">
+        <div class="field" data-field aria-hidden="true"></div>
+        <button class="field-toggle" type="button" data-field-toggle aria-pressed="false">Pause background motion</button>
+        <div class="wrap hero-grid">
+          <div>
+            <h1>{site.tagline}</h1>
+            <p class="lead">{site.description}</p>
+            <div class="actions">
+              {principles.length > 0 && <a class="btn-primary" href="#what-we-do">See what we do</a>}
+              {systems.length > 0 && <a class="btn-ghost" href="/universe/">Explore the Universe</a>}
+            </div>
+          </div>
+          {showSample && (
+            <figure class="sample" aria-labelledby="sample-cap">
+              <figcaption id="sample-cap">Sample session. Illustrative, not live output.</figcaption>
+              <dl class="sample-lines">
+                <div><dt>ask</dt><dd>Are there active disputes recorded for &lt;entity&gt;?</dd></div>
+                <div><dt>check</dt><dd>Entity-bound query, read-only.</dd></div>
+                <div><dt>found</dt><dd>0 active. 1 retracted, kept on the record.</dd></div>
+                <div><dt>answer</dt><dd>None active. The query is shown with the answer.</dd></div>
+              </dl>
+              <p><a href="/docs/principles/answer-from-what-we-hold/">Read how this works</a></p>
+            </figure>
+          )}
+        </div>
+      </section>
+
+      {isVisible(about) && (
+        <section class="section" id="who">
+          <div class="wrap">
+            <h2>Who we are{isPreviewOnly(about) && <span class="preview-tag">Preview: not approved</span>}</h2>
+            <p class="lede">{about.mission}</p>
+            <ul class="values">
+              {about.values.map((v) => <li><strong>{v.name}</strong><span>{v.text}</span></li>)}
+            </ul>
+            <p style="margin-top:24px"><a href="/about/">Vision, mission and objectives</a></p>
+          </div>
+        </section>
+      )}
+
+      {principles.length > 0 && (
+        <section class="section" id="what-we-do">
+          <div class="wrap">
+            <h2>What we do</h2>
+            <p class="lede">The principles that guide what we build. Each has a paper that states the claim, its limits and how to check it.</p>
+            <ul class="cards">
+              {principles.map((p) => (
+                <li class="tile">
+                  <div class="top">
+                    <span class="eyebrow">Principle {pad(p.fm.number)}</span>
+                    <span class="chip chip--status" data-status={p.fm.status}>{p.fm.status}</span>
+                  </div>
+                  <h3>
+                    {p.fm.published ? <a href={`/docs/principles/${p.fm.slug}/`}>{p.fm.title}</a> : p.fm.title}
+                    {isPreviewOnly(p.fm) && <span class="preview-tag">Preview</span>}
+                  </h3>
+                  <p>{p.fm.claim[0]}</p>
+                  <p class="meta-line">{p.fm.published ? `Principle paper · v${p.fm.version} · ${String(p.fm.review).replace(/\.$/, '')}` : 'Paper in preparation'}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {systems.length > 0 && (
+        <section class="section" id="universe">
+          <div class="wrap">
+            <h2>The MoStar Universe</h2>
+            <p class="lede">The systems we are building, each with its status.</p>
+            <ul class="cards">
+              {systems.map((u) => (
+                <li class="tile">
+                  <div class="top">
+                    <span class="eyebrow">{u.category}</span>
+                    <span class="chip chip--status" data-status={u.status}>{u.status}</span>
+                  </div>
+                  <h3><a href={`/universe/${u.id}/`}>{u.name}</a>{isPreviewOnly(u) && <span class="preview-tag">Preview</span>}</h3>
+                  <p>{u.oneLine}</p>
+                </li>
+              ))}
+            </ul>
+            <p style="margin-top:24px"><a href="/universe/">See every system</a></p>
+          </div>
+        </section>
+      )}
+
+      {next.length > 0 && (
+        <section class="section" id="way-to-go">
+          <div class="wrap">
+            <h2>The way to go</h2>
+            <p class="lede">What we intend to do next. These are intentions, not promises of dates.</p>
+            <ul class="cards">
+              {next.map((r) => (
+                <li class="tile"><h3>{r.title}</h3><p>{r.enables}</p></li>
+              ))}
+            </ul>
+            <p style="margin-top:24px"><a href="/next/">See the full roadmap</a></p>
+          </div>
+        </section>
+      )}
+
+      {latest.length > 0 && (
+        <section class="section" id="whats-new">
+          <div class="wrap">
+            <h2>What's new</h2>
+            {latest.map((u) => (
+              <div class="update"><time datetime={u.date}>{fmtDate(u.date)}</time><h3>{u.kind}: {u.component}</h3><p>{u.summary}</p></div>
+            ))}
+            <p style="margin-top:16px"><a href="/updates/">All updates and corrections</a></p>
+          </div>
+        </section>
+      )}
+
+      {site.contactEmail && (
+        <section class="section" id="join">
+          <div class="wrap">
+            <h2>Join the circle</h2>
+            <p class="lede">Builders, researchers, funders and knowledge holders are all welcome.</p>
+            <a class="btn-primary" href="/join/">Get in touch</a>
+          </div>
+        </section>
+      )}
+    </main>
+  </Base>
+)}

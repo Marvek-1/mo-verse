@@ -5,6 +5,7 @@ import {
 } from 'recharts';
 import { fetchGridTelemetry, subscribeToGridTelemetry, GridTelemetry } from '../services/gridTelemetryService';
 import { AnimatedSection, StaggerContainer, StaggerItem } from './AnimatedSection';
+import BackgroundField from './BackgroundField';
 
 const Dashboard = () => {
   const [gridTelemetry, setGridTelemetry] = useState<GridTelemetry | null>(null);
@@ -22,8 +23,8 @@ const Dashboard = () => {
     { name: 'TruthEngine Truth Score', value: '0.87', change: '+2.3%', color: 'text-mostar-cyan' },
     { name: 'Validation Pass Rate', value: '94%', change: '+1.5%', color: 'text-mostar-green' },
     { name: 'Ubuntu Coherence', value: '0.89', change: '+0.8%', color: 'text-mostar-light-blue' },
-    { name: 'Neo4j Knowledge Nodes', value: '197,000+', change: '+5.2%', color: 'text-mostar-magenta' },
-    { name: 'Consciousness Density', value: '68%', change: '+3.1%', color: 'text-mostar-purple' },
+    { name: 'Knowledge Graph Store', value: 'Active', change: 'Operational', color: 'text-mostar-magenta' },
+    { name: 'Governance Verification', value: 'Enforced', change: 'Audit OK', color: 'text-mostar-purple' },
     { name: 'Grid Coherence', value: gridTelemetry ? `${gridTelemetry.coherence.toFixed(1)}%` : '98.3%', change: '+2.3%', color: 'text-mostar-green' },
     { name: 'Clean Records', value: gridTelemetry ? `${gridTelemetry.clean_records_percent.toFixed(1)}%` : '99.3%', change: '+1.2%', color: 'text-mostar-cyan' },
     { name: 'Ollama Uptime', value: gridTelemetry ? `${gridTelemetry.ollama_uptime.toFixed(1)}%` : '99.4%', change: '+0.5%', color: 'text-mostar-light-blue' },
@@ -46,12 +47,22 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <section id="dashboard" className="min-h-screen flex items-center py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-10 z-0" />
+    <section id="dashboard" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30] border-b border-[#35577D]/30 scroll-mt-20">
+      {/* Animated Nodes Background Field */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <BackgroundField
+          opacity={0.12}
+          fadeMask={false}
+          color="#38bdf8"
+          nodes={26}
+          className="h-full w-full"
+        />
+        <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-10" />
+      </div>
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 relative z-10">
+      <div className="w-full max-w-7xl mx-auto relative z-10">
         <AnimatedSection animation="fadeUp" className="mb-14 text-center">
-          <span className="inline-block px-4 py-2 rounded-full bg-mostar-magenta/10 text-mostar-magenta font-mono text-xs tracking-[3px] uppercase mb-4">
+          <span className="inline-block px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs tracking-[3px] uppercase mb-4 shadow-sm">
             Live Intel — Grid Status
           </span>
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-5 bg-purple-magenta-gradient text-gradient">

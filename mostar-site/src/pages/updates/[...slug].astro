@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import updates from '../../data/updates.json';
+import { isVisible, isPreviewOnly, siteApproved, fmtDate } from '../../lib/gate';
+
+export function getStaticPaths() {
+  return siteApproved() ? [{ params: { slug: undefined } }] : [];
+}
+
+const list = updates.filter(isVisible).sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Updates" description="Approved updates, upgrades and corrections, newest first.">
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Updates and corrections</h1>
+      <p class="lede">Approved updates, newest first. A correction is a new entry beside the original, and the original stays.</p>
+    </div>
+    <div class="page-body">
+      {list.length === 0 ? (
+        <p class="empty">No updates yet.</p>
+      ) : (
+        list.map((u) => (
+          <div class="update">
+            <time datetime={u.date}>{fmtDate(u.date)}</time>
+            <h2>{u.kind}: {u.component}{isPreviewOnly(u) && <span class="preview-tag">Preview</span>}</h2>
+            <p>{u.summary}</p>
+            <p class="small"><a href={u.evidenceUrl}>How to check</a></p>
+          </div>
+        ))
+      )}
+    </div>
+  </main>
+</Base>

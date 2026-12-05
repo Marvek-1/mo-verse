@@ -55,19 +55,15 @@ const HubTabs: React.FC<HubTabsProps> = ({ activeTab, handleTabChange }) => {
   };
 
   return (
-    <div className="flex flex-wrap mb-6 border-b border-white/10 pb-4">
+    <div className="flex flex-wrap mb-6 border-b border-[#35577D]/40 pb-4">
       {tabs.map((tab) => (
         <button 
           key={tab.id}
           onClick={() => onTabChange(tab.id)} 
-          className={`px-4 py-2 mr-2 mb-2 rounded-md font-mono text-sm transition-all ${
-            activeTab === tab.id ? 
-              tab.id === 'overview' ? 'bg-mostar-blue/20 text-mostar-light-blue' : 
-              tab.id === 'network' ? 'bg-mostar-green/20 text-mostar-green' :
-              tab.id === 'security' ? 'bg-mostar-magenta/20 text-mostar-magenta' :
-              tab.id === 'analytics' ? 'bg-mostar-cyan/20 text-mostar-cyan' :
-              'bg-mostar-yellow/20 text-mostar-yellow' 
-            : 'text-white/70 hover:text-white'
+          className={`px-4 py-2 mr-2 mb-2 rounded-xl font-mono text-sm font-semibold transition-all cursor-pointer border ${
+            activeTab === tab.id
+              ? 'bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border-[#38BDF8] shadow-[0_0_15px_rgba(56,189,248,0.25)]'
+              : 'bg-[#0F2027]/70 text-[#93C5FD]/80 hover:text-white border-[#35577D]/40 hover:bg-[#141E30]/60'
           }`}
         >
           <span className="flex items-center gap-2">

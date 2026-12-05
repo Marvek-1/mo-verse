@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import universe from '../../data/universe.json';
+import updates from '../../data/updates.json';
+import { isVisible, isPreviewOnly, fmtDate } from '../../lib/gate';
+
+export function getStaticPaths() {
+  const items = universe.filter(isVisible);
+  if (items.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { kind: 'index', id: '' } },
+    ...items.map((u) => ({ params: { slug: u.id }, props: { kind: 'sheet', id: u.id } })),
+  ];
+}
+
+const { kind, id } = Astro.props;
+const items = universe.filter(isVisible);
+const entry = kind === 'sheet' ? items.find((u) => u.id === id) : undefined;
+const categories = ['Core', 'Language & knowledge', 'Platform', 'Applications', 'Initiatives'];
+const related = entry ? items.filter((u) => entry.worksWith.includes(u.id)) : [];
+const history = entry ? updates.filter((u) => isVisible(u) && u.component === entry.id).sort((a, b) => b.date.localeCompare(a.date)) : [];
+---
+{entry ? (
+  <Base title={entry.name} description={entry.oneLine}>
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/universe/">Universe</a></li><li aria-current="page">{entry.name}</li></ol></nav>
+        <p class="kicker">{entry.category}</p>
+        <h1>{entry.name}{isPreviewOnly(entry) && <span class="preview-tag">Preview: not approved</span>}</h1>
+        <p class="lede">{entry.oneLine}</p>
+        <ul class="chips" style="margin-top:16px"><li class="chip chip--status" data-status={entry.status}>Status: {entry.status}</li>{entry.since && <li class="chip">Since {fmtDate(entry.since)}</li>}</ul>
+      </div>
+      <div class="page-body prose">
+        <dl class="kv">
+          <dt>What this is not</dt><dd>{entry.notThis}</dd>
+          {related.length > 0 && (<><dt>Works with</dt><dd>{related.map((r, i) => <><a href={`/universe/${r.id}/`}>{r.name}</a>{i < related.length - 1 ? ', ' : ''}</>)}</dd></>)}
+          {entry.evidenceUrl && (<><dt>How to check</dt><dd><a href={entry.evidenceUrl}>See how to check {entry.name}</a></dd></>)}
+          {entry.lastVerified && (<><dt>Last verified</dt><dd>{fmtDate(entry.lastVerified)}</dd></>)}
+        </dl>
+        {history.length > 0 && (
+          <>
+            <h2>Latest updates</h2>
+            {history.map((u) => (<div class="update"><time datetime={u.date}>{fmtDate(u.date)}</time><h3>{u.kind}</h3><p>{u.summary}</p></div>))}
+          </>
+        )}
+      </div>
+    </main>
+  </Base>
+) : (
+  <Base title="The MoStar Universe" description="Every system we are building, with its status.">
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>The MoStar Universe</h1>
+        <p class="lede">Every system, with its status and, where it exists, how to check it.</p>
+      </div>
+      <div class="page-body">
+        {categories.map((cat) => {
+          const group = items.filter((u) => u.category === cat);
+          return group.length > 0 && (
+            <section style="margin-bottom:40px" aria-labelledby={`cat-${cat.replace(/\W+/g, '-').toLowerCase()}`}>
+              <h2 id={`cat-${cat.replace(/\W+/g, '-').toLowerCase()}`} style="font:700 1.25rem var(--sans);margin:0 0 16px">{cat}</h2>
+              <ul class="cards">
+                {group.map((u) => (
+                  <li class="tile">
+                    <div class="top"><span class="eyebrow">{u.category}</span><span class="chip chip--status" data-status={u.status}>{u.status}</span></div>
+                    <h3><a href={`/universe/${u.id}/`}>{u.name}</a>{isPreviewOnly(u) && <span class="preview-tag">Preview</span>}</h3>
+                    <p>{u.oneLine}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
+    </main>
+  </Base>
+)}

@@ -73,7 +73,7 @@ const Consciousness = () => {
       {/* Background Image Overlay */}
       <div
         className="absolute inset-0 z-0 opacity-10 bg-cover bg-center bg-no-repeat pointer-events-none"
-        style={{ backgroundImage: `url('/images/consciousness.png')` }}
+        style={{ backgroundImage: `url('/images/c3.png')` }}
       />
 
       {/* Grid lines */}

@@ -19,6 +19,7 @@ import {
   Terminal,
   Activity,
 } from 'lucide-react';
+import BackgroundField from '@/components/BackgroundField';
 import { z } from 'zod';
 
 // Validation schemas
@@ -160,14 +161,15 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen bg-[#070b14] text-white flex flex-col justify-between px-4 py-8 sm:px-6 lg:px-8 relative overflow-hidden select-none">
-      {/* Dynamic Background Atmosphere */}
+      {/* Background Animated Nodes Field */}
+      <BackgroundField opacity={0.12} fadeMask={false} color="#22d3ee" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,212,255,0.15),rgba(255,255,255,0))] pointer-events-none" />
       <div className="absolute inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-15 pointer-events-none" />
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-mostar-blue/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-mostar-cyan/15 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top Bar Header */}
-      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between pb-6">
+      <header className="relative z-10 w-full max-w-7xl mx-auto flex items-center justify-between pb-6">
         <Link
           to="/"
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 hover:border-mostar-cyan/40 text-xs font-mono text-white/70 hover:text-mostar-cyan transition-all duration-300"
@@ -194,8 +196,13 @@ const Auth = () => {
 
           {/* Insignia & Title */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-gradient-to-br from-mostar-blue/30 via-mostar-cyan/20 to-transparent border border-mostar-cyan/40 shadow-[0_0_20px_rgba(0,212,255,0.2)] mb-4">
-              <Zap className="h-7 w-7 text-mostar-cyan drop-shadow-[0_0_8px_rgba(0,212,255,0.8)]" />
+            <div className="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full overflow-hidden border-2 border-yellow-400/80 bg-[#080d1a] shadow-[0_0_35px_rgba(250,204,21,0.35)] mb-4 flex items-center justify-center">
+              <img
+                src="/mostar-logo.png"
+                alt="MoStar Intelligent Systems"
+                className="w-full h-full object-cover rounded-full"
+                referrerPolicy="no-referrer"
+              />
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
@@ -492,7 +499,7 @@ const Auth = () => {
 
       {/* Footer Meta */}
       <footer className="relative z-10 text-center text-white/30 text-[11px] font-mono pt-6">
-        MOSTAR INDUSTRIES • SOVEREIGN AFRICAN AI INFRASTRUCTURE • ALL RIGHTS RESERVED
+        MOSTAR INTELLIGENT SYSTEMS • SOVEREIGN AFRICAN AI INFRASTRUCTURE • ALL RIGHTS RESERVED
       </footer>
     </div>
   );

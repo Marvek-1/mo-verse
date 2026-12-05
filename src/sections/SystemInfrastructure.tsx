@@ -16,20 +16,20 @@ interface SystemModule {
 const modules: SystemModule[] = [
   {
     id: 'afro-sentinel',
-    name: 'AFRO Sentinel Watchtower',
+    name: 'Sentinel Watchtower',
     description:
-      'Real-time disease signal intelligence serving 47 WHO AFRO member states',
+      'Real-time disease signal intelligence with multi-source consensus verification',
     status: 'LIVE',
     category: 'Surveillance Intelligence',
     icon: <Globe className="w-6 h-6" />,
     color: 'from-mostar-yellow-600 to-mostar-yellow-400',
     details: [
-      'WHO AFRO Headline detection',
-      'Outperformed EIOS by 9 hours (Chikungunya)',
+      'Multi-channel signal verification',
+      'Automated source provenance extraction',
       '18-hour signal-to-alert pipeline',
       'Real-time NLP signal extraction',
     ],
-    impact: 'Saves lives by detecting outbreaks before traditional methods.',
+    impact: 'Detects public health anomalies through grounded multi-source evidence.',
   },
   {
     id: 'deepcal',

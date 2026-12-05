@@ -45,17 +45,18 @@ const Footer = () => {
         <div className="py-16 grid md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-3 mb-6 group">
-              <div className="relative">
-                <div className="w-12 h-12 border-2 border-mostar-yellow-500 rounded-sm rotate-45 flex items-center justify-center group-hover:border-mostar-gold-400 transition-colors">
-                  <span className="font-cinzel-decorative text-xl text-mostar-yellow-400 -rotate-45 group-hover:text-mostar-gold-400 transition-colors">
-                    M
-                  </span>
-                </div>
+            <a href="/" className="flex items-center gap-4 mb-6 group">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-yellow-400/80 bg-[#080d1a] flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(250,204,21,0.35)] group-hover:border-yellow-300 transition-colors">
+                <img
+                  src="/mostar-logo.png"
+                  alt="MoStar Intelligent Systems"
+                  className="w-full h-full object-cover rounded-full"
+                  referrerPolicy="no-referrer"
+                />
               </div>
               <div>
                 <span className="font-cinzel text-2xl font-semibold tracking-wider text-white block">
-                  Mostar
+                  MoStar
                 </span>
                 <span className="font-cinzel text-xs tracking-wider text-white/40">
                   Intelligent
@@ -146,6 +147,30 @@ const Footer = () => {
           </div>
         </div>
 
+        {/* Concluding Seal of Corporate Authority */}
+        <div className="py-8 border-t border-white/10">
+          <div className="max-w-3xl mx-auto text-center p-6 rounded-2xl bg-black/50 border border-yellow-400/20 shadow-xl">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-yellow-400/15 border border-yellow-400/40 text-yellow-400 font-mono text-sm font-bold mb-3 shadow-[0_0_15px_rgba(250,204,21,0.2)]">
+              RC
+            </div>
+            <div className="text-xs font-mono tracking-[2px] uppercase text-yellow-400 mb-2 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]">
+              CONCLUDING SEAL OF CORPORATE AUTHORITY
+            </div>
+            <p className="font-sans text-sm text-white/90 max-w-xl mx-auto leading-relaxed mb-3">
+              Affirmed corporate authority under <strong className="text-white font-semibold">MoStar Intelligent Systems Ltd (RC 9753604)</strong>.
+            </p>
+            <p className="text-sm sm:text-base font-display font-medium text-yellow-300 [text-shadow:0_1px_2px_rgba(0,0,0,0.95)] mb-2 px-4">
+              <span className="inline-block bg-yellow-400 text-black font-extrabold px-2 py-0.5 rounded mr-1.5 text-xs sm:text-sm border border-yellow-300 shadow-sm [text-shadow:0_1px_0px_rgba(255,255,255,0.4)]">
+                MoStar Intelligent Systems
+              </span>
+              obọp AI emi ekpemede oto ke ifiọk Afrika. Mbọrọ owụt ebiet eke ẹbọde, ukpụhọde odu ke nwed, ndien owo ebiere.
+            </p>
+            <p className="text-xs text-white/60 font-mono">
+              Governed intelligence rooted in African knowledge · Provenance verifiable · Negation transparent
+            </p>
+          </div>
+        </div>
+
         {/* Brand Spine */}
         <div className="py-8 border-t border-white/10">
           <div className="max-w-4xl mx-auto text-center">
@@ -165,8 +190,8 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-sm">
-            {currentYear} Mostar Intelligent Systems. All rights reserved.
+          <p className="text-white/50 text-sm">
+            {currentYear} MoStar Intelligent Systems Ltd (RC 9753604). All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-white/40 hover:text-white text-sm transition-colors">

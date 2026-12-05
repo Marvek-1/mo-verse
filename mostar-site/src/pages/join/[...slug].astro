@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { siteApproved } from '../../lib/gate';
+
+export function getStaticPaths() {
+  return site.contactEmail && siteApproved() ? [{ params: { slug: undefined } }] : [];
+}
+
+const doors = [
+  { name: 'Build', text: 'Developers who want to build on MoStar.' },
+  { name: 'Research', text: 'Researchers who want to test, critique or extend the work.' },
+  { name: 'Fund', text: 'Funders who want to support governed, African-rooted AI.' },
+  { name: 'Share knowledge', text: 'Knowledge holders, elders and language keepers. Consent comes first, and you can withdraw at any time.' },
+];
+---
+<Base title="Join the circle" description="Builders, researchers, funders and knowledge holders are all welcome.">
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>Join the circle</h1>
+      <p class="lede">Builders, researchers, funders and knowledge holders are all welcome.</p>
+    </div>
+    <div class="page-body">
+      <ul class="cards">
+        {doors.map((d) => (
+          <li class="tile">
+            <h2><a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(d.name)}`}>{d.name}</a></h2>
+            <p>{d.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+</Base>

@@ -3,6 +3,7 @@ import { toast } from "@/components/ui/use-toast";
 import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
+import BackgroundField from './BackgroundField';
 
 const GetInvolved = () => {
   const [email, setEmail] = useState('');
@@ -33,13 +34,23 @@ const GetInvolved = () => {
   ];
 
   return (
-    <section id="get-involved" className="min-h-[80vh] flex items-center py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-mostar-blue/10 via-mostar-dark to-mostar-purple/10 z-0" />
-      <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-5 z-0" />
+    <section id="get-involved" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30] scroll-mt-20 border-b border-[#35577D]/30">
+      {/* Animated Nodes Background Field */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <BackgroundField
+          opacity={0.12}
+          fadeMask={false}
+          color="#38bdf8"
+          nodes={26}
+          className="h-full w-full"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#141E30]/80 via-[#141E30]/95 to-[#18283e]/50" />
+        <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-10" />
+      </div>
 
-      <div className="w-full px-6 sm:px-10 lg:px-16 relative z-10">
+      <div className="w-full max-w-7xl mx-auto relative z-10">
         <AnimatedSection animation="fadeUp" className="text-center mb-14">
-          <span className="inline-block px-4 py-2 rounded-full bg-mostar-green/10 text-mostar-green font-mono text-xs tracking-[3px] uppercase mb-4">
+          <span className="inline-block px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs tracking-[3px] uppercase mb-4 shadow-sm">
             Join the Revolution
           </span>
           <h2 className="text-4xl md:text-6xl font-display font-bold mb-5 bg-blue-green-gradient text-gradient">

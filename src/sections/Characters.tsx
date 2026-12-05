@@ -29,7 +29,7 @@ const guardians: Guardian[] = [
     title: 'Guardian of Regeneration',
     description:
       'When something is wrong, this artifact is where healing begins. His open palms channel flowing energy, water, and light to restore balance and health.',
-    image: '/images/healer-guardian.png',
+    image: '/images/radx.png',
     icon: <Heart className="w-6 h-6" />,
     color: 'from-teal-500 to-cyan-400',
   },
@@ -39,7 +39,7 @@ const guardians: Guardian[] = [
     title: 'Guardian of Knowledge',
     description:
       'This artifact tells you the story behind the data so you can choose wisely. She holds ancient scrolls and sees through the constellation of possibilities.',
-    image: '/images/archivist-guardian.png',
+    image: '/images/flbwritter.png',
     icon: <BookOpen className="w-6 h-6" />,
     color: 'from-indigo-500 to-blue-400',
   },
@@ -59,7 +59,7 @@ const guardians: Guardian[] = [
     title: 'Guardian of Transformation',
     description:
       'This is the part of Mostar that shows you evolving. She rises like a phoenix, embodying change, metamorphosis, and the breaking of old shells.',
-    image: '/images/flame-guardian.png',
+    image: '/images/flameborn-logo.png',
     icon: <Flame className="w-6 h-6" />,
     color: 'from-orange-500 to-red-400',
   },

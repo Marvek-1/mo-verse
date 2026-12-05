@@ -1,0 +1,70 @@
+[
+  {
+    "id": "answer-from-what-we-hold",
+    "title": "We answer from what we hold.",
+    "claim": "Answers come from stored knowledge, with sources shown. If nothing is there, the system says so and shows the check it ran.",
+    "status": "Built",
+    "statusPill": "Built",
+    "howToCheck": {
+      "summary": "Query the knowledge endpoint or query interface with known entities versus unrecorded entities.",
+      "steps": [
+        "Submit a query grounded in stored knowledge: verify that explicit source citations and node hashes accompany the response.",
+        "Submit a query for knowledge not stored in the system: verify that the system refuses speculative hallucination, explicitly states absence of record, and outputs the lookup audit trace.",
+        "Inspect the returned proof payload to confirm deterministic traversal rather than ungrounded generative completion."
+      ],
+      "verificationMethod": "Deterministic Provenance & Negative Proof Verification",
+      "evidenceRoute": "/universe"
+    }
+  },
+  {
+    "id": "keep-the-record-straight",
+    "title": "We keep the record straight.",
+    "claim": "Mistakes are corrected in the open. The error and its correction both stay on the record.",
+    "status": "Built",
+    "statusPill": "Built",
+    "howToCheck": {
+      "summary": "Inspect the append-only audit ledger and immutable correction trail.",
+      "steps": [
+        "Review an updated or disputed assertion in the governance ledger.",
+        "Verify that previous historical statements are never rewritten or deleted from storage.",
+        "Verify the cryptographic link connecting the prior erroneous record with its superseding correction entry."
+      ],
+      "verificationMethod": "Append-Only Immutable Audit Log",
+      "evidenceRoute": "/universe"
+    }
+  },
+  {
+    "id": "keep-people-in-charge",
+    "title": "We keep people in charge.",
+    "claim": "The system proposes. Consequential actions wait for a person.",
+    "status": "Building",
+    "statusPill": "Building",
+    "howToCheck": {
+      "summary": "Trigger a decision requiring consequential system execution.",
+      "steps": [
+        "Initiate a high-impact action or policy transition proposal in the system.",
+        "Confirm that the system enters a staged proposal state, publishing rationale and risk bounds.",
+        "Verify that execution remains blocked until human authorization with signed identity is received."
+      ],
+      "verificationMethod": "Human-in-the-Loop Gated Execution Interceptor",
+      "evidenceRoute": "/universe"
+    }
+  },
+  {
+    "id": "hold-knowledge-with-consent",
+    "title": "We hold knowledge with consent.",
+    "claim": "Our language and testimony work is designed around named sources, consent and the right to withdraw. Pilot design.",
+    "status": "Building",
+    "statusPill": "Building",
+    "howToCheck": {
+      "summary": "Review the pilot consent protocol and lineage withdrawal specification.",
+      "steps": [
+        "Examine the pilot schema for contributor attribution, consent certificates, and provenance records.",
+        "Test revocation flow: simulate contributor withdrawal request and confirm that associated fine-tuning and retrieval tokens are quarantined.",
+        "Verify pilot roadmap benchmarks against community data sovereignty frameworks."
+      ],
+      "verificationMethod": "Consent-Gated Provenance & Revocation Protocol (Pilot Design)",
+      "evidenceRoute": "/universe"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import roadmap from '../../data/roadmap.json';
+import { isVisible, isPreviewOnly } from '../../lib/gate';
+
+export function getStaticPaths() {
+  return roadmap.some(isVisible) ? [{ params: { slug: undefined } }] : [];
+}
+
+const items = roadmap.filter(isVisible);
+const horizons = ['Next', 'Then', 'Later'];
+const wont = items.filter((r) => r.horizon === 'Not planned');
+---
+<Base title="The way to go" description="What we intend to do next. These are intentions, not promises of dates.">
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>The way to go</h1>
+      <p class="lede">What we intend to do, in rough order. These are intentions, not promises of dates. When something ships, it moves to the Universe. If a plan changes or is dropped, we say so in the updates.</p>
+    </div>
+    <div class="page-body">
+      {horizons.map((h) => {
+        const group = items.filter((r) => r.horizon === h);
+        return group.length > 0 && (
+          <section style="margin-bottom:40px" aria-labelledby={`h-${h.toLowerCase()}`}>
+            <h2 id={`h-${h.toLowerCase()}`} style="font:700 1.25rem var(--sans);margin:0 0 16px">{h}</h2>
+            <ul class="cards">
+              {group.map((r) => (
+                <li class="tile">
+                  <h3>{r.title}{isPreviewOnly(r) && <span class="preview-tag">Preview</span>}</h3>
+                  <p>{r.enables}</p>
+                  {r.dependsOn && <p class="meta-line">Depends on: {r.dependsOn}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      {wont.length > 0 && (
+        <section aria-labelledby="h-wont">
+          <h2 id="h-wont" style="font:700 1.25rem var(--sans);margin:0 0 16px">What we will not build</h2>
+          <ul class="list-plain">{wont.map((r) => <li>{r.title}</li>)}</ul>
+        </section>
+      )}
+    </div>
+  </main>
+</Base>

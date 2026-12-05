@@ -1,0 +1,20 @@
+{
+  "public": false,
+  "approvedBy": null,
+  "vision": "Intelligence built from African knowledge, governed in the open, and trusted because it shows its work.",
+  "mission": "We build systems that answer only from what they hold, correct themselves without erasing the record, and leave consequential decisions to people.",
+  "values": [
+    { "name": "Memory", "text": "Nothing is erased. Errors and their corrections both stay on the record." },
+    { "name": "Consent", "text": "Knowledge is held with a named source, consent and the right to withdraw." },
+    { "name": "Accountability", "text": "Every consequential decision is made by a person and recorded." },
+    { "name": "Humility", "text": "We say what we do not know." },
+    { "name": "Reciprocity", "text": "I am because we are." }
+  ],
+  "objectives": [
+    "Answers that show their sources.",
+    "Every change traceable and reversible in the record.",
+    "Human authorization for consequential actions.",
+    "African languages and knowledge held with consent.",
+    "Checkable documentation for every system."
+  ]
+}

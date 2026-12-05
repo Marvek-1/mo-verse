@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Doc from '../../layouts/Doc.astro';
+import { readablePrinciples } from '../../lib/principles';
+import { isPreviewOnly } from '../../lib/gate';
+
+export function getStaticPaths() {
+  const papers = readablePrinciples();
+  if (papers.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { kind: 'index', slug: '' } },
+    ...papers.map((p) => ({ params: { slug: `principles/${p.fm.slug}` }, props: { kind: 'paper', slug: p.fm.slug } })),
+  ];
+}
+
+const { kind, slug } = Astro.props;
+const papers = readablePrinciples();
+const paper = kind === 'paper' ? papers.find((p) => p.fm.slug === slug) : undefined;
+const Content = paper?.Content;
+const headings = paper ? paper.getHeadings() : [];
+const related = papers
+  .filter((p) => p !== paper)
+  .map((p) => ({ title: p.fm.title, href: `/docs/principles/${p.fm.slug}/`, number: p.fm.number }));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+{paper && Content ? (
+  <Doc fm={paper.fm} headings={headings} related={related}><Content /></Doc>
+) : (
+  <Base title="Docs" description="Papers that state what each principle claims, what it does not, and how to check it.">
+    <main id="main" class="wrap">
+      <div class="page-head">
+        <h1>Docs</h1>
+        <p class="lede">Papers that state what each principle claims, what it does not, and how to check it.</p>
+      </div>
+      <div class="page-body">
+        <ul class="cards">
+          {papers.map((p) => (
+            <li class="tile">
+              <div class="top">
+                <span class="eyebrow">Principle paper {pad(p.fm.number)}</span>
+                <span class="chip chip--status" data-status={p.fm.status}>{p.fm.status}</span>
+              </div>
+              <h2><a href={`/docs/principles/${p.fm.slug}/`}>{p.fm.title}</a>{isPreviewOnly(p.fm) && <span class="preview-tag">Preview</span>}</h2>
+              <p>{p.fm.standfirst}</p>
+              <p class="meta-line">v{p.fm.version} · {String(p.fm.review).replace(/\.$/, '')}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </main>
+  </Base>
+)}

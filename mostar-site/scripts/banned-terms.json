@@ -1,0 +1,5 @@
+{
+  "caseSensitive": ["WHO", "EIOS", "AFRO", "EPR", "OSL", "NASA", "ESA", "Copernicus"],
+  "caseInsensitive": ["[CONFIRM]", "TODO", "lorem ipsum", "immutable", "tamper-proof", "incorruptible", "unbreakable", "impenetrable", "military-grade", "consciousness", "quantum", "self-evolving", "lives saved", "outperform"],
+  "patterns": ["\\b\\d+(\\.\\d+)?\\s?%", "\\b\\d[\\d,]*\\+(?=\\s|$)"]
+}

@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import ChatBot from '../components/ChatBot';
+import BackgroundField from '../components/BackgroundField';
 import { useQuery } from '@tanstack/react-query';
 import { Shield, Globe, Database, Brain as BrainIcon, Zap, Activity, Server, CloudLightning, Satellite } from 'lucide-react';
 import LoadingOverlay from '../components/hub/LoadingOverlay';
 import HeroSection from '../components/hub/HeroSection';
 import HubTabs from '../components/hub/HubTabs';
+import DataVisualizationSection from '../components/hub/DataVisualizationSection';
 import OverviewTab from '../components/hub/tabs/OverviewTab';
 import NetworkTab from '../components/hub/tabs/NetworkTab';
 import SecurityTab from '../components/hub/tabs/SecurityTab';
@@ -145,17 +148,24 @@ const MostarHub = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <div className="scanline"></div>
+    <div className="min-h-screen flex flex-col relative bg-gradient-to-b from-[#0F2027] via-[#141E30] to-[#0F2027]">
+      {/* Background Animated Nodes Field */}
+      <BackgroundField opacity={0.15} fadeMask={false} color="#38bdf8" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
+      <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-15 pointer-events-none z-0" />
+
+      <div className="scanline relative z-10"></div>
       <Navbar />
       <MusicPlayer />
 
-      <main className="flex-grow pt-20">
+      <main className="flex-grow pt-24 sm:pt-28 relative z-10">
         <HeroSection />
 
-        <section className="py-12 px-4">
-          <div className="container mx-auto">
-            <div className="glassmorphism rounded-lg border border-white/10 p-6 mb-8">
+        <section className="py-8 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto w-full">
+            {/* Recharts Navy Mirage Data Visualization Section */}
+            <DataVisualizationSection />
+
+            <div className="rounded-2xl border border-[#35577D]/60 bg-[#141E30]/85 p-6 mb-8 backdrop-blur-2xl shadow-[0_20px_50px_rgba(15,32,39,0.9)]">
               <HubTabs activeTab={activeTab} handleTabChange={handleTabChange} />
 
               {activeTab === 'overview' && (
@@ -188,6 +198,7 @@ const MostarHub = () => {
       </main>
 
       <Footer />
+      <ChatBot />
     </div>
   );
 };

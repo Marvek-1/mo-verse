@@ -1,89 +1,91 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 interface TechnologyCardProps {
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
+  logo?: string;
   features: string[];
-  color: string;
+  color?: string;
   status?: string;
   subtitle?: string;
   delay?: number;
 }
 
-const colorClasses: Record<string, { iconBg: string; border: string; dot: string; statusClass: string }> = {
-  blue: { iconBg: 'bg-mostar-blue/10', border: 'border-mostar-blue/30', dot: 'bg-mostar-light-blue', statusClass: 'bg-mostar-blue/15 text-mostar-light-blue border-mostar-blue/30' },
-  cyan: { iconBg: 'bg-mostar-cyan/10', border: 'border-mostar-cyan/30', dot: 'bg-mostar-cyan', statusClass: 'bg-mostar-cyan/15 text-mostar-cyan border-mostar-cyan/30' },
-  green: { iconBg: 'bg-mostar-green/10', border: 'border-mostar-green/30', dot: 'bg-mostar-green', statusClass: 'bg-mostar-green/15 text-mostar-green border-mostar-green/30' },
-  magenta: { iconBg: 'bg-mostar-magenta/10', border: 'border-mostar-magenta/30', dot: 'bg-mostar-magenta', statusClass: 'bg-mostar-magenta/15 text-mostar-magenta border-mostar-magenta/30' },
-  purple: { iconBg: 'bg-mostar-purple/10', border: 'border-mostar-purple/30', dot: 'bg-mostar-purple', statusClass: 'bg-mostar-purple/15 text-mostar-purple border-mostar-purple/30' },
-};
-
 const TechnologyCard: React.FC<TechnologyCardProps> = ({
   title,
   description,
   icon,
+  logo,
   features,
-  color = 'blue',
   status = 'LIVE',
   subtitle,
 }) => {
-  const classes = colorClasses[color] || colorClasses.blue;
+  const moduleSlug = title.split(' ')[0].toLowerCase().replace(/[^a-z0-9_$-]/g, '');
 
   return (
     <div
       data-cursor="pointer"
-      data-cursor-label="NODE INSPECT"
-      className="group relative overflow-hidden rounded-2xl border border-white/8 p-7 transition-all duration-500 hover:border-white/20 hover:translate-y-[-6px] hover:shadow-[0_25px_60px_rgba(0,0,0,0.5)] cursor-pointer"
-      style={{ background: 'rgba(10, 14, 23, 0.6)', backdropFilter: 'blur(16px)' }}
+      className="group relative overflow-hidden rounded-2xl border border-[#35577D]/30 hover:border-[#2C5364]/70 p-4 transition-all duration-300 hover:translate-y-[-2px] hover:shadow-[0_16px_40px_rgba(15,32,39,0.85)] cursor-pointer h-full flex flex-col justify-between"
+      style={{
+        background: 'linear-gradient(145deg, rgba(20, 30, 48, 0.88) 0%, rgba(24, 38, 56, 0.82) 40%, rgba(15, 32, 39, 0.94) 100%)',
+        backdropFilter: 'blur(16px)',
+      }}
     >
-      {/* Hover sweep */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+      {/* Sleek specular light sheen on hover */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.04] to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 pointer-events-none" />
 
-      {/* Header */}
-      <div className="flex items-center justify-between mb-5 relative z-10">
-        <div className={`p-3 rounded-xl ${classes.iconBg} ${classes.border} border`}>
-          {icon}
+      {/* Top Half: Header & Title & Description */}
+      <div>
+        {/* Header: Icon + Status Pill */}
+        <div className="flex items-center justify-between mb-3 relative z-10">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-[#35577D]/30 to-[#2C5364]/20 border border-[#35577D]/40 text-[#93C5FD] flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]">
+            {logo ? (
+              <img src={logo} alt={title} className="h-5 w-5 object-contain rounded" />
+            ) : (
+              <div className="h-5 w-5 flex items-center justify-center [&>svg]:h-5 [&>svg]:w-5">
+                {icon}
+              </div>
+            )}
+          </div>
+          <span className="font-mono text-[9px] tracking-[2px] uppercase px-2.5 py-0.5 rounded-full border border-[#35577D]/45 bg-[#0F2027]/85 text-[#E2E8F0] font-bold shadow-[0_2px_10px_rgba(15,32,39,0.6)]">
+            {status}
+          </span>
         </div>
-        <span className={`font-mono text-[10px] tracking-[1.5px] uppercase px-3 py-1.5 rounded-full border font-bold ${classes.statusClass}`}>
-          {status}
-        </span>
-      </div>
 
-      {/* Content */}
-      <div className="relative z-10">
-        <h3 className="text-lg font-display font-bold text-white mb-1 group-hover:text-mostar-light-blue transition-colors duration-300">
+        {/* Title */}
+        <h3 className="text-sm font-display font-bold text-white line-clamp-1 mb-1 transition-colors duration-200 group-hover:text-[#93C5FD]" title={title}>
           {title}
         </h3>
         {subtitle && (
-          <p className="text-xs text-white/40 font-medium mb-3">{subtitle}</p>
+          <p className="text-[10px] text-[#94A3B8]/70 font-mono line-clamp-1 mb-1">{subtitle}</p>
         )}
-        <p className="text-[13px] text-white/55 mb-5 leading-relaxed line-clamp-3">
+
+        {/* Description: Uniform 2 lines clamped */}
+        <p className="text-[11px] text-[#CBD5E1]/75 leading-relaxed line-clamp-2 h-8 mb-2.5 font-light">
           {description}
         </p>
+      </div>
 
-        <div className="flex flex-wrap gap-2">
-          {features.map((feature, index) => (
+      {/* Bottom Half: Features + Telemetry Prompt */}
+      <div className="relative z-10 pt-1">
+        {/* Feature Pills: Grand Luxury Styling */}
+        <div className="flex flex-wrap gap-1.5 h-[42px] overflow-hidden items-start mb-2">
+          {features.slice(0, 4).map((feature, index) => (
             <div
               key={index}
-              className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-full border bg-black/20 ${classes.border}`}
+              className="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-full border border-[#35577D]/30 bg-[#141E30]/70 text-[9px] text-[#E2E8F0] shadow-sm"
             >
-              <div className={`h-1.5 w-1.5 rounded-full ${classes.dot}`} />
-              <span className="text-[11px] text-white/70">{feature}</span>
+              <span className="h-1 w-1 rounded-full bg-[#35577D] shrink-0" />
+              <span className="truncate max-w-[95px]">{feature}</span>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Scrolling code bg */}
-      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-20 transition-opacity duration-500">
-        <div className="font-mono text-[9px] text-white/30">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="my-0.5">
-              {`> ${title.split(' ')[0].toLowerCase()}_module.init();`}
-            </div>
-          ))}
+        {/* Telemetry module command prompt */}
+        <div className="pt-2 border-t border-[#35577D]/20 flex items-center justify-between font-mono text-[9px] text-[#94A3B8]/50 group-hover:text-[#CBD5E1] transition-colors">
+          <span className="truncate">{`> ${moduleSlug}_module.init();`}</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2C5364] animate-pulse shrink-0 ml-1 shadow-[0_0_8px_#2C5364]" />
         </div>
       </div>
     </div>

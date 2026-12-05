@@ -6,26 +6,26 @@
 
 @layer base {
   :root {
-    --background: 220 30% 5%;
+    --background: 216 41% 13%; /* #141E30 */
     --foreground: 210 40% 98%;
-    --card: 220 30% 7%;
+    --card: 216 38% 16%;
     --card-foreground: 210 40% 98%;
-    --popover: 220 30% 7%;
+    --popover: 216 41% 14%;
     --popover-foreground: 210 40% 98%;
-    --primary: 195 100% 50%;
-    --primary-foreground: 220 30% 5%;
-    --secondary: 220 20% 12%;
+    --primary: 212 39% 35%; /* #35577D */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 198 39% 28%; /* #2C5364 */
     --secondary-foreground: 210 40% 98%;
-    --muted: 220 20% 15%;
-    --muted-foreground: 215 20% 60%;
-    --accent: 195 100% 50%;
-    --accent-foreground: 220 30% 5%;
+    --muted: 216 28% 20%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 198 39% 28%; /* #2C5364 */
+    --accent-foreground: 210 40% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 215 25% 15%;
-    --input: 215 25% 15%;
-    --ring: 195 100% 50%;
-    --radius: 0.5rem;
+    --border: 212 35% 24%;
+    --input: 212 35% 24%;
+    --ring: 212 39% 45%;
+    --radius: 0.75rem;
   }
 }
 
@@ -36,13 +36,56 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-    background: #0A0E17;
+    background: radial-gradient(ellipse 85% 65% at 50% 12%, #1e3352 0%, #141E30 55%, #0c1522 100%);
+    min-height: 100vh;
   }
+
+  /* 4K Hardware Acceleration & Razor Sharp Rendering */
+  canvas, img, video {
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+
+/* ── Navy Mirage Design Tokens (#141E30 & #35577D) ── */
+.bg-navy-mirage-canvas {
+  background: #141E30;
+  background-image: radial-gradient(ellipse 85% 65% at 50% 12%, rgba(53, 87, 125, 0.28) 0%, rgba(20, 30, 48, 0.85) 55%, #0c1522 100%);
+}
+
+.navy-mirage-pill {
+  background: linear-gradient(90deg, #141E30 0%, #35577D 100%);
+  border: 1px solid rgba(53, 87, 125, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(20, 30, 48, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.navy-mirage-pill-reverse {
+  background: linear-gradient(90deg, #35577D 0%, #141E30 100%);
+  border: 1px solid rgba(53, 87, 125, 0.5);
+  box-shadow: 0 4px 20px -2px rgba(20, 30, 48, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.navy-mirage-pill-solid {
+  background: #141E30;
+  border: 1px solid rgba(53, 87, 125, 0.45);
+  box-shadow: 0 4px 20px -2px rgba(20, 30, 48, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.navy-mirage-card {
+  background: linear-gradient(145deg, rgba(20, 30, 48, 0.95) 0%, rgba(28, 45, 68, 0.88) 50%, rgba(15, 26, 40, 0.96) 100%);
+  border: 1px solid rgba(53, 87, 125, 0.4);
+  box-shadow: 0 12px 40px -4px rgba(12, 21, 34, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 /* ── Typography ── */
@@ -54,24 +97,32 @@
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* ── Glow Effects ── */
+/* ── Sovereign Luxury Glow Effects ── */
 .text-glow-blue {
-  text-shadow: 0 0 10px rgba(51, 161, 255, 0.7);
+  text-shadow: 0 0 12px rgba(53, 87, 125, 0.75);
 }
 
 .text-glow-cyan {
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+  text-shadow: 0 0 12px rgba(44, 83, 100, 0.75);
 }
 
 .text-glow-green {
-  text-shadow: 0 0 10px rgba(0, 255, 157, 0.7);
+  text-shadow: 0 0 12px rgba(53, 87, 125, 0.65);
 }
 
-/* ── Glassmorphism ── */
+/* ── Grand Luxury Glassmorphism & Pill Framing ── */
 .glassmorphism {
-  background: rgba(10, 14, 23, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 30, 48, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(53, 87, 125, 0.3);
+  box-shadow: 0 12px 36px -4px rgba(15, 32, 39, 0.65);
+}
+
+.luxury-pill {
+  background: linear-gradient(90deg, #141E30 0%, #243B55 50%, #35577D 100%);
+  border: 1px solid rgba(53, 87, 125, 0.45);
+  box-shadow: 0 4px 20px -2px rgba(15, 32, 39, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 /* ── Text Gradient ── */
@@ -89,22 +140,9 @@
   100% { background-position: 0% 50%; }
 }
 
-/* ── Scanline Overlay ── */
+/* ── Scanline Overlay (Disabled for 4K Sharpness & Clarity) ── */
 .scanline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 999;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 212, 255, 0.015) 2px,
-    rgba(0, 212, 255, 0.015) 4px
-  );
+  display: none;
 }
 
 /* ── Loading Overlay ── */
@@ -138,28 +176,30 @@
   50% { opacity: 0.8; transform: scale(1.05); }
 }
 
-/* ── Cyber Button ── */
+/* ── Grand Luxury Cyber Button ── */
 .button-cyber {
   padding: 12px 28px;
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 57, 230, 0.15));
-  border: 1px solid rgba(0, 212, 255, 0.3);
-  border-radius: 8px;
-  color: #00ffff;
+  background: linear-gradient(135deg, #141E30 0%, #35577D 100%);
+  border: 1px solid rgba(53, 87, 125, 0.45);
+  border-radius: 9999px;
+  color: #F8FAFC;
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 14px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   text-decoration: none;
-  transition: all 0.4s ease;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
+  box-shadow: 0 4px 20px -2px rgba(15, 32, 39, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .button-cyber:hover {
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(0, 57, 230, 0.25));
-  border-color: rgba(0, 212, 255, 0.6);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  background: linear-gradient(135deg, #18283E 0%, #456F9E 100%);
+  border-color: rgba(44, 83, 100, 0.8);
+  box-shadow: 0 8px 30px rgba(20, 30, 48, 0.8), 0 0 15px rgba(53, 87, 125, 0.4);
   transform: translateY(-2px);
+  color: #FFFFFF;
 }
 
 /* ── Nav Link ── */
@@ -174,7 +214,7 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #00ffff, #0039e6);
+  background: linear-gradient(90deg, #35577D, #2C5364);
   transition: width 0.3s ease;
 }
 
@@ -198,22 +238,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0E17;
+  background: #0F2027;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 212, 255, 0.2);
+  background: rgba(53, 87, 125, 0.35);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 212, 255, 0.4);
+  background: rgba(53, 87, 125, 0.65);
 }
 
 /* ── Selection ── */
 ::selection {
-  background: rgba(0, 212, 255, 0.3);
-  color: white;
+  background: rgba(44, 83, 100, 0.5);
+  color: #F8FAFC;
 }
 
 /* ── Line Clamp ── */
@@ -250,5 +290,25 @@
 
 .animate-spin-slow {
   animation: spin-slow 12s linear infinite;
+}
+
+/* ── Staggered Animation Utilities ── */
+@layer utilities {
+  .animation-delay-75 { animation-delay: 75ms; }
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-150 { animation-delay: 150ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-250 { animation-delay: 250ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-350 { animation-delay: 350ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-600 { animation-delay: 600ms; }
+  .animation-delay-700 { animation-delay: 700ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+  .animation-delay-900 { animation-delay: 900ms; }
+  .animation-delay-1000 { animation-delay: 1000ms; }
+  .animation-delay-1100 { animation-delay: 1100ms; }
+  .animation-delay-1200 { animation-delay: 1200ms; }
 }
 

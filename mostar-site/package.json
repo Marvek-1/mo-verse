@@ -1,0 +1,22 @@
+{
+  "name": "mostar-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env PREVIEW=true astro dev",
+    "check": "node scripts/check-content.mjs",
+    "build": "node scripts/check-content.mjs && astro build && node scripts/postbuild.mjs",
+    "build:preview": "cross-env PREVIEW=true OUT_DIR=dist-preview node scripts/check-content.mjs && cross-env PREVIEW=true astro build --outDir dist-preview && cross-env PREVIEW=true OUT_DIR=dist-preview node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "validate": "html-validate dist"
+  },
+  "dependencies": {
+    "astro": "^7.3.3"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "gray-matter": "^4.0.3",
+    "html-validate": "^9.0.0"
+  }
+}

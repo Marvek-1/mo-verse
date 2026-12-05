@@ -1,8 +1,11 @@
 export interface BaseModel {
   id: string;
+  internalCode?: string;
   name: string;
   maker: string;
   usedFor: string;
+  guardianId?: string;
+  guardianName?: string;
   license?: string;
   licenseUrl?: string;
   verifiedOn?: string;
@@ -11,6 +14,48 @@ export interface BaseModel {
 }
 
 export const baseModels: BaseModel[] = [
+  {
+    id: 'dcx0',
+    internalCode: 'DCX0',
+    name: 'phi-4',
+    maker: 'Microsoft',
+    usedFor: 'Analysis & pattern anomaly reading with uncertainty bounds',
+    guardianId: 'tsatse',
+    guardianName: 'TsaTse Fly',
+    license: 'MIT',
+    licenseUrl: 'https://huggingface.co/microsoft/phi-4',
+    verifiedOn: '2026-09-20',
+    approvedBy: 'Founder',
+    public: true,
+  },
+  {
+    id: 'dcx1',
+    internalCode: 'DCX1',
+    name: 'qwen2.5',
+    maker: 'Alibaba Cloud (Qwen)',
+    usedFor: 'Judgement support & covenant evaluation',
+    guardianId: 'woo',
+    guardianName: 'Woo',
+    license: 'Apache 2.0',
+    licenseUrl: 'https://github.com/QwenLM/Qwen2.5',
+    verifiedOn: '2026-09-20',
+    approvedBy: 'Founder',
+    public: true,
+  },
+  {
+    id: 'dcx2',
+    internalCode: 'DCX2',
+    name: 'mistral',
+    maker: 'Mistral AI',
+    usedFor: 'Execution support & coordinated task sequencing',
+    guardianId: 'mo',
+    guardianName: 'Mo',
+    license: 'Apache 2.0',
+    licenseUrl: 'https://github.com/mistralai/mistral-src',
+    verifiedOn: '2026-09-20',
+    approvedBy: 'Founder',
+    public: true,
+  },
   {
     id: 'deepseek-r1',
     name: 'DeepSeek-R1',

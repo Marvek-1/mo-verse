@@ -2,12 +2,14 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 
 interface SeamlessVideoPlayerProps {
   src: string;
+  poster?: string;
   className?: string;
   crossfadeDurationMs?: number;
 }
 
 export const SeamlessVideoPlayer: React.FC<SeamlessVideoPlayerProps> = ({
   src,
+  poster,
   className = 'w-full h-full object-cover',
   crossfadeDurationMs = 1200,
 }) => {
@@ -90,6 +92,8 @@ export const SeamlessVideoPlayer: React.FC<SeamlessVideoPlayerProps> = ({
       <video
         ref={video1Ref}
         src={src}
+        poster={poster}
+        autoPlay
         muted
         playsInline
         preload="auto"
@@ -104,6 +108,7 @@ export const SeamlessVideoPlayer: React.FC<SeamlessVideoPlayerProps> = ({
       <video
         ref={video2Ref}
         src={src}
+        poster={poster}
         muted
         playsInline
         preload="auto"
@@ -113,9 +118,6 @@ export const SeamlessVideoPlayer: React.FC<SeamlessVideoPlayerProps> = ({
           activeVideo === 2 ? 'opacity-100 z-[2]' : 'opacity-0 z-[1]'
         }`}
       />
-
-      {/* Subtle ambient scanline and tint overlay for cinematic depth */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-mostar-dark/80 via-transparent to-mostar-dark/70 z-[3]" />
     </div>
   );
 };

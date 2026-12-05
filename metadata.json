@@ -1,6 +1,6 @@
 {
-  "name": "Mostar Industries",
-  "description": "An interactive digital showcase for Mostar Intelligent Systems and the Mo-Verse lore, featuring agents, guardians, consciousness layers, core drivers, and artifacts.",
+  "name": "MoStar Intelligent Systems",
+  "description": "MoStar Intelligent Systems builds governed AI rooted in African knowledge. Answers show their sources, corrections stay on the record, and people decide.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

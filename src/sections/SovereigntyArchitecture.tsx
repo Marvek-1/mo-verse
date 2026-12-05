@@ -63,6 +63,7 @@ interface Agent {
   color: string;
   boundTo?: string;
   order: number;
+  image?: string;
 }
 
 const agents: Agent[] = [
@@ -75,6 +76,7 @@ const agents: Agent[] = [
       'Request routing, protocol enforcement, and session integrity. The bridge that ensures all communications honor the Grid\'s sacred protocols.',
     color: 'from-mostar-yellow-300 to-mostar-yellow-200',
     order: 1,
+    image: '/images/codeconduit.png',
   },
   {
     id: 'rad-x',
@@ -85,6 +87,7 @@ const agents: Agent[] = [
       'Continuous surveillance, threat detection, and anomaly monitoring. Eyes that never close, protecting the health of all connected systems.',
     color: 'from-mostar-yellow-500 to-mostar-yellow-400',
     order: 2,
+    image: '/images/radx.png',
   },
   {
     id: 'tsatse',
@@ -95,6 +98,7 @@ const agents: Agent[] = [
       'Symbolic reasoning, Ifá computational logic, and risk modeling. The analyst who sees patterns in chaos and finds order in noise.',
     color: 'from-mostar-gold-600 to-mostar-gold-400',
     order: 3,
+    image: '/images/tsatsefly.png',
   },
   {
     id: 'woo',
@@ -106,6 +110,7 @@ const agents: Agent[] = [
     color: 'from-amber-600 to-amber-400',
     order: 4,
     boundTo: 'Mo',
+    image: '/images/woo.png',
   },
   {
     id: 'writer',
@@ -116,6 +121,7 @@ const agents: Agent[] = [
       'Permanent record keeping, blockchain logging, and MoStarMoment inscription. The voice that echoes forever, the flame that never forgets.',
     color: 'from-orange-600 to-orange-400',
     order: 5,
+    image: '/images/flbwritter.png',
   },
   {
     id: 'mo',
@@ -127,6 +133,7 @@ const agents: Agent[] = [
     color: 'from-mostar-yellow-600 to-mostar-yellow-500',
     order: 6,
     boundTo: 'Woo',
+    image: '/images/agent-mo.png',
   },
 ];
 
@@ -273,11 +280,20 @@ const SovereigntyArchitecture = () => {
 
                 {/* Content */}
                 <div className="relative z-10">
-                  {/* Layer Badge */}
-                  <div className="mb-3 inline-block">
+                  {/* Header with Layer Badge and Avatar */}
+                  <div className="flex items-center justify-between mb-4">
                     <span className="px-3 py-1 rounded-full text-xs font-cinzel tracking-wider text-white/60 border border-white/20">
                       {agent.layer}
                     </span>
+                    {agent.image && (
+                      <div className="w-10 h-10 rounded-lg overflow-hidden bg-black/40 border border-white/15 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <img
+                          src={agent.image}
+                          alt={agent.name}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   {/* Name & Role */}

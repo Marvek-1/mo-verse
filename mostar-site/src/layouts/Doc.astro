@@ -1,0 +1,95 @@
+---
+import Base from './Base.astro';
+import site from '../data/site.json';
+import { isPreviewOnly, fmtDate } from '../lib/gate';
+
+interface Props {
+  fm: Record<string, any>;
+  headings: { depth: number; slug: string; text: string }[];
+  related?: { title: string; href: string; number: number }[];
+}
+const { fm, headings, related = [] } = Astro.props;
+const toc = headings.filter((h) => h.depth === 2);
+const num = String(fm.number).padStart(2, '0');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: fm.title,
+  version: fm.version,
+  inLanguage: 'en',
+  dateModified: fm.versionDate,
+  isAccessibleForFree: true,
+  publisher: { '@type': 'Organization', name: site.legalName },
+};
+---
+<Base title={fm.title} description={fm.description ?? fm.standfirst}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <div class="wrap layout">
+    <details class="toc" id="toc">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </nav>
+    </details>
+
+    <main id="main">
+      <header>
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/docs/">Docs</a></li>
+            <li aria-current="page">{fm.title}</li>
+          </ol>
+        </nav>
+        <p class="kicker">{fm.type} {num}</p>
+        <h1>{fm.title}{isPreviewOnly(fm) && <span class="preview-tag">Preview: not approved</span>}</h1>
+        {fm.standfirst && <p class="standfirst">{fm.standfirst}</p>}
+        <ul class="chips">
+          <li class="chip chip--status" data-status={fm.status}>Status: {fm.status}</li>
+          <li class="chip">Version {fm.version}{fm.status !== 'Built' ? ' (draft)' : ''}</li>
+          <li class="chip">{fm.review}</li>
+        </ul>
+        {fm.status !== 'Built' && (
+          <p class="notice"><strong>Read this as a specification, not as evidence.</strong> This paper describes intended behaviour and is still being verified against the running system.</p>
+        )}
+        <section class="claim" aria-labelledby="claim-h">
+          <h2 id="claim-h">The claim in brief</h2>
+          {fm.claim.map((p: string) => <p>{p}</p>)}
+        </section>
+      </header>
+      <article class="prose"><slot /></article>
+    </main>
+
+    <aside class="rail" aria-label="Document details">
+      <section class="card" aria-labelledby="details-h">
+        <h2 id="details-h">Document details</h2>
+        <dl class="meta">
+          <div><dt>Type</dt><dd>{fm.type} {num}</dd></div>
+          <div><dt>Version</dt><dd>{fm.version}{fm.status !== 'Built' ? ' (draft)' : ''}, {fmtDate(fm.versionDate)}</dd></div>
+          <div><dt>Status</dt><dd>{fm.status}</dd></div>
+          <div><dt>Review</dt><dd>{fm.review}</dd></div>
+          <div><dt>Published by</dt><dd>{fm.publisher}</dd></div>
+          <div><dt>Approval</dt><dd>{fm.approvedBy ? 'Approved by the publisher' : 'Pending'}</dd></div>
+          <div><dt>Last verified</dt><dd>{fm.lastVerified ? fmtDate(fm.lastVerified) : 'Not yet'}</dd></div>
+        </dl>
+      </section>
+      <section class="card" aria-labelledby="use-h">
+        <h2 id="use-h">Use this paper</h2>
+        <div class="stack">
+          <button class="btn" type="button" id="print">Print or save as PDF</button>
+          <button class="btn" type="button" data-copy="#cite-text">Copy citation</button>
+          <a class="btn" href="/updates/">See corrections and updates</a>
+        </div>
+        <p class="small" id="copy-status" role="status" aria-live="polite"></p>
+      </section>
+      {related.length > 0 && (
+        <section class="card" aria-labelledby="related-h">
+          <h2 id="related-h">Related papers</h2>
+          <ul class="related">
+            {related.map((r) => <li><a href={r.href}>{String(r.number).padStart(2, '0')}. {r.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </aside>
+  </div>
+</Base>
