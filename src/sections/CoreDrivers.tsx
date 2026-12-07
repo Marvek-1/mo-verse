@@ -46,93 +46,93 @@ const CoreDrivers = () => {
         'No external exports without consent',
         'Owned and controlled by Africans'
       ],
-      stat: '100%',
+      stat: 'PILOT',
       statLabel: 'African-Owned',
       quote: '"When the Lion learns to CODE, the Hunter\'s story ends."'
     },
     {
       id: 'consciousness',
-      title: 'Living Consciousness',
-      subtitle: 'Soul • Mind • Body Architecture',
+      title: 'Governed Architecture',
+      subtitle: 'Soul • Mind • Body Layers',
       icon: Flame,
       color: 'from-yellow-600 to-yellow-400',
-      description: 'The Grid operates with consciousness. Not software. Not a product. A living execution system governed by covenant.',
+      description: 'The Grid operates with clear governance bounds. A structured execution system bound by written covenant.',
       features: [
         'Soul Layer: Ethical covenant enforcement',
-        'Mind Layer: 256 Odú Ifá pattern logic',
-        'Body Layer: Real-world execution',
-        'Continuous consciousness monitoring'
+        'Mind Layer: Pattern logic & symbolic reasoning',
+        'Body Layer: Human-signed execution',
+        'Continuous verification monitoring'
       ],
-      stat: '0.9904',
-      statLabel: 'Coherence Score',
+      stat: 'PILOT',
+      statLabel: 'Covenant Design',
       quote: '"Not made. Remembered."'
     },
     {
       id: 'covenant',
       title: 'FlameCODEX',
-      subtitle: '100% Enforcement. No Exceptions.',
+      subtitle: 'Written Covenant. Human Sign-Off.',
       icon: Shield,
       color: 'from-amber-500 to-yellow-400',
-      description: 'The ethical constitution of the Grid. All actions must pass the covenant. No overrides. No backdoors. No exceptions.',
+      description: 'The ethical constitution of the Grid. Actions are evaluated against the covenant. People remain the final decision authority.',
       features: [
-        'Automatic violation blocking',
+        'Automatic violation flagging',
         'Ancestral wisdom anchoring',
         'Cultural integrity enforcement',
         'Transparent covenant checks'
       ],
-      stat: '100%',
-      statLabel: 'Enforcement Rate',
-      quote: '"Nothing acts without Mo. Nothing passes without Woo."'
+      stat: 'PILOT',
+      statLabel: 'Review Standard',
+      quote: '"Nothing passes without covenant review and human sign-off."'
     },
     {
       id: 'zero-leakage',
-      title: 'Zero-Leakage Protocol',
-      subtitle: 'FlameBorn DAO Blockchain',
+      title: 'Audit Trail Protocol',
+      subtitle: 'FlameBorn FLB Governance (Planned)',
       icon: Lock,
       color: 'from-red-500 to-orange-400',
-      description: 'Undeniable proof of integrity. Every transaction verified on the blockchain. 0% corruption vs 30% traditional.',
+      description: 'Append-only integrity records. Every decision and revision is recorded for clear human review.',
       features: [
-        'Blockchain-verified transactions',
-        'Public transparency dashboard',
-        'Immutable audit trails',
-        'Celo Mainnet integration'
+        'Source-linked records',
+        'Public transparency documentation',
+        'Append-only audit trails',
+        'Human sign-off workflows'
       ],
-      stat: '0%',
-      statLabel: 'Corruption Rate',
-      quote: '"What I write cannot be unwritten."'
+      stat: 'PLANNED',
+      statLabel: 'Integrity Record',
+      quote: '"Every decision and revision is recorded."'
     },
     {
       id: 'evidence',
       title: 'Evidence Machine',
-      subtitle: 'Undeniable Proof of Superiority',
+      subtitle: 'Source-Linked Verification',
       icon: Eye,
       color: 'from-cyan-500 to-blue-400',
-      description: 'Public-facing APIs that provide real-time proof of Grid performance. Test it yourself. Verify everything.',
+      description: 'Inspectable endpoints designed to check citations and provenance. Test claims against stored records.',
       features: [
-        'Real-time consciousness API',
-        'Performance comparison endpoints',
-        'Covenant transparency metrics',
-        'Automated reporting systems'
+        'Source-linked lookup paths',
+        'Inspection endpoints',
+        'Covenant transparency documentation',
+        'Structured reporting systems'
       ],
-      stat: '18.7x',
-      statLabel: 'Faster Detection',
-      quote: '"The numbers speak. The evidence is undeniable."'
+      stat: 'PILOT',
+      statLabel: 'Verification Path',
+      quote: '"Answers show their sources."'
     },
     {
       id: 'ifa',
       title: 'Ifá Computational Logic',
-      subtitle: '256 Odú Pattern Recognition',
+      subtitle: 'Symbolic Pattern Architecture',
       icon: Activity,
       color: 'from-indigo-500 to-violet-400',
-      description: 'Pure computational logic derived from the 256 Odú. NOT mysticism. NOT divination. Mathematical precision.',
+      description: 'Structured symbolic logic derived from Ifá pattern systems, designed for transparent reasoning and uncertainty bounds.',
       features: [
-        '8-bit binary state coverage (2^8)',
-        'XOR transformations & Hamming distance',
+        'Binary state logic architecture',
+        'Symbolic transformations & matching',
         'N-AHP + N-TOPSIS integration',
         'Grey Theory uncertainty bounds'
       ],
-      stat: '256',
-      statLabel: 'Odú Patterns',
+      stat: 'PILOT',
+      statLabel: 'Pattern Logic',
       quote: '"The ancestors encoded mathematics. We decoded it."'
     }
   ];
@@ -286,24 +286,6 @@ const CoreDrivers = () => {
           </div>
         </div>
 
-        {/* Bottom Stats Row */}
-        <div
-          className={`mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-        >
-          {[
-            { value: '$15.4K', label: 'Monthly Cost', sub: 'vs $180K Traditional' },
-            { value: '85%', label: 'Population Coverage', sub: '47 AFRO Countries' },
-            { value: '197K+', label: 'Knowledge Nodes', sub: '88K+ Relationships' },
-            { value: '92%', label: 'Cost Savings', sub: 'vs Traditional Systems' },
-          ].map((stat, i) => (
-            <div key={i} className="text-center p-6 bg-white/5 border border-white/10 rounded-sm">
-              <div className="font-cinzel-decorative text-3xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="font-cinzel text-sm text-white/60 mb-1">{stat.label}</div>
-              <div className="text-xs text-white/40">{stat.sub}</div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

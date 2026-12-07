@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import ChatBot from '../components/ChatBot';
 import BackgroundField from '../components/BackgroundField';
 import { useQuery } from '@tanstack/react-query';
-import { Shield, Globe, Database, Brain as BrainIcon, Zap, Activity, Server, CloudLightning, Satellite } from 'lucide-react';
+import { Shield, Globe, Database, Brain as BrainIcon, Zap, Activity, Server, Satellite } from 'lucide-react';
 import LoadingOverlay from '../components/hub/LoadingOverlay';
 import HeroSection from '../components/hub/HeroSection';
 import HubTabs from '../components/hub/HubTabs';
@@ -28,109 +27,104 @@ const MostarHub = () => {
     staleTime: 30000,
   });
 
-  // === Live Activity Feed — Reflecting True MoStar Operations ===
+  // === Pilot Activity Log ===
   const activityFeed: ActivityFeedItem[] = [
     {
       id: 1,
       type: 'diagnosis',
-      message: 'Assessor processed 342 new environmental signals — 28 flagged for contamination risk. Judge reviewing ethics layer.',
-      time: '47 seconds ago',
+      message: 'Sentinel logged pilot environmental signals — flagged records routed for human review.',
+      time: 'Pilot log',
       icon: <Activity className="h-5 w-5 text-mostar-magenta" />,
     },
     {
       id: 2,
       type: 'coordination',
-      message: 'Overlord synchronized state across 9 agents — grid harmony restored to 99.97%.',
-      time: '3 minutes ago',
+      message: 'Mo synchronized canonical entity workflow across the Grid.',
+      time: 'Pilot log',
       icon: <Zap className="h-5 w-5 text-mostar-light-blue" />,
     },
     {
-      id: 3,
+      id: 'integration',
       type: 'integration',
-      message: 'Code Conduit relayed diagnostics from NeonDB to Judge & Executor layers — all transaction hashes verified.',
-      time: '9 minutes ago',
+      message: 'Code Conduit relayed diagnostics to knowledge-graph memory with recorded revisions.',
+      time: 'Pilot log',
       icon: <Database className="h-5 w-5 text-mostar-cyan" />,
-    },
+    } as unknown as ActivityFeedItem,
     {
       id: 4,
       type: 'doctrine',
-      message: 'Oracle (Flame Born Writer) updated Doctrine manifest v3.4 — approved by Ethics Council. Ethos sync distributed.',
-      time: '14 minutes ago',
+      message: 'FlameBorn Writer appended a provenance record approved under human sign-off.',
+      time: 'Pilot log',
       icon: <BrainIcon className="h-5 w-5 text-mostar-green" />,
     },
     {
       id: 5,
       type: 'medical',
-      message: 'RAD-X-FLB completed pathogen cluster modeling across 54 regions — new predictive layer deployed to Grid.',
-      time: '24 minutes ago',
+      message: 'RAD-X-FLB traced root-cause surveillance inputs across pilot zones.',
+      time: 'Pilot log',
       icon: <Server className="h-5 w-5 text-mostar-yellow" />,
     },
     {
       id: 6,
       type: 'policy',
-      message: 'TsaTse Fly completed transparency reform map for Central Authority nodes — awaiting Overlord signature.',
-      time: '38 minutes ago',
+      message: 'Atlas-M prepared logistics alignment scenarios awaiting human authority sign-off.',
+      time: 'Pilot log',
       icon: <Globe className="h-5 w-5 text-mostar-cyan" />,
     },
     {
       id: 7,
       type: 'stabilization',
-      message: 'Woo balanced user sentiment metrics — emotional resonance stable at 98.4%.',
-      time: '1 hour ago',
+      message: 'Woo-Tak completed advisory covenant review on boundary checks.',
+      time: 'Pilot log',
       icon: <BrainIcon className="h-5 w-5 text-mostar-pink" />,
     },
     {
       id: 8,
       type: 'security',
-      message: 'Executor neutralized rogue data packet in Layer 7 — quarantine success. System audit by Assessor pending.',
-      time: '1 hour 20 minutes ago',
+      message: 'The Operator held execution pending explicit human sign-off.',
+      time: 'Pilot log',
       icon: <Shield className="h-5 w-5 text-mostar-red" />,
     },
     {
       id: 9,
       type: 'satellite',
-      message: 'New orbital relay from SentinelNet connected — global telemetry expanded by 11%.',
-      time: '2 hours ago',
+      message: 'Sentinel telemetry channel connected for Akwa Ibom pilot review.',
+      time: 'Pilot log',
       icon: <Satellite className="h-5 w-5 text-mostar-purple" />,
     },
   ];
 
-  // === Overlord Grid Harmony — System Performance Graph ===
+  // === Pilot System Series ===
   const performanceData: ChartDataPoint[] = [
-    { name: '00:00', value: 93 },
-    { name: '03:00', value: 94 },
-    { name: '06:00', value: 96 },
-    { name: '09:00', value: 98 },
-    { name: '12:00', value: 99 },
-    { name: '15:00', value: 97 },
-    { name: '18:00', value: 99 },
-    { name: '21:00', value: 98 },
-    { name: '24:00', value: 99 },
+    { name: 'Phase 1', value: 0 },
+    { name: 'Phase 2', value: 0 },
+    { name: 'Phase 3', value: 0 },
   ];
 
-  // === AI System Load — Reflecting All 9 MoStar Agents ===
+  // === Entity Role Weights ===
   const aiSystemsData: ChartDataPoint[] = [
-    { name: 'Overlord (Cognitive Core)', value: 22 },
-    { name: 'Assessor (Signal Analysis)', value: 15 },
-    { name: 'Judge (Verdict Engine)', value: 14 },
-    { name: 'Executor (Action Layer)', value: 13 },
-    { name: 'Oracle (Doctrine Keeper)', value: 10 },
-    { name: 'Code Conduit (Bridge)', value: 8 },
-    { name: 'RAD-X-FLB (Health AI)', value: 7 },
-    { name: 'TsaTse Fly (Policy AI)', value: 6 },
-    { name: 'Woo (Emotional AI)', value: 5 },
+    { name: 'Mo', value: 1 },
+    { name: 'Code Conduit', value: 1 },
+    { name: 'Chronicles', value: 1 },
+    { name: 'FlameBorn Writer', value: 1 },
+    { name: 'Woo-Tak', value: 1 },
+    { name: 'Sentinel', value: 1 },
+    { name: 'Atlas-M', value: 1 },
+    { name: 'Sovereign Healer', value: 1 },
+    { name: 'Oracle', value: 1 },
+    { name: 'The Operator', value: 1 },
+    { name: 'Nyame', value: 1 },
   ];
 
-  // === Security Integrity — Grid Event Reports ===
+  // === Review Log Series ===
   const securityData: ChartDataPoint[] = [
-    { name: 'Mon', value: 8 },
-    { name: 'Tue', value: 7 },
-    { name: 'Wed', value: 10 },
-    { name: 'Thu', value: 6 },
-    { name: 'Fri', value: 9 },
-    { name: 'Sat', value: 12 },
-    { name: 'Sun', value: 5 },
+    { name: 'Mon', value: 0 },
+    { name: 'Tue', value: 0 },
+    { name: 'Wed', value: 0 },
+    { name: 'Thu', value: 0 },
+    { name: 'Fri', value: 0 },
   ];
+
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -198,7 +192,6 @@ const MostarHub = () => {
       </main>
 
       <Footer />
-      <ChatBot />
     </div>
   );
 };

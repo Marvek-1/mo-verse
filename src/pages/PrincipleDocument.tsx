@@ -1,26 +1,18 @@
 // src/pages/PrincipleDocument.tsx
 import React, { useEffect, useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { useParams, Link } from 'react-router-dom';
 import { getPrincipleBySlug, PRINCIPLES, PrinciplePaper } from '@/data/principles';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import { ArrowLeft, Copy, Check, Printer, Shield, BookOpen, ExternalLink, Calendar, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, Copy, Check, Printer, BookOpen } from 'lucide-react';
+import { AnimatedSection } from '@/components/AnimatedSection';
+import { useSmoothScroll } from '@/contexts/SmoothScrollContext';
 
 export default function PrincipleDocument() {
   const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
+  const { scrollToTarget } = useSmoothScroll();
   const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
 
   const paper: PrinciplePaper | undefined = slug ? getPrincipleBySlug(slug) : undefined;
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
 
   // Section observer for sticky TOC
   useEffect(() => {
@@ -36,7 +28,7 @@ export default function PrincipleDocument() {
       { rootMargin: '-80px 0px -60% 0px' }
     );
 
-    const headingElements = document.querySelectorAll('main h2[id]');
+    const headingElements = document.querySelectorAll('article h2[id]');
     headingElements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
@@ -45,11 +37,8 @@ export default function PrincipleDocument() {
   if (!paper) {
     if (!slug) {
       return (
-        <div className="min-h-screen bg-[#0b0f19] text-white flex flex-col justify-between">
-          <Navbar />
-          <BackgroundField opacity={0.12} fadeMask={false} color="#22d3ee" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
-          <main className="flex-grow pt-28 sm:pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto w-full">
-            <div className="text-center mb-12">
+        <div className="flex-1 flex flex-col pt-28 sm:pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative z-10 max-w-7xl mx-auto w-full">
+          <AnimatedSection animation="fadeUp" className="text-center mb-12">
               <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-3">
                 Foundational Constitution
               </span>
@@ -59,7 +48,7 @@ export default function PrincipleDocument() {
               <p className="text-white/70 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
                 Papers that state what each principle claims, what it does not, and how to check it.
               </p>
-            </div>
+            </AnimatedSection>
 
             <div className="space-y-6">
               {PRINCIPLES.map((p, idx) => (
@@ -98,30 +87,22 @@ export default function PrincipleDocument() {
                 </div>
               ))}
             </div>
-          </main>
-          <Footer />
-          <ChatBot />
         </div>
       );
     }
 
     return (
-      <div className="min-h-screen bg-[#0b0f19] text-white flex flex-col justify-between">
-        <Navbar />
-        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center pt-32 pb-16">
-          <div className="max-w-md p-8 rounded-2xl glassmorphism border border-white/10">
-            <h1 className="font-display font-bold text-2xl text-white mb-3">Principle Paper Not Found</h1>
-            <p className="text-white/60 mb-6 text-sm">The requested document does not exist in the MoStar public registry.</p>
-            <Link
-              to="/docs"
-              className="button-cyber inline-flex items-center gap-2"
-            >
-              <ArrowLeft className="w-4 h-4" /> View All Papers
-            </Link>
-          </div>
+      <div className="flex-1 flex flex-col items-center justify-center p-6 text-center pt-32 pb-16">
+        <div className="max-w-md p-8 rounded-2xl glassmorphism border border-white/10">
+          <h1 className="font-display font-bold text-2xl text-white mb-3">Principle Paper Not Found</h1>
+          <p className="text-white/60 mb-6 text-sm">The requested document does not exist in the MoStar public registry.</p>
+          <Link
+            to="/docs"
+            className="button-cyber inline-flex items-center gap-2"
+          >
+            <ArrowLeft className="w-4 h-4" /> View All Papers
+          </Link>
         </div>
-        <Footer />
-        <ChatBot />
       </div>
     );
   }
@@ -161,14 +142,14 @@ export default function PrincipleDocument() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-slate-100 flex flex-col selection:bg-cyan-500/30">
+    <div className="flex-1 flex flex-col w-full text-slate-100 selection:bg-cyan-500/30">
       {/* Print-specific style */}
       <style>{`
         @media print {
           header, footer, nav, aside, .no-print, button {
             display: none !important;
           }
-          body, .bg-\\[\\#0a0e17\\] {
+          body {
             background: #ffffff !important;
             color: #111111 !important;
           }
@@ -189,37 +170,31 @@ export default function PrincipleDocument() {
         }
       `}</style>
 
-      {/* Standard Header */}
-      <div className="no-print">
-        <BackgroundField opacity={0.09} fadeMask={false} color="#22d3ee" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
-        <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-5 pointer-events-none z-0" />
-        <Navbar />
-      </div>
-
-      {/* Main Container - Document Pages have strictly NO animated background */}
-      <div className="flex-grow pt-28 pb-20 px-4 sm:px-6 lg:px-8">
+      {/* Main Container */}
+      <div className="flex-1 pt-28 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 justify-center items-start">
           
           {/* Sticky Table of Contents Sidebar (Desktop) */}
           <aside className="no-print hidden lg:block w-64 sticky top-28 shrink-0">
-            <div className="bg-[#0f1422] border border-white/10 rounded-xl p-5 shadow-lg">
+            <div className="bg-[#0f1422]/90 border border-white/10 rounded-xl p-5 shadow-lg backdrop-blur-md">
               <div className="flex items-center gap-2 text-xs font-mono tracking-wider uppercase text-cyan-400 mb-4 pb-2 border-b border-white/10">
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Contents</span>
               </div>
               <nav className="space-y-1 text-sm font-sans">
                 {tocItems.map((item) => (
-                  <a
+                  <button
                     key={item.id}
-                    href={`#${item.id}`}
-                    className={`block py-1.5 px-2.5 rounded transition-colors text-xs ${
+                    type="button"
+                    onClick={() => scrollToTarget(item.id, -96)}
+                    className={`w-full text-left block py-1.5 px-2.5 rounded transition-colors text-xs cursor-pointer ${
                       activeSection === item.id
                         ? 'bg-cyan-500/15 text-cyan-300 font-medium'
                         : 'text-slate-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     {item.title}
-                  </a>
+                  </button>
                 ))}
               </nav>
 
@@ -244,7 +219,7 @@ export default function PrincipleDocument() {
           </aside>
 
           {/* Document Body Column: strictly ~68ch for optimal typographic readability */}
-          <main className="print-paper w-full max-w-[68ch] font-serif text-[17px] leading-[1.7] text-slate-200">
+          <article className="print-paper w-full max-w-[68ch] font-serif text-[17px] leading-[1.7] text-slate-200 bg-[#0b111f]/75 border border-[#35577D]/30 rounded-2xl p-6 sm:p-10 backdrop-blur-md">
             
             {/* Breadcrumb Navigation */}
             <div className="no-print mb-6 font-sans text-xs text-slate-400 flex items-center gap-2">
@@ -255,8 +230,8 @@ export default function PrincipleDocument() {
               <span className="text-slate-200">{paper.id}</span>
             </div>
 
-            {/* Document Header & Front Matter */}
-            <header className="mb-10 pb-8 border-b border-white/15">
+            {/* Document Front Matter */}
+            <div className="mb-10 pb-8 border-b border-white/15">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 font-sans">
                 <span className="text-xs font-mono px-2.5 py-1 rounded bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 font-medium">
                   {paper.id} · {paper.type} · {paper.version}
@@ -294,7 +269,7 @@ export default function PrincipleDocument() {
                   <dd className="font-mono text-slate-200">{paper.publisher}</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-400">Last Verified:</dt>
+                  <dt className="text-slate-400">Last Reviewed:</dt>
                   <dd className="font-mono text-slate-200">{paper.last_verified || 'Pending formal sign-off'}</dd>
                 </div>
                 <div>
@@ -302,7 +277,7 @@ export default function PrincipleDocument() {
                   <dd className="font-mono text-slate-200">{paper.approved_by || 'MoStar Technical Steering'}</dd>
                 </div>
               </dl>
-            </header>
+            </div>
 
             {/* Section 1: Abstract */}
             <section id="abstract" className="mb-10 scroll-mt-24">
@@ -441,13 +416,14 @@ export default function PrincipleDocument() {
                 {paper.references.map((ref) => (
                   <li id={`ref-${ref.number}`} key={ref.number} className="pl-1 leading-relaxed">
                     <span>{ref.text}</span>{' '}
-                    <a
-                      href="#defined-terms"
-                      className="text-cyan-400 hover:underline font-mono text-xs ml-1"
+                    <button
+                      type="button"
+                      onClick={() => scrollToTarget('defined-terms', -96)}
+                      className="text-cyan-400 hover:underline font-mono text-xs ml-1 cursor-pointer"
                       title="Back to text citation"
                     >
                       ↩ back to text
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ol>
@@ -500,13 +476,9 @@ export default function PrincipleDocument() {
               </div>
             </div>
 
-          </main>
+          </article>
         </div>
       </div>
-
-      {/* Footer */}
-      <Footer />
-      <ChatBot />
     </div>
   );
 }

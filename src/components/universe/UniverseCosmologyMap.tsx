@@ -70,7 +70,7 @@ export const UniverseCosmologyMap: React.FC = () => {
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest">
-                Active Constellation Grid
+                Pilot Constellation Grid
               </span>
             </div>
             <span className="text-[11px] font-mono text-white/40">

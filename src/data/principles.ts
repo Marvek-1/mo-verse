@@ -248,9 +248,9 @@ answer  None active. The query is shown with the answer.
     ],
     guarantees: [
       {
-        guarantee: "Historical assertions remain immutable; corrections are committed as distinct subsequent entries.",
+        guarantee: "Every decision and revision is recorded; corrections are committed as distinct subsequent entries.",
         nonGuarantee:
-          "Hash-chaining and cryptographic Merkle root proofs are currently pending implementation; the current ledger operates as an append-only file."
+          "Automated verification proofs across distributed nodes are currently pending implementation; the current ledger operates as an append-only file."
       },
       {
         guarantee: "Public audit queries return both the erratum and the corrective entry.",
@@ -260,7 +260,7 @@ answer  None active. The query is shown with the answer.
       {
         guarantee: "Every correction maintains an explicit pointer to the identifier of the superseded record.",
         nonGuarantee:
-          "Does not implement decentralized Byzantine consensus; authority resides under MoStar operational logs."
+          "Does not implement decentralized consensus; authority resides under MoStar operational logs."
       }
     ],
     howToCheck: [
@@ -270,7 +270,7 @@ answer  None active. The query is shown with the answer.
     ],
     limitations: [
       "Storage overhead grows monotonically with every amended record.",
-      "Cryptographic hash chaining remains pending implementation.",
+      "Automated cross-node audit linking remains pending implementation.",
       "Audit trail parsing requires clients to respect chronological revision pointers."
     ],
     versionHistory: [
@@ -305,9 +305,9 @@ When an error in stored knowledge or telemetry is identified, the entry is not m
 
 | Guarantees | Non-Guarantees |
 | :--- | :--- |
-| Historical assertions remain immutable; corrections are committed as distinct subsequent entries. | Hash-chaining and cryptographic Merkle root proofs are currently pending implementation; the current ledger operates as an append-only file. |
+| Every decision and revision is recorded; corrections are committed as distinct subsequent entries. | Automated verification proofs across distributed nodes are currently pending implementation; the current ledger operates as an append-only file. |
 | Public audit queries return both the erratum and the corrective entry. | Does not prevent errors from being initially recorded if validly submitted by authorized sources. |
-| Every correction maintains an explicit pointer to the identifier of the superseded record. | Does not implement decentralized Byzantine consensus; authority resides under MoStar operational logs. |
+| Every correction maintains an explicit pointer to the identifier of the superseded record. | Does not implement decentralized consensus; authority resides under MoStar operational logs. |
 
 *Table 1: Guarantees and Non-Guarantees for Principle 02.*
 
@@ -319,7 +319,7 @@ When an error in stored knowledge or telemetry is identified, the entry is not m
 
 ## 5. Limitations
 
-- The ledger is currently structured as an append-only sequential file; automated cryptographic hash-chaining verification across nodes is pending deployment.
+- The ledger is currently structured as an append-only sequential file; automated cross-node linking verification is pending deployment.
 - Consumers of raw queries must process superseding pointers to resolve current effective state.
 
 ## 6. Version History
@@ -371,7 +371,7 @@ This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It de
       {
         guarantee: "The system halts before consequential execution, remaining in a staged proposal state.",
         nonGuarantee:
-          "The adjudication store and API decision routes are currently in active development and do not yet verify operator identity and cryptographic role attributes at all endpoints."
+          "The adjudication store and API decision routes are currently in active development and do not yet verify operator identity and formal role attributes at all endpoints."
       },
       {
         guarantee: "Risk bounds and decision rationale are published to the operator before the seal is unlocked.",
@@ -426,7 +426,7 @@ No autonomous model in the MoStar architecture possesses the authority to dispat
 
 | Guarantees | Non-Guarantees |
 | :--- | :--- |
-| The system halts before consequential execution, remaining in a staged proposal state. | The adjudication store and API decision routes are currently in active development and do not yet verify operator identity and cryptographic role attributes at all endpoints. |
+| The system halts before consequential execution, remaining in a staged proposal state. | The adjudication store and API decision routes are currently in active development and do not yet verify operator identity and formal role attributes at all endpoints. |
 | Risk bounds and decision rationale are published to the operator before the seal is unlocked. | The system does not guarantee that a human decision-maker will always make optimal choices. |
 | Autonomous execution of gated actions is structurally prevented at the seal layer. | Non-consequential informational lookups are not gated behind human approval. |
 

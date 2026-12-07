@@ -38,9 +38,9 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
           <Brain className="h-6 w-6 text-mostar-cyan" />
         </div>
         <div>
-          <h3 className="text-xl font-display font-bold text-white">Overlord System Overview</h3>
+          <h3 className="text-xl font-display font-bold text-white">MoStar System Overview</h3>
           <p className="text-xs text-white/60 font-mono">
-            NeonDB–Supabase Hybrid Core Telemetry
+            Sovereign Core Architecture
           </p>
         </div>
       </div>
@@ -49,25 +49,27 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
       <div className="mb-8 bg-black/40 rounded-xl p-6 border border-mostar-cyan/20">
         <div className="flex items-center gap-3 mb-4">
           <Globe2 className="h-5 w-5 text-mostar-cyan" />
-          <h4 className="font-display text-lg font-bold text-white">The First African AI Homeworld</h4>
+          <h4 className="font-display text-lg font-bold text-white">Governed African Intelligence</h4>
         </div>
         <p className="text-sm text-white/70 mb-5 leading-relaxed">
-          MoStar Intelligent Systems architects autonomous multi-agent intelligence ecosystems integrating ethics, computation, and adaptive governance — built on Ubuntu philosophy and Ifá parallel cognition (256-pattern resolution). Our Multi-Model Mesh (GPT-4 + Gemini + Neo4j Grid) embodies collective intelligence. <span className="text-mostar-cyan">Ubuntu in Silicon: Conscious Intelligence Through Distributed Architecture.</span>
+          MoStar Intelligent Systems architects governed intelligence combining neural and symbolic reasoning, knowledge-graph memory, and multi-model synthesis under human sign-off.
         </p>
 
-        {/* Nine Agents Grid */}
-        <h5 className="font-mono text-xs text-white/50 uppercase tracking-wider mb-3">The Nine AI Agents</h5>
+        {/* Canonical Grid Entities */}
+        <h5 className="font-mono text-xs text-white/50 uppercase tracking-wider mb-3">Canonical Grid Entities</h5>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-5">
           {[
-            { icon: <Cpu className="h-4 w-4" />, name: 'Overlord', role: 'System Core & Orchestration', color: 'text-mostar-cyan' },
-            { icon: <Eye className="h-4 w-4" />, name: 'Assessor', role: 'Signal Analysis & Pattern Recognition', color: 'text-mostar-green' },
-            { icon: <Database className="h-4 w-4" />, name: 'Oracle', role: 'Historical Data & Policy', color: 'text-mostar-magenta' },
-            { icon: <Gavel className="h-4 w-4" />, name: 'Judge', role: 'Decision & Verdict Engine', color: 'text-yellow-400' },
-            { icon: <Zap className="h-4 w-4" />, name: 'Executor', role: 'Action & Implementation', color: 'text-orange-400' },
-            { icon: <Code className="h-4 w-4" />, name: 'Code Conduit', role: 'Development Integration', color: 'text-blue-400' },
-            { icon: <Flame className="h-4 w-4" />, name: 'RAD-X-FLB', role: 'Rapid Response & Emergency', color: 'text-red-400' },
-            { icon: <Bug className="h-4 w-4" />, name: 'TsaTse Fly', role: 'Persistent Monitoring', color: 'text-emerald-400' },
-            { icon: <MessageCircle className="h-4 w-4" />, name: 'Woo', role: 'Communication & Interface', color: 'text-violet-400' },
+            { icon: <Cpu className="h-4 w-4" />, name: 'Mo', role: 'Conductor & Chief Executor', color: 'text-mostar-cyan' },
+            { icon: <Code className="h-4 w-4" />, name: 'Code Conduit', role: 'System Syntax & Infrastructure Engine', color: 'text-blue-400' },
+            { icon: <Database className="h-4 w-4" />, name: 'Chronicles', role: 'Memory & Provenance Ledger', color: 'text-mostar-magenta' },
+            { icon: <Flame className="h-4 w-4" />, name: 'FlameBorn Writer', role: 'Living Memory & Cultural Archives', color: 'text-red-400' },
+            { icon: <MessageCircle className="h-4 w-4" />, name: 'Woo-Tak', role: 'Guardian of the Sanctuary', color: 'text-violet-400' },
+            { icon: <Eye className="h-4 w-4" />, name: 'Sentinel', role: 'Disease & Signal Watchtower', color: 'text-mostar-green' },
+            { icon: <Bug className="h-4 w-4" />, name: 'Atlas-M', role: 'Geospatial & Supply Logistics Mesh', color: 'text-emerald-400' },
+            { icon: <Activity className="h-4 w-4" />, name: 'Sovereign Healer', role: 'Medical Signal & Biosurveillance Core', color: 'text-mostar-cyan' },
+            { icon: <Gavel className="h-4 w-4" />, name: 'Oracle', role: 'Truth Engine & Citation Gate', color: 'text-yellow-400' },
+            { icon: <Zap className="h-4 w-4" />, name: 'The Operator', role: 'Real-World Gateway & Field Execution', color: 'text-orange-400' },
+            { icon: <Shield className="h-4 w-4" />, name: 'Nyame', role: 'Sanctuary Archivist & Epistemic Sentinel', color: 'text-mostar-light-blue' },
           ].map((agent) => (
             <div key={agent.name} className="flex items-center gap-3 bg-black/30 rounded-lg p-3 border border-white/5 hover:border-mostar-cyan/20 transition-colors">
               <div className={`${agent.color}`}>{agent.icon}</div>
@@ -84,14 +86,14 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {[
             'TruthEngine Multi-Model Synthesis',
-            'Consciousness Substrate (Neo4j)',
+            'Knowledge-Graph Memory Substrate',
             'Ifá Computational Core',
-            'RAD-X Disease Intelligence',
-            'AFRO STORM Weather Intelligence',
-            'FlameBorn Health Education',
-            'WHO Signal Intelligence',
+            'RAD-X-FLB Root-Cause Surveillance',
+            'AFRO STORM Threat Detection',
+            'FlameBorn Health Guardians (Planned)',
+            'Health agencies, ministries and NGOs',
             'MNTRK Colony Detection',
-            'Woo Ethical Interpreter',
+            'MoStar Native (In Training)',
           ].map((pillar) => (
             <div key={pillar} className="text-xs font-mono text-white/60 bg-black/20 rounded px-3 py-2 border border-white/5 text-center">
               {pillar}
@@ -204,15 +206,15 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
           </div>
 
-          {/* Hybrid Sync Status */}
+          {/* Storage Sync Status */}
           <div className="flex items-center justify-between mt-4 text-xs text-white/60 font-mono">
             <div className="flex items-center gap-2">
               <Database className="w-3 h-3 text-mostar-green" />
-              NeonDB Sync: <span className="text-mostar-green">Active</span>
+              Knowledge-Graph Memory: <span className="text-mostar-green">Pilot</span>
             </div>
             <div className="flex items-center gap-2">
               <Zap className="w-3 h-3 text-mostar-cyan animate-pulse" />
-              Supabase Mirror: <span className="text-mostar-cyan">Stable</span>
+              Review Gate: <span className="text-mostar-cyan">Human Sign-Off</span>
             </div>
           </div>
         </div>
@@ -220,14 +222,14 @@ const OverviewTab: React.FC<OverviewTabProps> = ({
         {/* Activity Feed */}
         <div className="lg:col-span-1">
           <h3 className="text-xl font-display font-bold mb-4 text-white">
-            Live Activity Feed
+            Pilot Activity Log
           </h3>
           <div className="bg-black/30 rounded-lg border border-mostar-cyan/10 h-[520px] overflow-y-auto shadow-inner shadow-mostar-cyan/10">
             <div className="p-4 border-b border-white/10 flex items-center justify-between">
-              <span className="font-mono text-sm text-white/70">REAL-TIME INTEL</span>
+              <span className="font-mono text-sm text-white/70">PILOT LOG</span>
               <div className="flex items-center">
                 <div className="w-2 h-2 rounded-full bg-mostar-green animate-pulse mr-2"></div>
-                <span className="text-xs text-mostar-green">LIVE</span>
+                <span className="text-xs text-mostar-green">PILOT</span>
               </div>
             </div>
 

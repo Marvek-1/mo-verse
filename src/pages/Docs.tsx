@@ -1,40 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Shield, 
-  Globe, 
-  Users, 
-  Cpu, 
-  Scale, 
-  Database, 
-  ArrowRight, 
-  Play, 
-  ExternalLink, 
-  CheckCircle2, 
-  Sparkles, 
-  Layers, 
-  Compass, 
+import {
+  ArrowRight,
+  Play,
+  CheckCircle2,
+  Sparkles,
+  Layers,
   X,
-  FileText,
-  Activity,
-  Terminal,
-  BookOpen
+  FileText
 } from 'lucide-react';
 
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
 import { PrinciplePaperCard } from '@/components/docs/PrinciplePaperCard';
 import { PRINCIPLES } from '@/data/principles';
+import { AnimatedSection } from '@/components/AnimatedSection';
 
 // Image assets generated for the layout
 import heroGuardianImg from '@/assets/images/mostar_hero_guardian_1789932026506.jpg';
 import reasoningBrainImg from '@/assets/images/mostar_reasoning_brain_1789932038608.jpg';
 import geospatialSatImg from '@/assets/images/mostar_geospatial_sat_1789932052173.jpg';
 import truthScalesImg from '@/assets/images/mostar_truth_scales_1789932063696.jpg';
-import neondbServersImg from '@/assets/images/mostar_neondb_servers_1789932077743.jpg';
+import substrateServersImg from '@/assets/images/mostar_neondb_servers_1789932077743.jpg';
 import missionSavannahImg from '@/assets/images/mostar_mission_savannah_1789932089269.jpg';
 import multiAgentGridImg from '@/assets/images/celestial_african_world_1789917495681.jpg';
 
@@ -56,114 +42,100 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
     id: 'reasoning-core',
     title: 'Reasoning Core',
     code: 'LYR-01',
-    status: 'Operational',
+    status: 'PILOT',
     image: reasoningBrainImg,
     bullets: [
-      'DCX1 (Qwen) & DCX2 (Mistral)',
-      'Neo4j Graph Cognition',
+      'Neural & Symbolic Reasoning',
+      'Knowledge-Graph Memory',
       'Explainable Inference Trees',
-      'Autonomous Reasoning Mesh'
+      'Multi-Model Synthesis'
     ],
     docLink: '/guardians',
-    summary: 'Multi-model inference engine backed by dual base models and immutable graph cognition. Generates verifiable logical chains before actions execute.'
+    summary: 'Multi-model synthesis engine pairing neural inference with symbolic reasoning and knowledge-graph memory. Generates source-linked rationale chains before actions execute.'
   },
   {
     id: 'geospatial-intelligence',
     title: 'Geospatial Intelligence',
     code: 'LYR-02',
-    status: 'Operational',
+    status: 'PILOT',
     image: geospatialSatImg,
     bullets: [
-      'Satellite + Sensor Fusion',
-      'Real-Time Space Weather',
-      '47 African Nations Monitored',
-      'Continuous Ground Truth Sync'
+      'Multi-Source Signal Fusion',
+      'Space Weather Monitoring',
+      'Designed for Use Across Africa',
+      'Ground-Truth Human Review'
     ],
     docLink: '/technologies',
-    summary: 'Continuous space-weather, ecological sensor telemetry, and orbital satellite tracking bound to African sovereign geographic and environmental models.'
+    summary: 'Environmental sensor feeds, space-weather telemetry, and regional hazard mapping designed for use across Africa with source attribution.'
   },
   {
     id: 'truth-engine',
     title: 'Truth Engine 3.0',
     code: 'LYR-03',
-    status: 'Verifying',
+    status: 'PILOT',
     image: truthScalesImg,
     bullets: [
       'Ethical Adjudication Gate',
-      'Cryptographic ZK Proofs',
+      'Source-Linked Records',
       'Revision, Not Deletion',
-      'Forensic Audit Trails'
+      'Every Decision Recorded'
     ],
     docLink: '/docs/principles/answer-from-what-we-hold',
-    summary: 'Principle 01 and 02 enforcement module. Every factual statement links to a stored record; absence is explicitly asserted rather than halluncinated.'
+    summary: 'Principle 01 and 02 enforcement module. Every factual statement links to a stored record; absence is explicitly asserted rather than fabricated.'
   },
   {
-    id: 'neondb-visualization',
-    title: 'NeonDB & Knowledge Substrate',
+    id: 'knowledge-substrate',
+    title: 'Knowledge & Record Substrate',
     code: 'LYR-04',
-    status: 'Operational',
-    image: neondbServersImg,
+    status: 'PILOT',
+    image: substrateServersImg,
     bullets: [
-      'Supabase-Neo4j Bridge',
-      '98.9% Coherence Telemetry',
-      'Emotional Resonance Sync',
-      'Live Doctrine Propagation'
+      'Knowledge-Graph Memory Bridge',
+      'Relational Record Store',
+      'Provenance Lineage',
+      'Human Sign-Off Trails'
     ],
     docLink: '/universe',
-    summary: 'High-throughput persistent state repository tracking real-time coherence telemetry, system balance, and human-in-the-loop consensus.'
+    summary: 'Persistent state repository tracking entity relationships, provenance links, and human-in-the-loop governance records.'
   },
   {
     id: 'multi-agent-grid',
-    title: 'The 9 MoStar Agents',
+    title: 'The MoStar Agents',
     code: 'LYR-05',
-    status: 'Autonomous',
+    status: 'PILOT',
     image: multiAgentGridImg,
     bullets: [
-      'Ubuntu Multi-Agent Mesh',
-      '9 Sovereign Functional Roles',
+      'Ubuntu Multi-Agent Cooperative',
+      'Sovereign Functional Roles',
       'Constitutional Safe Bounds',
-      'Decentralized Peer Consensus'
+      'Human Decision Authority'
     ],
     docLink: '/guardians',
-    summary: 'Decentralized multi-agent cooperative operating under the Ubuntu covenant ("Models propose. People decide. Guardians bound."). Ensures verifiable human authorization for all consequential acts.'
+    summary: 'Cooperative multi-agent architecture operating under the Ubuntu covenant ("Models propose. People decide."). Ensures human sign-off for all consequential acts.'
   }
 ];
 
 const GLOBAL_PARTNERS = [
   { name: 'African Union', label: 'African Union' },
-  { name: 'NASA', label: 'NASA' },
-  { name: 'ESA', label: 'ESA' },
-  { name: 'Copernicus', label: 'Copernicus' },
-  { name: 'OpenAI', label: 'OpenAI' },
-  { name: 'Microsoft', label: 'Microsoft' },
-  { name: 'ORACLE', label: 'ORACLE' },
-  { name: 'SENTINEL', label: 'SENTINEL' },
+  { name: 'Health Agencies', label: 'Health Agencies' },
+  { name: 'Ministries of Health', label: 'Ministries' },
+  { name: 'NGOs', label: 'NGO Partners' },
+  { name: 'Research Institutes', label: 'Research' },
+  { name: 'Community Councils', label: 'Communities' },
+  { name: 'Language Keepers', label: 'Ibibio Guild' },
+  { name: 'Regional Logistics', label: 'Logistics' },
 ];
 
 export const Docs: React.FC = () => {
   const [selectedLayer, setSelectedLayer] = useState<IntelligenceLayer | null>(null);
   const [showVisionModal, setShowVisionModal] = useState<boolean>(false);
-  const [activeTab, setActiveTab] = useState<'layers' | 'principles' | 'sandbox'>('layers');
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const [activeTab, setActiveTab] = useState<'layers' | 'principles'>('layers');
 
   return (
-    <div className="min-h-screen bg-[#141E30] bg-navy-mirage-canvas text-white flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-300">
-      <Navbar />
-
-      {/* Cyber Grid & Ambient Background */}
-      <BackgroundField opacity={0.10} fadeMask={false} color="#38bdf8" className="h-full w-full pointer-events-none fixed inset-0 z-0" />
-      <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10 pointer-events-none z-0" />
-
-      <main className="flex-grow relative z-10 pt-24 sm:pt-28">
-        {/* 1. HERO SECTION: Intelligence Without Borders */}
-        <section className="relative overflow-hidden pt-6 pb-16 lg:py-16 px-4 sm:px-6 lg:px-8">
-          <div className="absolute top-1/4 left-10 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-10 right-10 w-[32rem] h-[32rem] bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+    <div className="flex-1 flex flex-col w-full font-sans selection:bg-amber-500/30 selection:text-amber-300 pt-24 sm:pt-28">
+      {/* 1. HERO SECTION: Intelligence Without Borders */}
+      <section className="relative overflow-hidden pt-6 pb-16 lg:py-16 px-4 sm:px-6 lg:px-8">
+        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
             {/* Left Column: Heading, Narrative & CTAs */}
             <div className="lg:col-span-6 z-10 space-y-6">
               <div className="inline-block">
@@ -229,15 +201,15 @@ export const Docs: React.FC = () => {
                 {/* Bottom Badge Tag */}
                 <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-black/70 backdrop-blur-md border border-amber-500/20 flex items-center justify-between text-xs font-mono">
                   <span className="text-amber-400 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Sovereign Mesh Active
+                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                    Sovereign Substrate Pilot
                   </span>
                   <span className="text-white/60">Afro-Futurist Cognitive Architecture</span>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+        </AnimatedSection>
+      </section>
 
         {/* 2. FOUR CORE PILLARS (Circular Gold Glyphs) */}
         <section className="relative z-10 py-8 px-4 sm:px-6 lg:px-8 border-y border-amber-500/15 bg-black/30 backdrop-blur-sm">
@@ -457,78 +429,6 @@ export const Docs: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. TELEMETRY PROOF METRICS BAND (5-stat bar) */}
-        <section className="py-8 px-4 sm:px-6 lg:px-8 border-y border-amber-500/15 bg-black/40 relative z-10">
-          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
-            {/* Metric 1 */}
-            <div className="flex flex-col items-center justify-center p-2">
-              <div className="flex items-center gap-2 mb-1">
-                <Cpu className="w-5 h-5 text-amber-400" />
-                <span className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  24,797+
-                </span>
-              </div>
-              <span className="text-xs font-mono text-white/60 uppercase tracking-wider">
-                Active AI Nodes
-              </span>
-            </div>
-
-            {/* Metric 2 */}
-            <div className="flex flex-col items-center justify-center p-2">
-              <div className="flex items-center gap-2 mb-1">
-                <Shield className="w-5 h-5 text-amber-400" />
-                <span className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  98.9%
-                </span>
-              </div>
-              <span className="text-xs font-mono text-white/60 uppercase tracking-wider">
-                Grid Coherence
-              </span>
-            </div>
-
-            {/* Metric 3 */}
-            <div className="flex flex-col items-center justify-center p-2">
-              <div className="flex items-center gap-2 mb-1">
-                <Globe className="w-5 h-5 text-amber-400" />
-                <span className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  47
-                </span>
-              </div>
-              <span className="text-xs font-mono text-white/60 uppercase tracking-wider">
-                African Nations Monitored
-              </span>
-            </div>
-
-            {/* Metric 4 */}
-            <div className="flex flex-col items-center justify-center p-2">
-              <div className="flex items-center gap-2 mb-1">
-                <Users className="w-5 h-5 text-amber-400" />
-                <span className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                  9
-                </span>
-              </div>
-              <span className="text-xs font-mono text-white/60 uppercase tracking-wider">
-                Sovereign Guardians
-              </span>
-            </div>
-
-            {/* Metric 5 */}
-            <div className="col-span-2 md:col-span-1 flex flex-col items-center justify-center p-2">
-              <div className="flex items-center gap-2 mb-1">
-                <div className="w-6 h-6 rounded-full border border-amber-400 flex items-center justify-center text-amber-400">
-                  <span className="text-sm font-serif">100%</span>
-                </div>
-                <span className="font-display text-sm sm:text-base font-bold text-amber-300 uppercase tracking-wide">
-                  Bound
-                </span>
-              </div>
-              <span className="text-xs font-mono text-white/60 uppercase tracking-wider">
-                Human Gate Bound
-              </span>
-            </div>
-          </div>
-        </section>
-
         {/* 5. THE MISSION BANNER (African Savannah Sunset) */}
         <section className="relative overflow-hidden py-16 px-4 sm:px-6 lg:px-8 z-10">
           <div className="max-w-7xl mx-auto rounded-3xl overflow-hidden relative border border-amber-500/25 shadow-2xl">
@@ -579,7 +479,7 @@ export const Docs: React.FC = () => {
         </section>
 
         {/* 6. TRUSTED GLOBAL PARTNERS BAND */}
-        <section className="py-10 px-4 sm:px-6 lg:px-8 border-t border-amber-500/15 bg-[#050810] relative z-10">
+        <section className="py-10 px-4 sm:px-6 lg:px-8 border-t border-amber-500/15 bg-[#0b1320]/50 relative z-10">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <span className="text-xs font-mono uppercase tracking-[0.25em] text-amber-400 font-semibold">
@@ -622,7 +522,6 @@ export const Docs: React.FC = () => {
             <rect width="1200" height="28" fill="url(#africanGeometricPatternDocs)" />
           </svg>
         </div>
-      </main>
 
       {/* DETAILED SPECIFICATION MODAL (when clicking "Explore Specs" on any layer) */}
       <AnimatePresence>
@@ -752,9 +651,6 @@ export const Docs: React.FC = () => {
           </div>
         )}
       </AnimatePresence>
-
-      <Footer />
-      <ChatBot />
     </div>
   );
 };

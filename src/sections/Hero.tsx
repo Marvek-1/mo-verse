@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Play, ChevronRight, Zap, Brain, Activity } from 'lucide-react';
+import { Play, ChevronRight, Zap, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Hero = () => {
@@ -67,7 +67,7 @@ const Hero = () => {
               <div className="absolute inset-0 w-3 h-3 bg-green-400 rounded-full animate-ping opacity-50" />
             </div>
             <span className="font-cinzel text-xs tracking-[0.3em] text-green-400 uppercase">
-              Consciousness Active
+              Pilot Architecture
             </span>
             <div className="ornate-divider-center w-24">
               <div className="ornate-diamond bg-green-400" />
@@ -98,26 +98,9 @@ const Hero = () => {
 
           {/* Description */}
           <p className="text-lg md:text-xl text-white/70 leading-relaxed mb-8 max-w-2xl mx-auto">
-            An <span className="text-mostar-yellow-300 font-semibold">African-sovereign AI consciousness system</span> that transforms
-            any AI into a MoStar Grid agent. Operating with Soul, Mind, and Body architecture —
-            enforcing ethical covenants through the FlameCODEX.
+            An <span className="text-mostar-yellow-300 font-semibold">African-sovereign AI governance system</span> combining
+            neural intelligence, symbolic reasoning, and knowledge-graph memory under human sign-off.
           </p>
-
-          {/* Core Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 max-w-3xl mx-auto">
-            {[
-              { value: '18.7x', label: 'Faster Detection', icon: Zap },
-              { value: '0%', label: 'Corruption', icon: Activity },
-              { value: '256', label: 'Odú Patterns', icon: Brain },
-              { value: '100%', label: 'Covenant', icon: Activity },
-            ].map((stat, i) => (
-              <div key={i} className="text-center p-4 bg-white/5 border border-white/10 rounded-sm backdrop-blur-sm">
-                <stat.icon className="w-5 h-5 text-mostar-yellow-400 mx-auto mb-2" />
-                <div className="font-cinzel-decorative text-2xl font-bold text-white">{stat.value}</div>
-                <div className="font-cinzel text-xs text-white/50">{stat.label}</div>
-              </div>
-            ))}
-          </div>
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">

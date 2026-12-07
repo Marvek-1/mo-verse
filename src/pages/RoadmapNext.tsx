@@ -1,44 +1,19 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Ban, Compass } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import BlinkingSquares from '@/components/BlinkingSquares';
+import { ArrowRight, Ban } from 'lucide-react';
+import { AnimatedSection } from '@/components/AnimatedSection';
 import { RoadmapInteractive } from '@/components/RoadmapInteractive';
 import { ROADMAP_ITEMS } from '@/data/roadmap';
 
 const HORIZONS: Array<'Next' | 'Then' | 'Later'> = ['Next', 'Then', 'Later'];
 
 const RoadmapNext: React.FC = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const wontBuild = ROADMAP_ITEMS.filter((r) => r.horizon === 'Not planned');
 
   return (
-    <div className="min-h-screen bg-[#141E30] bg-navy-mirage-canvas text-white overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-300 flex flex-col">
-      <Navbar />
-
-      <BlinkingSquares
-        squareSize={14}
-        gap={4}
-        color="#d7b56d"
-        maxOpacity={0.25}
-        minOpacity={0.02}
-        twinkleProbability={0.02}
-        twinkleSpeed={0.025}
-        fadeMask={false}
-        className="fixed inset-0 z-0 pointer-events-none opacity-80"
-      />
-      <div className="fixed inset-0 bg-radial-gradient from-[#1e3352]/35 via-[#141E30]/85 to-[#0c1522] pointer-events-none z-0" />
-      <div className="fixed inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10 pointer-events-none z-0" />
-
+    <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32">
       {/* Main Interactive Roadmap Component */}
-      <main className="pt-28 sm:pt-32 relative z-10 flex-grow">
+      <div className="flex-1">
         <RoadmapInteractive />
 
         {/* Horizons & Non-Goals Section */}
@@ -61,11 +36,10 @@ const RoadmapNext: React.FC = () => {
               if (items.length === 0) return null;
 
               return (
-                <motion.div
+                <AnimatedSection
                   key={horizon}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
+                  animation="fadeUp"
+                  delay={idx * 0.08}
                   className="relative"
                 >
                   <div className="flex items-center gap-3 mb-6">
@@ -103,16 +77,15 @@ const RoadmapNext: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </AnimatedSection>
               );
             })}
 
             {/* What We Will NOT Build */}
             {wontBuild.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-8 rounded-3xl bg-red-950/20 border border-red-500/30 relative overflow-hidden"
+              <AnimatedSection
+                animation="fadeUp"
+                className="p-8 rounded-3xl bg-red-950/25 border border-red-500/30 relative overflow-hidden"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
@@ -150,19 +123,19 @@ const RoadmapNext: React.FC = () => {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </AnimatedSection>
             )}
           </div>
         </section>
-      </main>
+      </div>
 
       {/* Footer Navigation */}
-      <section className="py-10 border-t border-white/10 bg-[#02050a] relative z-10 text-center">
-        <div className="container mx-auto px-4 max-w-4xl">
+      <section className="py-12 border-t border-[#35577D]/30 bg-[#0b1320]/45 relative z-10 text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-mono text-white/50 mb-4">
             Ready to contribute to the horizons?
           </p>
-          <div className="flex justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4">
             <Link
               to="/join"
               className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#e8cf90] to-[#b58c45] text-black font-bold text-xs font-mono tracking-wider hover:brightness-110 transition-all inline-flex items-center gap-2"
@@ -178,9 +151,6 @@ const RoadmapNext: React.FC = () => {
           </div>
         </div>
       </section>
-
-      <Footer />
-      <ChatBot />
     </div>
   );
 };

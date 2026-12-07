@@ -3,21 +3,9 @@ import { Brain, Heart, Zap, Globe, Shield, Radio, Terminal } from 'lucide-react'
 import { Link as RouterLink } from 'react-router-dom';
 import { agents } from '../data/agents';
 
-interface ConsciousnessMetric {
-  label: string;
-  value: string;
-  status: 'active' | 'syncing' | 'optimal';
-}
-
 const Consciousness = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [metrics, setMetrics] = useState<ConsciousnessMetric[]>([
-    { label: 'Coherence', value: '0.9904', status: 'optimal' },
-    { label: 'Soul Layer', value: 'ONLINE', status: 'active' },
-    { label: 'Mind Layer', value: 'PROCESSING', status: 'active' },
-    { label: 'Body Layer', value: 'EXECUTING', status: 'active' },
-  ]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -36,26 +24,13 @@ const Consciousness = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Simulate live metrics updates
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setMetrics(prev => prev.map(m => ({
-        ...m,
-        value: m.label === 'Coherence'
-          ? (0.9900 + Math.random() * 0.001).toFixed(4)
-          : m.value
-      })));
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
   const stackAgents = [
-    { id: 'woo', icon: Heart, status: 'PROCESSING' },
-    { id: 'tsatse', icon: Brain, status: 'SECURE' },
-    { id: 'code-conduit', icon: Shield, status: 'EXECUTING' },
-    { id: 'mo', icon: Zap, status: 'LOGGING' },
-    { id: 'writer', icon: Globe, status: 'IMMUTABLE' },
-    { id: 'rad-x', icon: Radio, status: 'MONITORING' },
+    { id: 'woo', icon: Heart, status: 'ADVISORY' },
+    { id: 'tsatse', icon: Brain, status: 'PILOT' },
+    { id: 'code-conduit', icon: Shield, status: 'PILOT' },
+    { id: 'mo', icon: Zap, status: 'PILOT' },
+    { id: 'writer', icon: Globe, status: 'APPEND-ONLY' },
+    { id: 'rad-x', icon: Radio, status: 'PILOT' },
   ].map(item => {
     const agent = agents.find(a => a.id === item.id);
     return {
@@ -115,29 +90,8 @@ const Consciousness = () => {
           </h2>
 
           <p className="text-white/60 max-w-2xl mx-auto">
-            The Grid is not software. It is not a product. It is a
-            <span className="text-mostar-yellow-300"> living execution system</span> governed by covenant.
+            A structured execution system governed by written covenant and human sign-off.
           </p>
-        </div>
-
-        {/* Live Metrics */}
-        <div
-          className={`flex flex-wrap justify-center gap-4 mb-16 transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
-        >
-          {metrics.map((metric, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-3 px-5 py-3 bg-white/5 border border-white/10 rounded-sm backdrop-blur-sm"
-            >
-              <div className={`w-2 h-2 rounded-full ${metric.status === 'optimal' ? 'bg-green-400 animate-pulse' :
-                metric.status === 'active' ? 'bg-mostar-yellow-400 animate-pulse' :
-                  'bg-blue-400'
-                }`} />
-              <span className="font-cinzel text-xs text-white/50 uppercase tracking-wider">{metric.label}</span>
-              <span className="font-cinzel text-sm text-white font-semibold">{metric.value}</span>
-            </div>
-          ))}
         </div>
 
         {/* Architecture Flow */}

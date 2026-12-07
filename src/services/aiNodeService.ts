@@ -10,7 +10,7 @@ export const fetchAINodes = async (): Promise<AINode[]> => {
     return signals.map((signal: any, index: number) => ({
       id: signal.id || index,
       name: `Node-${signal.location || index}`,
-      status: signal.odu < 50 ? 'Active' : 'Alert',
+      status: signal.odu < 50 ? 'Pilot' : 'Alert',
       config: { odu: signal.odu, verdict: signal.verdict },
       location: signal.location,
       lastUpdated: signal.timestamp,

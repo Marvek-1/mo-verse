@@ -1,38 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import MoStarSigilRelic from '@/components/MoStarSigilRelic';
+import { AnimatedSection } from '@/components/AnimatedSection';
 import {
-  Shield,
-  Sparkles,
   ArrowRight,
-  ExternalLink,
   Filter,
-  CheckCircle2,
   AlertTriangle,
-  Layers,
-  Database,
   Compass,
   Globe,
   Grid,
   RotateCw,
-  Info,
-  Zap
 } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import BlinkingSquares from '@/components/BlinkingSquares';
-import { UNIVERSE_SYSTEMS, UNIVERSE_REALMS, UniverseSystem } from '@/data/universe';
+import { UNIVERSE_SYSTEMS, UNIVERSE_REALMS } from '@/data/universe';
 import { UniverseCosmologyMap } from '@/components/universe/UniverseCosmologyMap';
 import SplitFlapText from '@/components/ui/SplitFlapText';
 import FlipCard from '@/components/ui/FlipCard';
 
 const CATEGORIES = ['All', 'Core', 'Language & knowledge', 'Platform', 'Applications', 'Initiatives'] as const;
 
-// Verified local image assets mapping for each system
+// Local image assets mapping for each system
 const SYSTEM_IMAGE_MAP: Record<string, string> = {
+  'mostar-native': '/images/agent-writer.png',
   'the-grid': '/images/mostargrid.png',
   'platform-api': '/images/architecture_overview.png',
   'ibibio-language-layer': '/images/agent-writer.png',
@@ -58,10 +46,6 @@ const Universe: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const filteredSystems = UNIVERSE_SYSTEMS.filter((sys) => {
     const matchesCategory = selectedCategory === 'All' || sys.category === selectedCategory;
     const matchesQuery =
@@ -72,27 +56,10 @@ const Universe: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#141E30] bg-navy-mirage-canvas text-white overflow-x-hidden selection:bg-yellow-400/30 selection:text-yellow-300 flex flex-col">
-      <Navbar />
-
-      <BlinkingSquares
-        squareSize={14}
-        gap={4}
-        color="#d7b56d"
-        maxOpacity={0.18}
-        minOpacity={0.02}
-        twinkleProbability={0.02}
-        twinkleSpeed={0.02}
-        fadeMask={false}
-        className="fixed inset-0 z-0 pointer-events-none opacity-60"
-      />
-      <div className="fixed inset-0 bg-radial-gradient from-[#1e3352]/35 via-[#141E30]/85 to-[#0c1522] pointer-events-none z-0" />
-      <div className="fixed inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-10 pointer-events-none z-0" />
-
-      <main className="flex-grow">
-        {/* Hero Header with SplitFlapText Component */}
-        <section className="relative pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 z-10">
-          <div className="max-w-7xl mx-auto text-center">
+    <div className="flex-1 flex flex-col w-full selection:bg-yellow-400/30 selection:text-yellow-300">
+      {/* Hero Header with SplitFlapText Component */}
+      <section className="relative pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 z-10">
+        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2px] mb-4 shadow-sm">
               <Compass className="w-3.5 h-3.5 animate-spin text-amber-300" style={{ animationDuration: '12s' }} />
               <span>COSMOLOGICAL CHAMBER · SYSTEM ARCHITECTURE</span>
@@ -107,9 +74,9 @@ const Universe: React.FC = () => {
             <SplitFlapText
               words={[
                 'CELESTIAL REALMS',
-                '10 GOVERNED REALMS',
-                '18 SOVEREIGN SYSTEMS',
-                'SOVEREIGN AI MESH'
+                'GOVERNED SUBSTRATE',
+                'MOSTAR NATIVE AI',
+                'PEOPLE DECIDE'
               ]}
               fontSize={24}
               tileRadius={6}
@@ -122,8 +89,8 @@ const Universe: React.FC = () => {
           </div>
 
           <p className="text-base sm:text-lg text-yellow-100/80 max-w-3xl mx-auto mb-8 leading-relaxed font-light">
-            A self-evolving network of reasoning intelligences built on truth, sovereignty, and shared African prosperity.
-            Every realm holds a distinct mandate; every system is sealed within explicit moral and operational boundaries.
+            A governed network of reasoning intelligences built on truth, sovereignty, and shared African prosperity.
+            Every realm holds a distinct mandate; every system operates within explicit governance boundaries.
           </p>
 
           {/* View Mode Toggle */}
@@ -137,7 +104,7 @@ const Universe: React.FC = () => {
               }`}
             >
               <Globe className="w-4 h-4" />
-              <span>Cosmological Map (10 Realms)</span>
+              <span>Cosmological Map</span>
             </button>
             <button
               onClick={() => setActiveTab('systems')}
@@ -148,7 +115,7 @@ const Universe: React.FC = () => {
               }`}
             >
               <Grid className="w-4 h-4" />
-              <span>Interactive Flip Cards ({UNIVERSE_SYSTEMS.length} Systems)</span>
+              <span>Interactive Flip Cards</span>
             </button>
           </div>
 
@@ -166,7 +133,7 @@ const Universe: React.FC = () => {
               Read Principle Papers
             </Link>
           </div>
-        </div>
+        </AnimatedSection>
       </section>
 
       {/* Conditional View: Cosmology Map vs. FlipCards Systems Grid */}
@@ -221,10 +188,17 @@ const Universe: React.FC = () => {
                   const systemImage = SYSTEM_IMAGE_MAP[sys.id] || '/images/page2_celestial_world.jpg';
 
                   // Status Pill Style
+                  const displayStatus =
+                    sys.status === 'In Training'
+                      ? 'IN TRAINING'
+                      : sys.status === 'Pilot' || sys.status === 'Building'
+                      ? 'PILOT'
+                      : sys.status.toUpperCase();
+
                   const statusStyle =
-                    sys.status === 'Operational'
+                    displayStatus === 'IN TRAINING'
                       ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                      : sys.status === 'Building'
+                      : displayStatus === 'PILOT'
                       ? 'bg-amber-400/15 border-amber-400/40 text-amber-300'
                       : 'bg-[#38BDF8]/15 border-[#38BDF8]/40 text-[#38BDF8]';
 
@@ -247,7 +221,7 @@ const Universe: React.FC = () => {
                           {sys.category}
                         </span>
                         <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase border backdrop-blur-md shadow-md ${statusStyle}`}>
-                          {sys.status}
+                          {displayStatus}
                         </span>
                       </div>
 
@@ -353,7 +327,7 @@ const Universe: React.FC = () => {
                       {/* Footer Actions */}
                       <div className="pt-2.5 border-t border-[#35577D]/40 flex items-center justify-between text-[11px] font-mono">
                         <span className="text-[#94A3B8]">
-                          {sys.since ? `Active since ${sys.since}` : 'Design in progress'}
+                          {sys.status}
                         </span>
                         {sys.evidenceUrl ? (
                           <Link
@@ -364,7 +338,7 @@ const Universe: React.FC = () => {
                             Evidence <ArrowRight className="w-3 h-3" />
                           </Link>
                         ) : (
-                          <span className="text-amber-300 font-bold">Verified ✓</span>
+                          <span className="text-amber-300 font-bold">PILOT</span>
                         )}
                       </div>
                     </div>
@@ -405,8 +379,8 @@ const Universe: React.FC = () => {
       )}
 
         {/* Governance Footnote */}
-        <section className="py-12 border-t border-white/10 bg-[#060910] relative z-10">
-          <div className="container mx-auto px-4 max-w-4xl text-center">
+        <section className="py-12 border-t border-[#35577D]/30 bg-[#0b1320]/45 relative z-10 mt-auto">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <p className="text-xs font-mono text-white/50 leading-relaxed">
               All Universe systems are governed under the MoStar Constitution (RC 9753604).
               <br />
@@ -414,10 +388,6 @@ const Universe: React.FC = () => {
             </p>
           </div>
         </section>
-      </main>
-
-      <Footer />
-      <ChatBot />
     </div>
   );
 };

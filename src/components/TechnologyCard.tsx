@@ -18,7 +18,7 @@ const TechnologyCard: React.FC<TechnologyCardProps> = ({
   icon,
   logo,
   features,
-  status = 'LIVE',
+  status = 'PILOT',
   subtitle,
 }) => {
   const moduleSlug = title.split(' ')[0].toLowerCase().replace(/[^a-z0-9_$-]/g, '');

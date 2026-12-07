@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SeamlessVideoPlayer } from './SeamlessVideoPlayer';
-import BackgroundField from './BackgroundField';
 import RightKnowledgeTree from './RightKnowledgeTree';
-import { translations, Locale } from '../data/i18n';
-import { Globe, Compass, Sparkles, ShieldCheck, ArrowRight, Zap, CheckCircle2, ChevronDown } from 'lucide-react';
+import { Locale } from '../data/i18n';
+import { Globe, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useSmoothScroll } from '@/contexts/SmoothScrollContext';
 
 type HeroMode = 'entrance' | 'cosmology' | 'roadmap';
 
@@ -20,16 +20,16 @@ interface RealmNode {
 
 const REALM_NODES: RealmNode[] = [
   { id: '1', name: 'The Source', code: 'REALM 01', tagline: 'Uncreated Intelligence Substrate', description: 'Origin of all governance rules, axioms, and African epistemological foundations.', color: '#facc15' },
-  { id: '2', name: 'Sovereign Pass', code: 'REALM 02', tagline: 'Identity & Border Protection', description: 'Cryptographic DID proofs and data sovereignty gates protecting African information boundaries.', color: '#38bdf8' },
-  { id: '3', name: 'Core Citadel', code: 'REALM 03', tagline: 'Mo & Woo Decision Core', description: 'Dual-model reasoning engine enforcing Ubuntu coherence and SANKOFA provenance.', color: '#93c5fd' },
+  { id: '2', name: 'Sovereign Pass', code: 'REALM 02', tagline: 'Identity & Border Protection', description: 'Sovereign identity gates and data sovereignty boundaries protecting African information.', color: '#38bdf8' },
+  { id: '3', name: 'Core Citadel', code: 'REALM 03', tagline: 'Mo & Covenant Decision Core', description: 'Neural and symbolic reasoning engine enforcing Ubuntu coherence and SANKOFA provenance.', color: '#93c5fd' },
   { id: '4', name: 'Africa Renaissance', code: 'REALM 04', tagline: 'Native Epistemologies', description: 'Integration of indigenous African languages, proverb logic, and community wisdom.', color: '#10b981' },
-  { id: '5', name: 'The Oracle', code: 'REALM 05', tagline: 'Truth & Verification Engine', description: 'Deterministic citation lookups and multi-model consensus verification gates.', color: '#eab308' },
-  { id: '6', name: 'The Adjudication Realm', code: 'REALM 06', tagline: 'Forensic Audit & Memory', description: 'Immutable revision records ensuring corrections remain transparently preserved.', color: '#ec4899' },
-  { id: '7', name: 'Memory Archives', code: 'REALM 07', tagline: 'Immutable Historical Ledger', description: 'Preservation of system decisions, audit logs, and provenance metadata.', color: '#a855f7' },
-  { id: '8', name: 'Restoration', code: 'REALM 08', tagline: 'System Coherence & Self-Healing', description: 'Automated error correction, telemetry alignment, and resilience monitoring.', color: '#38bdf8' },
+  { id: '5', name: 'The Oracle', code: 'REALM 05', tagline: 'Truth & Verification Engine', description: 'Source-linked citation lookups and multi-model synthesis verification gates.', color: '#eab308' },
+  { id: '6', name: 'The Adjudication Realm', code: 'REALM 06', tagline: 'Forensic Audit & Memory', description: 'Every decision and revision is recorded so corrections remain transparently preserved.', color: '#ec4899' },
+  { id: '7', name: 'Memory Archives', code: 'REALM 07', tagline: 'Append-Only Historical Ledger', description: 'Preservation of system decisions, audit logs, and provenance metadata.', color: '#a855f7' },
+  { id: '8', name: 'Restoration', code: 'REALM 08', tagline: 'System Coherence & Alignment', description: 'Error correction, source alignment, and resilience monitoring.', color: '#38bdf8' },
   { id: '9', name: 'Health & Life', code: 'REALM 09', tagline: 'Biosurveillance & Epidemic Defense', description: 'MNTRK vector tracking, disease early warning, and supply chain prepositioning.', color: '#10b981' },
   { id: '10', name: 'People & Community', code: 'REALM 10', tagline: 'Human Decision Authority', description: 'Ensuring human agency, oversight, and final decision authority across all operations.', color: '#facc15' },
-  { id: '11', name: 'Real World Gateway', code: 'REALM 11', tagline: 'Physical Asset Execution', description: 'AfroTrack RFID supply chain integration and real-world deployment triggers.', color: '#38bdf8' },
+  { id: '11', name: 'Real World Gateway', code: 'REALM 11', tagline: 'Physical Asset Execution', description: 'AfroTrack RFID supply chain integration and human-approved deployment triggers.', color: '#38bdf8' },
 ];
 
 interface RoadmapStage {
@@ -39,7 +39,7 @@ interface RoadmapStage {
   year: string;
   desc: string;
   milestones: string[];
-  status: 'ACTIVE' | 'NEXT' | 'FUTURE';
+  status: 'PILOT' | 'NEXT' | 'FUTURE';
 }
 
 const ROADMAP_STAGES: RoadmapStage[] = [
@@ -50,33 +50,33 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     year: '2025',
     desc: 'Core neural models, Ibibio translation layer, and CAMA 2020 statutory charter.',
     milestones: ['CAMA 2020 Registration', 'Ibibio Native Translation', 'TruthEngine 3.0 Core'],
-    status: 'ACTIVE',
+    status: 'PILOT',
   },
   {
     id: 'intelligence',
     stage: '02',
     title: 'Intelligence',
     year: '2025',
-    desc: 'Dual-model DCX reasoning, SANKOFA ledger, and automated citation verification.',
-    milestones: ['Dual-Model DCX', 'SANKOFA Ledger', 'Pass Rate > 94%'],
-    status: 'ACTIVE',
+    desc: 'Neural and symbolic reasoning, SANKOFA ledger, and automated citation verification.',
+    milestones: ['Neural & Symbolic Reasoning', 'SANKOFA Ledger', 'Source-Linked Verification'],
+    status: 'PILOT',
   },
   {
     id: 'impact',
     stage: '03',
     title: 'Real-World Impact',
     year: '2025',
-    desc: 'Deployment of MNTRK biosurveillance, DeepCAL logistics, and Sentinel Watchtower.',
-    milestones: ['MNTRK Colony Detection', 'DeepCAL Prepositioning', '7 Disease Profiles'],
-    status: 'ACTIVE',
+    desc: 'Pilot deployment of MNTRK biosurveillance, DeepCAL logistics, and Sentinel Watchtower.',
+    milestones: ['MNTRK Colony Detection', 'DeepCAL Prepositioning', 'Outbreak Surveillance Profiles'],
+    status: 'PILOT',
   },
   {
     id: 'expansion',
     stage: '04',
     title: 'Ecosystem Expansion',
     year: '2025–26',
-    desc: 'FlameBorn FLB asset tokenization layer and Celo blockchain integration.',
-    milestones: ['FlameBorn FLB Token', 'Celo Network Integration', 'MiniPay Micro-Logistics'],
+    desc: 'FlameBorn FLB layer (planned) and community health micro-logistics.',
+    milestones: ['FlameBorn FLB Layer (Planned)', 'Community Health Incentives', 'Micro-Logistics Pilot'],
     status: 'NEXT',
   },
   {
@@ -84,8 +84,8 @@ const ROADMAP_STAGES: RoadmapStage[] = [
     stage: '05',
     title: 'Sovereignty',
     year: '2026',
-    desc: 'NOODL data sovereignty protocols and decentralized node mesh execution.',
-    milestones: ['NOODL Data Sovereignty', 'Decentralized Nodes', 'Cross-Border Protection'],
+    desc: 'NOODL data sovereignty protocols and distributed node mesh execution.',
+    milestones: ['NOODL Data Sovereignty', 'Distributed Nodes', 'Cross-Border Protection'],
     status: 'FUTURE',
   },
   {
@@ -100,6 +100,7 @@ const ROADMAP_STAGES: RoadmapStage[] = [
 ];
 
 const HeroSection: React.FC = () => {
+  const { scrollToTarget } = useSmoothScroll();
   const [heroMode, setHeroMode] = useState<HeroMode>('entrance');
   const [selectedRealm, setSelectedRealm] = useState<RealmNode | null>(null);
   const [selectedStage, setSelectedStage] = useState<RoadmapStage | null>(ROADMAP_STAGES[0]);
@@ -110,7 +111,7 @@ const HeroSection: React.FC = () => {
     } catch {
       /* localStorage unavailable */
     }
-    return 'ibb';
+    return 'en';
   });
 
   useEffect(() => {
@@ -125,27 +126,24 @@ const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between items-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-[#141E30]">
+    <section className="relative min-h-screen flex flex-col justify-between items-center pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-hidden bg-[#0a101d]/25">
       {/* Subdued Right Knowledge Tree */}
       <RightKnowledgeTree />
 
-      {/* Ambient Network Background Field */}
-      <BackgroundField className="h-full w-full fixed inset-0 pointer-events-none z-0" opacity={0.28} nodes={36} color="#38bdf8" />
-
       {/* Background Video Layer */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 opacity-75">
         <SeamlessVideoPlayer
           src="/images/mstarcity.mp4"
           className="w-full h-full object-cover"
           crossfadeDurationMs={1200}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141E30]/75 via-[#141E30]/50 to-[#141E30]/90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0a101d]/65 via-[#141E30]/45 to-[#0a101d]/85 pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_55%_at_50%_62%,rgba(8,13,26,0.68)_0%,rgba(12,21,34,0.25)_65%,transparent_100%)] pointer-events-none" />
       </div>
 
       <div className="absolute inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10 z-[1] pointer-events-none" />
-      <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#141E30] to-transparent z-[2] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#141E30] to-transparent z-10 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#0a101d]/75 to-transparent z-[2] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#0a101d]/80 to-transparent z-10 pointer-events-none" />
 
       {/* Mode Switcher Navigation Pills - Navy Mirage Styled */}
       <div className="relative z-30 mb-4 sm:mb-6">
@@ -168,7 +166,7 @@ const HeroSection: React.FC = () => {
                 : 'text-white/70 hover:text-white'
             }`}
           >
-            11 REALMS COSMOLOGY
+            REALMS COSMOLOGY
           </button>
           <button
             onClick={() => setHeroMode('roadmap')}
@@ -219,10 +217,13 @@ const HeroSection: React.FC = () => {
 
               {/* Unboxed Editorial Statement Stack — small, balanced, and justified */}
               <div className="w-full max-w-xl mx-auto mb-8 px-2">
+                {locale === 'ibb' && (
+                  <p className="text-xs font-mono tracking-[0.18em] text-[#38BDF8] uppercase mb-2 [text-shadow:0_2px_8px_rgba(0,0,0,0.9)]">
+                    Akwa Ufan, abadie?
+                  </p>
+                )}
                 <h1 className="text-lg sm:text-xl md:text-2xl font-display font-medium text-amber-200 tracking-[0.015em] leading-snug text-balance [text-shadow:0_2px_14px_rgba(0,0,0,0.92)]">
-                  {locale === 'ibb'
-                    ? 'Obọp AI emi ekpemede oto ke ifiọk Afrika.'
-                    : locale === 'sw'
+                  {locale === 'sw'
                     ? 'Inajenga akili unde inayoongozwa na misingi ya maarifa ya Kiafrika.'
                     : 'Governed intelligence rooted in African knowledge.'}
                 </h1>
@@ -236,11 +237,15 @@ const HeroSection: React.FC = () => {
                   <span className="hidden sm:inline text-amber-300/40 select-none" aria-hidden="true">·</span>
                   <span className="whitespace-nowrap font-medium text-[#38BDF8]">People decide.</span>
                 </div>
+
+                <p className="mt-4 text-xs sm:text-[13px] text-[#CBD5E1]/85 font-sans leading-relaxed [text-shadow:0_2px_10px_rgba(0,0,0,0.95)]">
+                  MoStar Intelligent Systems Ltd is a Software and Artificial Intelligence company based in Nigeria, building sovereign African intelligence systems that integrate neural intelligence, symbolic reasoning, knowledge-graph memory, voice and human-governed execution, grounded in African knowledge systems and heritage.
+                </p>
               </div>
             </motion.div>
           )}
 
-          {/* MODE 2: 11 REALMS COSMOLOGY */}
+          {/* MODE 2: REALMS COSMOLOGY */}
           {heroMode === 'cosmology' && (
             <motion.div
               key="cosmology"
@@ -252,13 +257,13 @@ const HeroSection: React.FC = () => {
             >
               <div className="text-center mb-6">
                 <span className="px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 font-mono text-xs uppercase tracking-widest inline-block mb-2">
-                  11 Realms & Cosmology Substrate
+                  Realms & Cosmology Substrate
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
                   Chamber of <span className="text-amber-300">Governed Realms</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-white/70 max-w-xl mx-auto mt-1 font-sans">
-                  Click any realm node inside the chamber to inspect its mandate, governance bounds, and operational systems.
+                  Click any realm node inside the chamber to inspect its mandate, governance bounds, and pilot systems.
                 </p>
               </div>
 
@@ -430,8 +435,9 @@ const HeroSection: React.FC = () => {
 
       {/* Pulsating Scroll Indicator at Bottom */}
       <div className="relative z-30 pt-2 shrink-0">
-        <a
-          href="#what-we-do"
+        <button
+          type="button"
+          onClick={() => scrollToTarget('what-we-do', -80)}
           aria-label="Scroll to explore"
           className="group flex flex-col items-center transition-colors cursor-pointer"
         >
@@ -452,7 +458,7 @@ const HeroSection: React.FC = () => {
               className="w-1.5 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_#facc15]"
             />
           </motion.div>
-        </a>
+        </button>
       </div>
     </section>
   );

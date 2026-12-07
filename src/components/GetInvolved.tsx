@@ -3,21 +3,10 @@ import { toast } from "@/components/ui/use-toast";
 import { Link } from 'react-router-dom';
 import { Zap } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
-import BackgroundField from './BackgroundField';
 
 const GetInvolved = () => {
   const [email, setEmail] = useState('');
   const [audienceType, setAudienceType] = useState('health-worker');
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) {
-      toast({ title: "Email Required", description: "Please enter your email address.", variant: "destructive" });
-      return;
-    }
-    toast({ title: "Request Received", description: "We will contact you soon.", variant: "default" });
-    setEmail('');
-  };
 
   const audiences = [
     { value: 'health-worker', label: 'Health Worker' },
@@ -26,27 +15,35 @@ const GetInvolved = () => {
     { value: 'community-leader', label: 'Community Leader' },
   ];
 
+  const selectedRoleLabel =
+    audiences.find((a) => a.value === audienceType)?.label || 'Collaborator';
+
+  const mailtoSubject = encodeURIComponent(`Get Involved: ${selectedRoleLabel}`);
+  const mailtoBody = encodeURIComponent(
+    `Role: ${selectedRoleLabel}\nEmail: ${email.trim() || '(not provided)'}\n`
+  );
+  const mailtoHref = `mailto:flamearc@mostarsystems.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) {
+      toast({ title: "Email Required", description: "Please enter your email address.", variant: "destructive" });
+      return;
+    }
+    window.location.href = mailtoHref;
+    toast({ title: "Opening Email Client", description: `Sending ${selectedRoleLabel} inquiry to flamearc@mostarsystems.com.` });
+    setEmail('');
+  };
+
   const roles = [
     { num: '1', title: 'Health Workers', desc: 'Ground-level integration with disease surveillance tools.', color: 'mostar-blue' },
     { num: '2', title: 'African Developers', desc: 'Build on the Grid — African computational logic.', color: 'mostar-cyan' },
-    { num: '3', title: 'Data Partners', desc: 'WHO, ministries, NGOs — integrate your data streams.', color: 'mostar-green' },
+    { num: '3', title: 'Data Partners', desc: 'Health agencies, ministries and NGOs — integrate your data streams.', color: 'mostar-green' },
     { num: '4', title: 'Community Leaders', desc: 'Local deployment partners for health sovereignty.', color: 'mostar-magenta' },
   ];
 
   return (
-    <section id="get-involved" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30] scroll-mt-20 border-b border-[#35577D]/30">
-      {/* Animated Nodes Background Field */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <BackgroundField
-          opacity={0.12}
-          fadeMask={false}
-          color="#38bdf8"
-          nodes={26}
-          className="h-full w-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#141E30]/80 via-[#141E30]/95 to-[#18283e]/50" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:20px_20px] opacity-10" />
-      </div>
+    <section id="get-involved" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#0d1626]/40 scroll-mt-20 border-b border-[#35577D]/30">
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
         <AnimatedSection animation="fadeUp" className="text-center mb-14">
@@ -119,9 +116,9 @@ const GetInvolved = () => {
                       <span>Get Early Access</span>
                       <span>→</span>
                     </button>
-                    <Link to="/hub" className="button-cyber shadow-neon-blue py-4 flex items-center justify-center gap-2 flex-grow">
+                    <Link to="/universe" className="button-cyber shadow-neon-blue py-4 flex items-center justify-center gap-2 flex-grow">
                       <Zap className="h-4 w-4" />
-                      <span>MoStar AI</span>
+                      <span>Explore Universe</span>
                     </Link>
                   </div>
                 </form>

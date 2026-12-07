@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useInView, Variants } from 'framer-motion';
+import { motion, useInView, useReducedMotion, Variants } from 'framer-motion';
 
 type AnimationType = 'fadeUp' | 'fadeLeft' | 'fadeRight' | 'scaleUp' | 'slideUp' | 'reveal';
 
@@ -15,29 +15,34 @@ interface AnimatedSectionProps {
 
 const variants: Record<AnimationType, Variants> = {
   fadeUp: {
-    hidden: { opacity: 0, y: 80 },
-    visible: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: 36, z: -24, rotateX: 4 },
+    visible: { opacity: 1, y: 0, z: 0, rotateX: 0 },
   },
   fadeLeft: {
-    hidden: { opacity: 0, x: -100 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: -48, z: -20, rotateY: 4 },
+    visible: { opacity: 1, x: 0, z: 0, rotateY: 0 },
   },
   fadeRight: {
-    hidden: { opacity: 0, x: 100 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: 48, z: -20, rotateY: -4 },
+    visible: { opacity: 1, x: 0, z: 0, rotateY: 0 },
   },
   scaleUp: {
-    hidden: { opacity: 0, scale: 0.85 },
-    visible: { opacity: 1, scale: 1 },
+    hidden: { opacity: 0, scale: 0.94, z: -28, rotateX: 3 },
+    visible: { opacity: 1, scale: 1, z: 0, rotateX: 0 },
   },
   slideUp: {
-    hidden: { opacity: 0, y: 120, rotateX: 15 },
-    visible: { opacity: 1, y: 0, rotateX: 0 },
+    hidden: { opacity: 0, y: 48, z: -32, rotateX: 6 },
+    visible: { opacity: 1, y: 0, z: 0, rotateX: 0 },
   },
   reveal: {
-    hidden: { opacity: 0, y: 40, filter: 'blur(10px)' },
-    visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+    hidden: { opacity: 0, y: 28, z: -18, rotateX: 3 },
+    visible: { opacity: 1, y: 0, z: 0, rotateX: 0 },
   },
+};
+
+const staticVariant: Variants = {
+  hidden: { opacity: 1, x: 0, y: 0, z: 0, scale: 1, rotateX: 0, rotateY: 0 },
+  visible: { opacity: 1, x: 0, y: 0, z: 0, scale: 1, rotateX: 0, rotateY: 0 },
 };
 
 export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
@@ -45,12 +50,17 @@ export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
   className = '',
   animation = 'fadeUp',
   delay = 0,
-  duration = 0.8,
+  duration = 0.65,
   once = true,
-  threshold = 0.2,
+  threshold = 0.12,
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, amount: threshold });
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
@@ -61,8 +71,9 @@ export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
       transition={{
         duration,
         delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        ease: [0.22, 1, 0.36, 1],
       }}
+      style={{ transformStyle: 'preserve-3d' }}
       className={className}
     >
       {children}
@@ -81,12 +92,17 @@ interface StaggerContainerProps {
 export const StaggerContainer: React.FC<StaggerContainerProps> = ({
   children,
   className = '',
-  staggerDelay = 0.1,
+  staggerDelay = 0.08,
   once = true,
-  threshold = 0.15,
+  threshold = 0.1,
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, amount: threshold });
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
@@ -100,6 +116,7 @@ export const StaggerContainer: React.FC<StaggerContainerProps> = ({
           },
         },
       }}
+      style={{ transformStyle: 'preserve-3d' }}
       className={className}
     >
       {children}
@@ -118,12 +135,15 @@ export const StaggerItem: React.FC<StaggerItemProps> = ({
   children,
   className = '',
   animation = 'fadeUp',
-  duration = 0.6,
+  duration = 0.55,
 }) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
-      variants={variants[animation]}
-      transition={{ duration, ease: [0.25, 0.46, 0.45, 0.94] }}
+      variants={prefersReducedMotion ? staticVariant : variants[animation]}
+      transition={{ duration: prefersReducedMotion ? 0 : duration, ease: [0.22, 1, 0.36, 1] }}
+      style={{ transformStyle: 'preserve-3d' }}
       className={className}
     >
       {children}

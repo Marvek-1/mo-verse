@@ -15,8 +15,6 @@
 //    const res = await sendSignal(...);
 //    if (!res.ok) { ... }
 
-import { supabase } from '../integrations/supabase/client';
-
 /* ---------- Types ---------- */
 
 export interface Signal {
@@ -68,7 +66,6 @@ export type Result<T> =
 
 /* ---------- Config ---------- */
 
-const SUPABASE_CONFIGURED = Boolean(import.meta.env.VITE_SUPABASE_URL);
 // Demo mode can never be on in a production build.
 const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true' && !import.meta.env.PROD;
 
@@ -91,46 +88,6 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v);
 
 const str = (v: unknown): string | null => (typeof v === 'string' ? v : null);
-
-const errorMessage = (err: unknown): string => {
-  if (err instanceof Error) return err.message;
-  if (isRecord(err) && typeof err.message === 'string') return err.message;
-  return 'unknown error';
-};
-
-const logFailure = (where: string, err: unknown) => {
-  console.warn(`[grid] ${where} failed: ${errorMessage(err)}`);
-};
-
-function withTimeout<T>(promise: PromiseLike<T>, ms: number): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('timeout')), ms);
-    Promise.resolve(promise).then(
-      (value) => {
-        clearTimeout(timer);
-        resolve(value);
-      },
-      (err) => {
-        clearTimeout(timer);
-        reject(err);
-      }
-    );
-  });
-}
-
-// Minimal typed view of the client for tables missing from the generated Supabase types.
-interface LooseClient {
-  from(table: string): {
-    select(columns: string): {
-      order(
-        column: string,
-        options: { ascending: boolean }
-      ): {
-        limit(n: number): PromiseLike<{ data: unknown; error: { message: string } | null }>;
-      };
-    };
-  };
-}
 
 /* ---------- Validation ---------- */
 
@@ -200,8 +157,7 @@ export function parseSignalRow(raw: unknown): GridSignalRow | null {
 
 /**
  * Send a signal to the Grid for assessment.
- * Calls the Supabase Edge Function, which forwards to the executor service.
- * Returns a proposal for a person to review. It never invents one.
+ * Static public build has no backend connection unless non-production VITE_DEMO_MODE is enabled.
  */
 export async function sendSignal(signal: Signal): Promise<Result<GridProposal>> {
   const problem = validateSignal(signal);
@@ -214,79 +170,22 @@ export async function sendSignal(signal: Signal): Promise<Result<GridProposal>> 
     return { ok: true, data: sample, source: 'sample' };
   }
 
-  if (!SUPABASE_CONFIGURED) return fail('not_configured', 'The Grid connection is not configured.');
-
-  const body: Signal = {
-    location: signal.location.trim(),
-    symptoms: signal.symptoms.map((s) => s.trim()).filter((s) => s.length > 0),
-    evidence: signal.evidence,
-  };
-
-  try {
-    const { data, error } = await withTimeout(
-      supabase.functions.invoke('signal', { body }),
-      SEND_TIMEOUT_MS
-    );
-    if (error) {
-      logFailure('signal', error);
-      return fail('unavailable', UNAVAILABLE_MESSAGE);
-    }
-    const proposal = parseProposal(data);
-    if (!proposal) {
-      return fail('invalid_response', 'The Grid returned a response this page could not read. No assessment is shown.');
-    }
-    return { ok: true, data: proposal, source: 'live' };
-  } catch (err) {
-    logFailure('signal', err);
-    return fail('unavailable', UNAVAILABLE_MESSAGE);
-  }
+  return fail('not_configured', 'Public static showcase — no live backend is connected.');
 }
 
 async function fetchTable<T>(
-  table: string,
-  parse: (raw: unknown) => T | null,
   loadSample: () => Promise<T[]>
 ): Promise<Result<Page<T>>> {
   if (DEMO_MODE) {
     return { ok: true, data: { rows: await loadSample(), dropped: 0 }, source: 'sample' };
   }
-  if (!SUPABASE_CONFIGURED) return fail('not_configured', 'The Grid connection is not configured.');
-
-  try {
-    const { data, error } = await withTimeout(
-      (supabase as unknown as LooseClient)
-        .from(table)
-        .select('*')
-        .order('timestamp', { ascending: false })
-        .limit(PAGE_SIZE),
-      FETCH_TIMEOUT_MS
-    );
-    if (error) {
-      logFailure(table, error);
-      return fail('unavailable', 'Records could not be loaded right now.');
-    }
-    if (!Array.isArray(data)) {
-      return fail('invalid_response', 'The records came back in a shape this page could not read.');
-    }
-
-    const rows: T[] = [];
-    let dropped = 0;
-    for (const item of data) {
-      const parsed = parse(item);
-      if (parsed) rows.push(parsed);
-      else dropped += 1;
-    }
-    return { ok: true, data: { rows, dropped }, source: 'live' };
-  } catch (err) {
-    logFailure(table, err);
-    return fail('unavailable', 'Records could not be loaded right now.');
-  }
+  return fail('not_configured', 'Public static showcase — no live backend is connected.');
 }
 
 /** Recent signals recorded by the Grid. */
 export const fetchGridSignals = () =>
-  fetchTable('grid_signals', parseSignalRow, async () => (await import('./gridSamples')).SAMPLE_SIGNALS);
+  fetchTable(async () => (await import('./gridSamples')).SAMPLE_SIGNALS);
 
 /** Recent proposals recorded by the Grid. */
 export const fetchGridDecisions = () =>
-  fetchTable('grid_decisions', parseProposal, async () => (await import('./gridSamples')).SAMPLE_PROPOSALS);
+  fetchTable(async () => (await import('./gridSamples')).SAMPLE_PROPOSALS);

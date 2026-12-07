@@ -24,8 +24,8 @@ export const SYSTEM_UPDATES: SystemUpdate[] = [
     id: "update-2026-09-20-base-models",
     date: "2026-09-20",
     kind: "System notice",
-    component: "Base Models Band",
-    summary: "Published base model linkage for Guardians: phi-4 (Microsoft), qwen2.5 (Alibaba Cloud), and mistral (Mistral AI), reiterating that models are replaceable while the Grid is the mind.",
+    component: "Reasoning Substrate",
+    summary: "Published capability architecture integrating neural and symbolic reasoning, knowledge-graph memory, and multi-model synthesis, reiterating that underlying models remain replaceable while the Grid holds continuity.",
     evidenceUrl: "/guardians",
     public: true,
     approvedBy: "Founder"
@@ -35,7 +35,7 @@ export const SYSTEM_UPDATES: SystemUpdate[] = [
     date: "2026-09-20",
     kind: "Governance",
     component: "MoStar Universe",
-    summary: "Formalized boundaries ('What this is not') across all 8 Universe systems to prevent unverified medical and algorithmic overreach.",
+    summary: "Formalized boundaries ('What this is not') across all Universe systems to prevent unverified medical and algorithmic overreach.",
     evidenceUrl: "/universe",
     public: true,
     approvedBy: "Founder"

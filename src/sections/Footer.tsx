@@ -1,4 +1,4 @@
-import { Shield, Twitter, Github, Linkedin, Mail } from 'lucide-react';
+import { Shield, Twitter, Linkedin, Mail } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -27,9 +27,8 @@ const Footer = () => {
 
   const socialLinks = [
     { icon: <Twitter className="w-5 h-5" />, href: '#', label: 'Twitter' },
-    { icon: <Github className="w-5 h-5" />, href: '#', label: 'GitHub' },
     { icon: <Linkedin className="w-5 h-5" />, href: '#', label: 'LinkedIn' },
-    { icon: <Mail className="w-5 h-5" />, href: '#', label: 'Email' },
+    { icon: <Mail className="w-5 h-5" />, href: 'mailto:flamearc@mostarsystems.com', label: 'Email' },
   ];
 
   return (
@@ -163,7 +162,7 @@ const Footer = () => {
               <span className="inline-block bg-yellow-400 text-black font-extrabold px-2 py-0.5 rounded mr-1.5 text-xs sm:text-sm border border-yellow-300 shadow-sm [text-shadow:0_1px_0px_rgba(255,255,255,0.4)]">
                 MoStar Intelligent Systems
               </span>
-              obọp AI emi ekpemede oto ke ifiọk Afrika. Mbọrọ owụt ebiet eke ẹbọde, ukpụhọde odu ke nwed, ndien owo ebiere.
+              builds governed AI rooted in African knowledge.
             </p>
             <p className="text-xs text-white/60 font-mono">
               Governed intelligence rooted in African knowledge · Provenance verifiable · Negation transparent

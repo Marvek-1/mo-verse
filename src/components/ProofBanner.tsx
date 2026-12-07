@@ -1,10 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, RotateCw, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, RotateCw, CheckCircle2 } from 'lucide-react';
 import FlipCard from './ui/FlipCard';
 import SplitFlapText from './ui/SplitFlapText';
 import MoStarSigilRelic from './MoStarSigilRelic';
-import BackgroundField from './BackgroundField';
+import { AnimatedSection } from './AnimatedSection';
 
 interface StatutoryObject {
   code: string;
@@ -13,7 +13,7 @@ interface StatutoryObject {
   title: string;
   description: string;
   bullets: string[];
-  status: 'OPERATIONAL' | 'DEPLOYED' | 'STATUTORY';
+  status: 'PILOT' | 'STATUTORY';
 }
 
 const STATUTORY_OBJECTS: StatutoryObject[] = [
@@ -29,7 +29,7 @@ const STATUTORY_OBJECTS: StatutoryObject[] = [
       'Automated Workflow Engines',
       'Geospatial Data Analytics',
     ],
-    status: 'OPERATIONAL',
+    status: 'PILOT',
   },
   {
     code: 'OBJECT A',
@@ -40,10 +40,10 @@ const STATUTORY_OBJECTS: StatutoryObject[] = [
       'IT consulting, systems architecture design, database management, software maintenance, cloud application integration, and digital infrastructure services.',
     bullets: [
       'IT Consulting & Systems Design',
-      'Database & Cloud Integration',
+      'Data & Cloud Integration',
       'Digital Technical Services',
     ],
-    status: 'OPERATIONAL',
+    status: 'PILOT',
   },
   {
     code: 'OBJECT B',
@@ -57,7 +57,7 @@ const STATUTORY_OBJECTS: StatutoryObject[] = [
       'Source Code Commercialization',
       'Synthetic Datasets & Licensing',
     ],
-    status: 'DEPLOYED',
+    status: 'PILOT',
   },
   {
     code: 'OBJECT C',
@@ -79,25 +79,11 @@ const ProofBanner: React.FC = () => {
   return (
     <section 
       id="what-we-do" 
-      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-b border-[#35577D]/30 scroll-mt-20 bg-[#141E30]/95"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden border-t border-b border-[#35577D]/30 scroll-mt-20 bg-[#0d1626]/45"
     >
-      {/* Strategic Operations Chamber Environment */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <BackgroundField
-          color="#38bdf8"
-          opacity={0.18}
-          nodes={28}
-          className="h-full w-full absolute inset-0"
-        />
-        <div className="absolute inset-0 bg-radial-gradient from-[#1e3352]/40 via-[#141E30]/85 to-[#0c1522]" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-10" />
-        <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-[#141E30] to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-[#141E30] to-transparent pointer-events-none" />
-      </div>
-
       <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col justify-between flex-grow">
         {/* Header: Immersive Chamber Title */}
-        <div className="text-center pt-2 mb-6 shrink-0">
+        <AnimatedSection animation="fadeUp" className="text-center pt-2 mb-6 shrink-0">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-2 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             OPERATIONS CHAMBER
@@ -128,16 +114,14 @@ const ProofBanner: React.FC = () => {
               padTo={20}
             />
           </div>
-        </div>
+        </AnimatedSection>
 
         {/* 4 Statutory Operational Dossier Artifacts */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 w-full flex-grow items-stretch my-auto py-2">
           {STATUTORY_OBJECTS.map((obj) => {
             // Status Pill Styling
             const statusStyle =
-              obj.status === 'OPERATIONAL'
-                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                : obj.status === 'DEPLOYED'
+              obj.status === 'PILOT'
                 ? 'bg-amber-400/15 border-amber-400/40 text-amber-300'
                 : 'bg-[#38BDF8]/15 border-[#38BDF8]/40 text-[#38BDF8]';
 
@@ -215,7 +199,7 @@ const ProofBanner: React.FC = () => {
                 </div>
 
                 <div className="pt-2.5 border-t border-[#35577D]/40 flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-[#94A3B8]">CAMA 2020 Verified ✓</span>
+                  <span className="text-[#94A3B8]">CAMA 2020 Registered</span>
                   <Link
                     to="/about"
                     onClick={(e) => e.stopPropagation()}

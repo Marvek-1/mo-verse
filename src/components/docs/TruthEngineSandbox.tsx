@@ -35,7 +35,7 @@ const PRESET_QUERIES: SampleQuery[] = [
     query: 'Are there active land rights or territorial disputes recorded for Kilwa District Block 4?',
     category: 'Sovereign Records',
     recordsFound: 0,
-    absenceField: 'Active disputes: 0 matching records found. 1 historical dispute settled (2024-11).',
+    absenceField: 'Open disputes: 0 matching records found. 1 historical dispute settled (2024-11).',
     sources: [
       { id: 'SRC-KE-KW-2024-09', title: 'Kilwa Lands Registry Seal v4.2', hash: 'e3b0c442...98b2' },
       { id: 'SRC-AU-DISP-0881', title: 'AU Continental Cadastral Archive', hash: '8f4321b...a19c' }
@@ -58,7 +58,7 @@ const PRESET_QUERIES: SampleQuery[] = [
       { id: 'SRC-AFRI-SAT-02', title: 'AFRISA Sovereign Orbital Ground Station', hash: '77c01b...ef80' },
       { id: 'SRC-RADX-CORR-7', title: 'RAD-X Vector Surveillance Node 12', hash: 'b5e199...021d' }
     ],
-    resultSummary: 'Kp index 3.8 (Moderate disturbance). Ionospheric delay delta: +4.2ms. Unambiguous telemetry verified across dual sensors. Drone corridors S-7A and S-7B cleared for autonomous flight with optical fallback active.',
+    resultSummary: 'Kp index 3.8 (Moderate disturbance). Unambiguous telemetry observed across dual sensors. Drone corridors S-7A and S-7B cleared for supervised flight with optical fallback.',
   },
   {
     id: 'query-3',
@@ -68,7 +68,7 @@ const PRESET_QUERIES: SampleQuery[] = [
     recordsFound: 2,
     sources: [
       { id: 'SRC-SANKOFA-LC-01', title: 'Nyame Healer Watershed Audit 2026', hash: '29fa01...d87e' },
-      { id: 'SRC-NEON-COH-994', title: 'NeonDB Community Consensus Proof #994', hash: '990ac4...bc33' }
+      { id: 'SRC-COH-994', title: 'Community Consensus Record #994', hash: '990ac4...bc33' }
     ],
     resultSummary: '4,280,000 MoStar Sovereign Credits committed. 84 community solar pumping wells completed with direct democratic signature verification. 0 unrecorded expenditures detected in the hash lineage.',
   }
@@ -110,7 +110,7 @@ export const TruthEngineSandbox: React.FC = () => {
         <div>
           <div className="flex items-center gap-2 mb-1.5">
             <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[10px] font-mono uppercase tracking-widest text-amber-300">
-              Interactive Testbed
+              Interactive Demo
             </span>
             <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -190,7 +190,7 @@ export const TruthEngineSandbox: React.FC = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <Scale className="w-3.5 h-3.5 text-amber-400" />
-              Guardian: Woo (Advisor)
+              Governance Gate: SANKOFA
             </span>
           </div>
 
@@ -260,8 +260,8 @@ export const TruthEngineSandbox: React.FC = () => {
             <span className="text-[10px] font-mono">03. CONSENSUS</span>
             {activeStep >= 3 && <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />}
           </div>
-          <div className="text-xs font-semibold text-white">Dual Model Logic</div>
-          <div className="text-[10px] text-white/60 mt-0.5">DCX1 & DCX2 verification</div>
+          <div className="text-xs font-semibold text-white">Multi-Model Synthesis</div>
+          <div className="text-[10px] text-white/60 mt-0.5">Neural & symbolic verification</div>
         </div>
 
         {/* Step 4 */}
@@ -277,7 +277,7 @@ export const TruthEngineSandbox: React.FC = () => {
             {activeStep >= 4 && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
           </div>
           <div className="text-xs font-semibold text-white">Sealed Receipt</div>
-          <div className="text-[10px] text-white/60 mt-0.5">Immutable hash ledger</div>
+          <div className="text-[10px] text-white/60 mt-0.5">Append-only audit record</div>
         </div>
       </div>
 
@@ -323,7 +323,7 @@ export const TruthEngineSandbox: React.FC = () => {
             {/* Cited Sources */}
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-white/40 block mb-2">
-                Linked Store Records ({selectedPreset.sources.length} Verified Sources):
+                Linked Store Records ({selectedPreset.sources.length} Cited Sources):
               </span>
               <div className="grid sm:grid-cols-2 gap-2">
                 {selectedPreset.sources.map((src) => (

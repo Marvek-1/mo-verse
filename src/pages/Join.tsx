@@ -1,12 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Microscope, Coins, Sparkles, Send, CheckCircle2, ArrowRight, ShieldCheck, HeartHandshake } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import BlinkingSquares from '@/components/BlinkingSquares';
+import { Code2, Microscope, Coins, Sparkles, Send, CheckCircle2 } from 'lucide-react';
 import SplitFlapText from '@/components/ui/SplitFlapText';
+import { AnimatedSection } from '@/components/AnimatedSection';
 
 interface Gate {
   id: string;
@@ -69,44 +65,23 @@ const Join: React.FC = () => {
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const activeGateObj = GATES.find((g) => g.id === selectedGate) || GATES[0];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !email) return;
+    if (!name.trim() || !email.trim()) return;
+    const subject = encodeURIComponent(`Join the Circle: ${activeGateObj.name} (${activeGateObj.tag})`);
+    const body = encodeURIComponent(
+      `Name / Handle: ${name.trim()}\nEmail: ${email.trim()}\nGate: ${activeGateObj.name}\nMessage:\n${message.trim()}\n`
+    );
+    window.location.href = `mailto:flamearc@mostarsystems.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
-  const activeGateObj = GATES.find((g) => g.id === selectedGate) || GATES[0];
-
   return (
-    <div className="min-h-screen bg-[#070b14] text-white overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-300 flex flex-col">
-      <Navbar />
-
-      {/* Circle Chamber Background Atmosphere */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <BackgroundField opacity={0.16} fadeMask={false} color="#d7b56d" className="h-full w-full absolute inset-0" />
-        <BlinkingSquares
-          squareSize={14}
-          gap={4}
-          color="#d7b56d"
-          maxOpacity={0.18}
-          minOpacity={0.02}
-          twinkleProbability={0.02}
-          twinkleSpeed={0.02}
-          fadeMask={false}
-          className="absolute inset-0 opacity-60"
-        />
-        <div className="absolute inset-0 bg-radial-gradient from-[#141e30]/50 via-[#070b14]/85 to-[#03070d]" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-10" />
-      </div>
-
-      {/* Main Content Area */}
-      <main className="relative z-10 pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full flex-grow flex flex-col justify-between">
-        {/* Chamber Header */}
-        <div className="text-center mb-10">
+    <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto justify-between">
+      {/* Chamber Header */}
+      <AnimatedSection animation="fadeUp" className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 font-mono text-xs uppercase tracking-[2.5px] mb-3">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             CIRCLE CHAMBER · PARTICIPATION & RECIPROCITY
@@ -140,10 +115,10 @@ const Join: React.FC = () => {
               "Consent comes first, and you can withdraw at any time."
             </span>
           </p>
-        </div>
+      </AnimatedSection>
 
-        {/* Spatial Circular Platform & 4 Illuminated Gates */}
-        <div className="relative my-8 py-8 flex flex-col items-center justify-center">
+      {/* Spatial Circular Platform & 4 Illuminated Gates */}
+      <AnimatedSection animation="slideUp" className="relative my-8 py-8 flex flex-col items-center justify-center">
           {/* Central Platform Disk */}
           <div className="relative w-full max-w-4xl p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-[#141E30]/90 via-[#0A101D]/95 to-[#080d1a] border border-[#35577D]/60 shadow-[0_20px_80px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden">
             {/* Ambient Circular Glow Ring in Chamber */}
@@ -243,10 +218,10 @@ const Join: React.FC = () => {
                 >
                   <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto mb-2" />
                   <h5 className="font-display text-lg font-bold text-white mb-1">
-                    Gate Invitation Transmitted
+                    Email Client Opened
                   </h5>
                   <p className="text-xs text-emerald-200/80 font-mono">
-                    Thank you, {name}. The Circle council will reach out to {email} within 24 hours.
+                    Thank you, {name}. If your email client did not open automatically, email flamearc@mostarsystems.com directly.
                   </p>
                 </motion.div>
               ) : (
@@ -310,15 +285,11 @@ const Join: React.FC = () => {
               )}
             </div>
           </div>
-        </div>
+      </AnimatedSection>
 
-        <div className="text-center text-[#94A3B8] font-mono text-xs border-t border-[#35577D]/20 pt-6">
-          © {new Date().getFullYear()} MoStar Intelligent Systems — Circle Chamber
-        </div>
-      </main>
-
-      <Footer />
-      <ChatBot />
+      <div className="text-center text-[#94A3B8] font-mono text-xs border-t border-[#35577D]/20 pt-6">
+        © {new Date().getFullYear()} MoStar Intelligent Systems — Circle Chamber
+      </div>
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, AlertCircle, CheckCircle2, Shield, Loader2, Sparkles, Terminal } from 'lucide-react';
+import { Send, AlertCircle, CheckCircle2, Shield, Loader2, Terminal } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { sendSignal, type GridProposal, type Result } from '@/services/gridSignals';
 
@@ -260,7 +260,7 @@ export const AgentSignalForm = ({ agent }: AgentSignalFormProps) => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-white/70 pt-2 border-t border-white/10">
             <div>
               <span className="text-white/40 block">Confidence</span>
-              <span className="text-emerald-400 font-semibold">{(decision.confidence * 100).toFixed(1)}%</span>
+              <span className="text-emerald-400 font-semibold">{decision.confidence.toFixed(2)}</span>
             </div>
             <div>
               <span className="text-white/40 block">Odu Value</span>

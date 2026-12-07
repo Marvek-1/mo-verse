@@ -23,13 +23,13 @@
     "status": "Built",
     "statusPill": "Built",
     "howToCheck": {
-      "summary": "Inspect the append-only audit ledger and immutable correction trail.",
+      "summary": "Inspect the append-only audit ledger and dual-retention correction trail.",
       "steps": [
         "Review an updated or disputed assertion in the governance ledger.",
         "Verify that previous historical statements are never rewritten or deleted from storage.",
-        "Verify the cryptographic link connecting the prior erroneous record with its superseding correction entry."
+        "Verify the record link connecting the prior erroneous record with its superseding correction entry."
       ],
-      "verificationMethod": "Append-Only Immutable Audit Log",
+      "verificationMethod": "Append-Only Record & Correction Ledger",
       "evidenceRoute": "/universe"
     }
   },

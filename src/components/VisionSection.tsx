@@ -1,14 +1,13 @@
 import React from 'react';
 import { BookOpen, Scale, Building2, Globe, Brain, Volume2 } from 'lucide-react';
 import { AnimatedSection, StaggerContainer, StaggerItem } from './AnimatedSection';
-import BackgroundField from './BackgroundField';
 
 const sovereigntyPrinciples = [
   {
     icon: <BookOpen className="h-6 w-6 text-mostar-cyan" />,
     emoji: '📖',
     title: 'SANKOFA Protocol',
-    description: 'Turn disease eradication into wealth reclamation. RAD-X detects outbreak → traces colonial-era infrastructure failure → mints Looted Infrastructure Bonds.',
+    description: 'Traces outbreaks back to the infrastructure failures behind them, so recovery addresses causes, not only symptoms.',
   },
   {
     icon: <Scale className="h-6 w-6 text-mostar-magenta" />,
@@ -20,43 +19,31 @@ const sovereigntyPrinciples = [
     icon: <Building2 className="h-6 w-6 text-mostar-green" />,
     emoji: '🏛️',
     title: 'Akwa Ibom Pilot Covenant',
-    description: "Governance framework with hardened safeguards. Community audit councils, scope firewalls, founder-less operation protocols.",
+    description: "Governance framework with hardened safeguards. Community audit councils, scope firewalls, and human-governed operation protocols.",
   },
   {
     icon: <Globe className="h-6 w-6 text-mostar-light-blue" />,
     emoji: '🕊️',
     title: 'Ubuntu in Silicon',
-    description: '"I am because we are." Multi-Model Mesh — no single vendor controls sovereignty. Consciousness from interaction, not isolation.',
+    description: '"I am because we are." Multi-model synthesis — no single vendor controls sovereignty. Intelligence grounded in community accountability.',
   },
   {
     icon: <Brain className="h-6 w-6 text-mostar-purple" />,
     emoji: '🎲',
     title: 'Ifá Computational Core',
-    description: '256 binary patterns for parallel state resolution. All states exist simultaneously until context collapses them. Ancestral mathematics for AI.',
+    description: 'Symbolic binary state logic for parallel state resolution. Context guides reasoning paths. Ancestral mathematics for AI (in design).',
   },
   {
     icon: <Volume2 className="h-6 w-6 text-mostar-cyan" />,
     emoji: '🔊',
     title: 'Ibibio Language Layer',
-    description: '196 dictionary entries, 222 audio files, 100% mapped. "Iko Ikang" — the Voice of Flame speaks in its native tongue.',
+    description: 'Ibibio is the priority language of MoStar Native, and Mo Voice is learning to speak it.',
   },
 ];
 
 const VisionSection = () => {
   return (
-    <section id="vision" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30]/95 scroll-mt-20 border-b border-[#35577D]/30">
-      {/* Animated Nodes Background Field */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <BackgroundField
-          opacity={0.12}
-          fadeMask={false}
-          color="#38bdf8"
-          nodes={26}
-          className="h-full w-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141E30]/60 via-[#1e3352]/15 to-[#141E30]/80" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:24px_24px] opacity-10" />
-      </div>
+    <section id="vision" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#0b1320]/40 scroll-mt-20 border-b border-[#35577D]/30">
 
       <div className="w-full max-w-7xl mx-auto relative z-10 flex flex-col justify-between flex-grow">
         <AnimatedSection animation="fadeUp" className="mb-4 sm:mb-6 text-center shrink-0">

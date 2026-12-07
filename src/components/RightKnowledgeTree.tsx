@@ -15,7 +15,7 @@ interface TreeGroup {
 const TREE_DATA: TreeGroup[] = [
   {
     id: 'realms',
-    title: '11 Governed Realms',
+    title: 'Governed Realms',
     badge: 'COSMOLOGY',
     color: '#facc15',
     icon: Globe,
@@ -29,14 +29,15 @@ const TREE_DATA: TreeGroup[] = [
   {
     id: 'systems',
     title: 'System Architecture',
-    badge: 'GRID NODES',
+    badge: 'GRID SUBSTRATE',
     color: '#38bdf8',
     icon: Cpu,
     children: [
-      { label: 'The MoStar Grid (Neo4j & Postgres Substrate)', path: '/technologies#mogrid' },
+      { label: 'The MoStar Grid (Knowledge-Graph Memory)', path: '/technologies#mogrid' },
+      { label: 'MoStar Native (In Training)', path: '/technologies#mostar-native', note: 'In Training' },
       { label: 'Sentinel Watchtower', path: '/technologies#sentinel' },
       { label: 'DeepCAL Logistics Suite', path: '/technologies#deepcal' },
-      { label: 'FlameBorn Token Layer (Planned)', path: '/technologies#flameborn', note: 'Planned' },
+      { label: 'FlameBorn (Planned)', path: '/technologies#flameborn', note: 'Planned' },
     ],
   },
   {
@@ -47,7 +48,7 @@ const TREE_DATA: TreeGroup[] = [
     icon: Shield,
     children: [
       { label: 'CAMA Charter & P01–P06 Principles', path: '/docs' },
-      { label: 'Mo & Advisory Woo Covenant', path: '/docs#covenant', note: 'Advisory' },
+      { label: 'Mo & Covenant Architecture', path: '/docs#covenant', note: 'Governance' },
       { label: 'Memory Provenance (Revision, Not Deletion)', path: '/docs#memory' },
     ],
   },

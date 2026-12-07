@@ -1,25 +1,17 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  Code2,
   Terminal,
   ShieldCheck,
-  CheckCircle2,
   Copy,
   Check,
-  Zap,
   BookOpen,
   Lock,
   GitBranch,
-  Layers,
   ArrowRight
 } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import BlinkingSquares from '@/components/BlinkingSquares';
 import SplitFlapText from '@/components/ui/SplitFlapText';
+import { AnimatedSection, StaggerContainer, StaggerItem } from '@/components/AnimatedSection';
 
 interface CodeSnippet {
   id: string;
@@ -36,12 +28,12 @@ const SAMPLE_ROUTINES: CodeSnippet[] = [
     title: 'SANKOFA Ledger Audit & Provenance Seal',
     filename: 'SANKOFA_ProvenanceSeal.ms',
     badge: 'BOUNDED EXECUTION',
-    description: 'Verifies factual claims against the local store, creates an immutable block hash, and logs the citation lineage side-by-side with corrections.',
+    description: 'Verifies factual claims against stored records, writes an append-only audit entry, and keeps the citation lineage side-by-side with corrections.',
     code: `// MoScripts v1.2 — SANKOFA Provenance Seal
 routine SANKOFA_ProvenanceSeal(claim: ClaimRef, store: KnowledgeGraph) -> AuditVerdict {
     bounded_step_limit = 256;
     
-    // Step 1: Query deterministic citation gate
+    // Step 1: Query citation gate
     let sources = store.queryCitations(claim.id);
     if (sources.length == 0) {
         return AuditVerdict::AbsenceReported {
@@ -51,47 +43,46 @@ routine SANKOFA_ProvenanceSeal(claim: ClaimRef, store: KnowledgeGraph) -> AuditV
         };
     }
 
-    // Step 2: Generate Merkle hash for lineage tracking
-    let merkle_root = HashChain::compute(claim, sources);
+    // Step 2: Record provenance lineage
+    let record_ref = RecordChain::prepare(claim, sources);
 
-    // Step 3: Seal on immutable ledger (Revision, Not Deletion)
+    // Step 3: Append to record (Revision, Not Deletion)
     Ledger::appendBlock({
-        claim_hash: claim.content_hash,
-        citation_root: merkle_root,
-        author: "The Flame Architect",
+        claim_ref: claim.content_ref,
+        citation_ref: record_ref,
         human_signoff_required: true
     });
 
-    return AuditVerdict::Verified {
-        confidence: 0.992,
+    return AuditVerdict::Recorded {
+        source_linked: true,
         citation_count: sources.length,
-        merkle_root: merkle_root
+        record_ref: record_ref
     };
 }`,
   },
   {
     id: 'routine-sentinel',
-    title: 'SENTINEL-47 Outbreak Signal Filter',
+    title: 'SENTINEL Outbreak Signal Filter',
     filename: 'Sentinel_SignalFilter.ms',
     badge: 'PROTOTYPE GATE',
-    description: 'Reads multi-source IoT disease telemetry, calculates epidemiological threat probability, and flags recommendations for certified human review.',
-    code: `// MoScripts v1.2 — SENTINEL-47 Signal Filter
+    description: 'Reads multi-source disease telemetry, computes risk flags, and passes recommendations for certified human sign-off.',
+    code: `// MoScripts v1.2 — SENTINEL Signal Filter
 routine Sentinel_SignalFilter(telemetry: DiseaseFeed) -> ClinicalRecommendation {
     bounded_step_limit = 512;
     
-    // Step 1: Filter raw IoT signal for sensor noise
+    // Step 1: Filter raw signal for sensor noise
     let clean_feed = telemetry.filterNoise(max_variance = 0.05);
 
-    // Step 2: Compute spatial hazard index via PostGIS
+    // Step 2: Compute spatial hazard index
     let hazard_level = SpatialIndex::evaluateHazard(clean_feed.coordinates);
 
-    // Step 3: Human Authority Gavel — Models Propose, People Decide
+    // Step 3: Human Decision Gate — Models Propose, People Decide
     if (hazard_level > 0.75) {
         return ClinicalRecommendation::FlagForHumanReview {
             region: "Akwa Ibom Pilot Corridor",
             hazard_score: hazard_level,
             suggested_prepositioning: ["Medical Kits", "PPE", "Diagnostic Testing"],
-            action_status: "PENDING_HUMAN_CRYPTOGRAPHIC_APPROVAL"
+            action_status: "PENDING_HUMAN_SIGNOFF"
         };
     }
 
@@ -134,10 +125,6 @@ routine DeepCAL_SupplyPreposition(nodes: List<MedicalCenter>, supplies: CargoMan
 export const MoScriptsPage: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   const handleCopy = (id: string, code: string) => {
     navigator.clipboard.writeText(code);
     setCopiedId(id);
@@ -145,30 +132,9 @@ export const MoScriptsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#141E30] bg-navy-mirage-canvas text-white overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-300 flex flex-col font-sans">
-      <Navbar />
-
-      {/* Atmospheric Background */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <BackgroundField opacity={0.16} fadeMask={false} color="#38bdf8" className="h-full w-full absolute inset-0" />
-        <BlinkingSquares
-          squareSize={14}
-          gap={4}
-          color="#d7b56d"
-          maxOpacity={0.18}
-          minOpacity={0.02}
-          twinkleProbability={0.02}
-          twinkleSpeed={0.02}
-          fadeMask={false}
-          className="absolute inset-0 opacity-60"
-        />
-        <div className="absolute inset-0 bg-radial-gradient from-[#1e3352]/35 via-[#141E30]/85 to-[#0c1522]" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-10" />
-      </div>
-
-      <main className="flex-grow relative z-10 pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        {/* Header Hero */}
-        <div className="text-center mb-12">
+    <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
+      {/* Header Hero */}
+      <AnimatedSection animation="fadeUp" className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-4 shadow-sm">
             <Terminal className="w-3.5 h-3.5 text-[#38BDF8]" />
             <span>MOIS RUNTIME SPECIFICATION · MOSCRIPTS (.MS)</span>
@@ -197,12 +163,12 @@ export const MoScriptsPage: React.FC = () => {
           </div>
 
           <p className="text-base sm:text-lg text-[#CBD5E1] max-w-3xl mx-auto leading-relaxed font-light">
-            A small, verifiable runtime language for describing, sealing, and cryptographically executing governed routines within the MoStar Grid. Engineered for deterministic safety, mandatory citation linking, and zero un-bounded execution.
+            A small, bounded runtime specification for describing, recording, and reviewing governed routines within the MoStar Grid. Engineered for explicit step bounds, source citation linking, and human sign-off.
           </p>
-        </div>
+      </AnimatedSection>
 
-        {/* 4 Core Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+      {/* 4 Core Pillars Grid */}
+      <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14" staggerDelay={0.06}>
           {[
             {
               title: 'Bounded Step Execution',
@@ -212,49 +178,50 @@ export const MoScriptsPage: React.FC = () => {
             },
             {
               title: 'Mandatory Citation Gate',
-              desc: 'State mutations cannot occur without linking every output to verified records held in the Neo4j cognitive store.',
+              desc: 'State updates require linking outputs to records held in knowledge-graph memory.',
               icon: BookOpen,
               badge: 'PROVENANCE'
             },
             {
-              title: 'Immutable Ledger Seal',
-              desc: 'Executed routines generate a cryptographic Merkle hash block recorded on the SANKOFA provenance ledger.',
+              title: 'Append-Only Record',
+              desc: 'Executed routines record each decision and revision on the SANKOFA provenance ledger without overwriting history.',
               icon: Lock,
-              badge: 'IMMUTABLE'
+              badge: 'AUDIT RECORD'
             },
             {
               title: 'Human Gavel Sign-off',
-              desc: 'Irreversible operational workflows require human cryptographic signature sign-off before field execution.',
+              desc: 'Consequential operational workflows require explicit human sign-off before field execution.',
               icon: GitBranch,
               badge: 'SOVEREIGNTY'
             }
           ].map((pillar, idx) => {
             const IconComp = pillar.icon;
             return (
-              <div
-                key={idx}
-                className="p-5 rounded-2xl bg-gradient-to-b from-[#141E30]/95 via-[#18283e]/90 to-[#141E30]/95 border border-[#35577D]/45 backdrop-blur-xl shadow-xl flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#141E30] to-[#35577D] border border-[#35577D]/60 flex items-center justify-center text-[#38BDF8]">
-                      <IconComp className="w-4 h-4" />
+              <StaggerItem key={idx} animation="scaleUp" className="h-full flex">
+                <div
+                  className="p-5 rounded-2xl bg-gradient-to-b from-[#141E30]/90 via-[#18283e]/85 to-[#141E30]/90 border border-[#35577D]/45 backdrop-blur-md shadow-xl flex flex-col justify-between w-full"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#141E30] to-[#35577D] border border-[#35577D]/60 flex items-center justify-center text-[#38BDF8]">
+                        <IconComp className="w-4 h-4" />
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#141E30] border border-[#35577D]/50 text-amber-300 uppercase tracking-wider">
+                        {pillar.badge}
+                      </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold bg-[#141E30] border border-[#35577D]/50 text-amber-300 uppercase tracking-wider">
-                      {pillar.badge}
-                    </span>
+                    <h3 className="font-display font-bold text-white text-base mb-1.5">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs text-[#CBD5E1]/80 leading-relaxed font-light font-sans">
+                      {pillar.desc}
+                    </p>
                   </div>
-                  <h3 className="font-display font-bold text-white text-base mb-1.5">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs text-[#CBD5E1]/80 leading-relaxed font-light font-sans">
-                    {pillar.desc}
-                  </p>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
 
         {/* Code Routines Showcase */}
         <div className="space-y-8 mb-16">
@@ -331,25 +298,21 @@ export const MoScriptsPage: React.FC = () => {
         </div>
 
         {/* Footer Note */}
-        <div className="p-6 rounded-2xl bg-gradient-to-r from-[#141E30] to-[#1c2e47] border border-[#35577D]/50 text-center shadow-xl">
+        <AnimatedSection animation="fadeUp" className="p-6 rounded-2xl bg-gradient-to-r from-[#141E30]/90 to-[#1c2e47]/90 border border-[#35577D]/50 text-center shadow-xl">
           <h3 className="font-display text-lg font-bold text-white mb-1">
             Build Bounded MoScripts Routines
           </h3>
           <p className="text-xs text-[#CBD5E1]/80 max-w-xl mx-auto mb-4 font-sans font-light">
-            All MoScripts routines execute within sovereign parameters under the supervision of human authorities and the 11 Guardians.
+            All MoScripts routines execute within bounded parameters under human sign-off and Guardian oversight.
           </p>
-          <a
-            href="/join"
+          <Link
+            to="/join"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/80 text-white font-mono text-xs font-bold shadow-md hover:border-[#38BDF8] transition-all"
           >
             <span>Apply as a Developer in the Sovereign Circle</span>
             <ArrowRight className="w-3.5 h-3.5 text-amber-300" />
-          </a>
-        </div>
-      </main>
-
-      <Footer />
-      <ChatBot />
+          </Link>
+        </AnimatedSection>
     </div>
   );
 };

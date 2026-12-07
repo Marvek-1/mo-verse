@@ -1,6 +1,6 @@
 // src/data/guardiansRegistry.ts
 //
-// Canonical registry for The 11 Guardians of the MoStar Grid.
+// Canonical registry for the Guardians of the MoStar Grid.
 // Single source of truth for names, roles, bounds, limits, and slugs.
 // Date as of: 2026-09-20
 
@@ -13,10 +13,10 @@ export interface GuardianEntity {
   whatItDoes: string;
   limit: string;
   epithet?: string;
-  image: string;
+  image?: string;
   iconName: string;
   color: string;
-  status: 'Active' | 'Under Review' | 'Staged';
+  status: 'Pilot' | 'Under Review' | 'Planned';
   asOfDate: string;
   aliases: string[];
 }
@@ -29,12 +29,12 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     role: 'Conductor & Chief Executor',
     realmId: 'core-citadel',
     whatItDoes: 'Coordinates the multi-agent network and carries out actions approved by human authorities with high precision.',
-    limit: 'Zero irreversible execution without human cryptographic sign-off.',
+    limit: 'Zero irreversible execution without explicit human sign-off.',
     epithet: 'The Conductor',
     image: '/images/agent-mo.png',
     iconName: 'Cpu',
     color: 'mostar-light-blue',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['mo-executor', 'agent-mo', 'operator'],
   },
@@ -44,13 +44,13 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     archetype: 'Atlas',
     role: 'System Syntax & Infrastructure Engine',
     realmId: 'the-source',
-    whatItDoes: 'Maps the Neo4j cognitive graph, executes bounded MoScripts routines, and routes API requests between sovereign sub-networks.',
-    limit: 'Routes and validates cryptographic tokens; cannot authorize unverified code.',
+    whatItDoes: 'Maps knowledge-graph memory, executes bounded MoScripts routines, and routes API requests between sovereign sub-networks.',
+    limit: 'Routes and validates execution tokens; cannot authorize unverified code.',
     epithet: 'The Syntax Engine',
     image: '/images/codeconduit.png',
     iconName: 'GitBranch',
     color: 'mostar-magenta',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['code_conduit', 'codeconduit', 'atlas'],
   },
@@ -60,13 +60,13 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     archetype: 'Judge',
     role: 'Memory & Provenance Ledger',
     realmId: 'memory-archives',
-    whatItDoes: 'Enforces the doctrine of "Revision, Not Deletion"—seals decisions, audits, and revision history side-by-side on an immutable ledger.',
+    whatItDoes: 'Enforces the doctrine of "Revision, Not Deletion"—seals decisions, audits, and revision history side-by-side on an append-only record.',
     limit: 'Records truth and audits lineage. Cannot unilaterally rewrite past blocks.',
     epithet: 'The Scribe of Provenance',
     image: '/images/flbwritter.png',
     iconName: 'BookOpen',
     color: 'mostar-purple',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['chronicles-agent', 'chronicles_ledger', 'memory-chronicles'],
   },
@@ -82,7 +82,7 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     image: '/images/flame-guardian.png',
     iconName: 'BookOpen',
     color: 'mostar-purple',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['flameborn_writer', 'flb-writer', 'cultural-scribe'],
   },
@@ -98,7 +98,7 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     image: '/images/woo.png',
     iconName: 'Scale',
     color: 'mostar-cyan',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['woo_tak', 'woo-tak', 'sanctuary-keeper'],
   },
@@ -114,7 +114,7 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     image: '/images/sentinel-guardian.png',
     iconName: 'Activity',
     color: 'mostar-cyan',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['sentinel-watchtower', 'disease-sentinel', 'sentinel-net'],
   },
@@ -130,7 +130,7 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     image: '/images/eco-networks.png',
     iconName: 'Globe',
     color: 'mostar-light-blue',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['atlas_m', 'atlas-logistics', 'atlas-mesh'],
   },
@@ -143,10 +143,9 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     whatItDoes: 'Processes clinical signal feeds, epidemiological risk patterns, and emergency supply requirements during health crises.',
     limit: 'Recommends resource allocation; medical personnel authorize deployment.',
     epithet: 'The Guardian of Vitality',
-    image: '/images/healer.png',
     iconName: 'HeartPulse',
     color: 'mostar-green',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['sovereign_healer', 'healer-core', 'medical-sentinel'],
   },
@@ -159,10 +158,9 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     whatItDoes: 'Verifies answers against stored records, producing deterministic citation chains and negative lookup proofs when records are absent.',
     limit: 'Verifies citations against store. Does not generate answers without records.',
     epithet: 'The Citation Gate',
-    image: '/images/oracle.png',
     iconName: 'Eye',
     color: 'mostar-light-blue',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['the_oracle', 'oracle-gate', 'truth-oracle'],
   },
@@ -175,10 +173,9 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     whatItDoes: 'Triggers real-world execution workflows, RFID shipment tracking, and operational field integrations upon human sign-off.',
     limit: 'Executes verified operational triggers only after human authority sign-off.',
     epithet: 'The Field Conductor',
-    image: '/images/agent-rad-x.png',
     iconName: 'Shield',
     color: 'mostar-cyan',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
     aliases: ['the_operator', 'field-operator', 'real-world-operator'],
   },
@@ -194,9 +191,9 @@ export const GUARDIANS_REGISTRY: GuardianEntity[] = [
     image: '/images/balancer-guardian.png',
     iconName: 'ShieldAlert',
     color: 'mostar-magenta',
-    status: 'Active',
+    status: 'Pilot',
     asOfDate: '2026-09-20',
-    aliases: ['nyame-archivist', 'sanctuary-archivist', 'breda-cover'],
+    aliases: ['nyame-archivist', 'sanctuary-archivist'],
   },
 ];
 

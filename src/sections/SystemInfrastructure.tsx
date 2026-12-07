@@ -5,7 +5,7 @@ interface SystemModule {
   id: string;
   name: string;
   description: string;
-  status: 'LIVE' | 'ACTIVE' | 'OPERATIONAL';
+  status: 'PILOT';
   category: string;
   icon: React.ReactNode;
   color: string;
@@ -18,25 +18,25 @@ const modules: SystemModule[] = [
     id: 'afro-sentinel',
     name: 'Sentinel Watchtower',
     description:
-      'Real-time disease signal intelligence with multi-source consensus verification',
-    status: 'LIVE',
+      'Multi-channel disease signal intelligence with source verification and human review',
+    status: 'PILOT',
     category: 'Surveillance Intelligence',
     icon: <Globe className="w-6 h-6" />,
     color: 'from-mostar-yellow-600 to-mostar-yellow-400',
     details: [
       'Multi-channel signal verification',
       'Automated source provenance extraction',
-      '18-hour signal-to-alert pipeline',
-      'Real-time NLP signal extraction',
+      'Human-reviewed signal pipeline',
+      'Neural and symbolic signal extraction',
     ],
     impact: 'Detects public health anomalies through grounded multi-source evidence.',
   },
   {
     id: 'deepcal',
-    name: 'DeepCAL++ / Prepositioning Index',
+    name: 'DeepCAL / Prepositioning Index',
     description:
-      'Neuro-symbolic logistics engine for supply chain optimization',
-    status: 'LIVE',
+      'Neural and symbolic logistics engine for supply chain prepositioning',
+    status: 'PILOT',
     category: 'Logistics & Optimization',
     icon: <Package className="w-6 h-6" />,
     color: 'from-mostar-gold-600 to-mostar-gold-400',
@@ -44,86 +44,86 @@ const modules: SystemModule[] = [
       'N-AHP Decision Analysis',
       'N-TOPSIS Multi-Criteria Ranking',
       'Grey Theory Integration',
-      'WHO EIE Alignment Protocol',
+      'Health agencies, ministries and NGOs alignment',
     ],
-    impact: 'Optimizes resource placement across African supply networks.',
+    impact: 'Supports resource placement designed for use across Africa.',
   },
   {
     id: 'afrotrack',
     name: 'AfroTrack',
     description:
-      'Ground-truth logistics pulse tracking African supply chains',
-    status: 'LIVE',
+      'Ground-truth logistics pulse tracking designed for use across Africa',
+    status: 'PILOT',
     category: 'Supply Chain Visibility',
     icon: <Network className="w-6 h-6" />,
     color: 'from-teal-600 to-teal-400',
     details: [
       'RFID/QR Code Tracking',
-      'Mapbox Real-time Visualization',
-      'Blockchain-verified records',
-      'End-to-end transparency',
+      'Spatial Visualization',
+      'Append-only shipment records',
+      'End-to-end human sign-off',
     ],
     impact:
-      'Delivers complete visibility across African logistics networks.',
+      'Delivers transparent visibility across African logistics corridors.',
   },
   {
     id: 'afro-storm',
     name: 'AFRO Storm v2 / AfriGuard',
     description:
-      'Multi-threat detection architecture for disease and security threats',
-    status: 'ACTIVE',
+      'Multi-threat detection architecture for disease and environmental alerts',
+    status: 'PILOT',
     category: 'Threat Detection',
     icon: <Shield className="w-6 h-6" />,
     color: 'from-orange-600 to-orange-400',
     details: [
-      'Azure AI + Gemini Integration',
-      '6 Specialized Threat Analyzers',
-      'PostGIS Spatial Backend',
-      'Real-time anomaly detection',
+      'Multi-model synthesis integration',
+      'Specialized threat analyzers',
+      'Knowledge-graph memory & spatial indexing',
+      'Early anomaly flagging for human review',
     ],
-    impact: 'Protects health systems and supply networks from multiple threats.',
+    impact: 'Helps health teams and supply networks respond earlier to multi-threat signals.',
   },
   {
     id: 'rad-x-flb',
     name: 'RAD-X-FLB & SANKOFA Protocol',
     description:
-      'Eight-layer federated learning and surveillance infrastructure',
-    status: 'OPERATIONAL',
+      'Root-cause disease surveillance and federated learning architecture',
+    status: 'PILOT',
     category: 'Federated Architecture',
     icon: <Zap className="w-6 h-6" />,
     color: 'from-mostar-yellow-500 to-mostar-yellow-400',
     details: [
-      'Federated Learning Pipeline',
-      'Blockchain Integration Layer',
-      'IoT Fusion & Aggregation',
-      'SANKOFA Protocol (Reparative Economics)',
-      'Watch Layer Continuous Monitoring',
-      'Threat Detection & Anomaly Scoring',
-      '8-Layer Security Architecture',
-      'Distributed Trust Model',
+      'Federated learning pipeline',
+      'Append-only provenance layer',
+      'Sensor fusion & aggregation',
+      'SANKOFA Protocol: Traces outbreaks back to infrastructure failures',
+      'Continuous review monitoring',
+      'Threat detection & anomaly flagging',
+      'Layered security boundaries',
+      'Human-governed trust model',
     ],
     impact:
-      'Enables sovereign data processing across African nations without centralized control.',
+      'Traces outbreaks back to the infrastructure failures behind them, so recovery addresses causes, not only symptoms.',
   },
   {
     id: 'truthengine',
     name: 'TruthEngine Multi-Model Synthesis',
     description:
-      'Consensus-driven truth synthesis across three AI models using Ubuntu gates',
-    status: 'OPERATIONAL',
+      'Multi-model synthesis verification across AI models using Ubuntu gates',
+    status: 'PILOT',
     category: 'Truth & Validation',
     icon: <Activity className="w-6 h-6" />,
     color: 'from-mostar-gold-600 to-mostar-gold-500',
     details: [
-      'Three-Model Consensus Engine',
-      'Ubuntu-Grounded Validation Gates',
-      'Truth Score: 0.87 (Stable)',
-      '94% Pass Rate Consistency',
+      'Multi-model synthesis engine',
+      'Ubuntu-grounded validation gates',
+      'Source-linked citation verification',
+      'Recorded decisions and revisions',
       'Multi-perspective synthesis',
       'Philosophical + Technical validation',
     ],
     impact:
-      'Ensures truth emerges from consensus, grounded in ancestral philosophy.',
+      'Ensures answers show their sources, grounded in Ubuntu governance.',
   },
 ];
 
@@ -150,13 +150,6 @@ const SystemInfrastructure = () => {
   }, []);
 
   const currentModule = modules[activeIndex];
-
-  // Count modules by status
-  const statusCounts = {
-    LIVE: modules.filter((m) => m.status === 'LIVE').length,
-    ACTIVE: modules.filter((m) => m.status === 'ACTIVE').length,
-    OPERATIONAL: modules.filter((m) => m.status === 'OPERATIONAL').length,
-  };
 
   return (
     <section
@@ -199,31 +192,8 @@ const SystemInfrastructure = () => {
             System Infrastructure
           </h2>
           <p className="text-white/60 max-w-3xl mx-auto text-lg">
-            Six operational modules power the MoStar Grid. Each serves a specific layer of the MoStar Doctrine, working in concert to deliver sovereign, ethical, intelligence infrastructure.
+            Pilot modules power the MoStar Grid. Each serves a specific layer of the MoStar Doctrine, working in concert to deliver sovereign, human-governed intelligence infrastructure.
           </p>
-        </div>
-
-        {/* Status Overview */}
-        <div className="grid grid-cols-3 gap-4 mb-12">
-          {[
-            { label: 'Live Modules', count: statusCounts.LIVE, color: 'text-mostar-yellow-400' },
-            { label: 'Active Systems', count: statusCounts.ACTIVE, color: 'text-orange-400' },
-            { label: 'Operational', count: statusCounts.OPERATIONAL, color: 'text-mostar-gold-400' },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className={`text-center p-4 rounded-lg border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-1000 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-            >
-              <div className={`text-3xl font-bold ${stat.color} mb-2`}>
-                {stat.count}
-              </div>
-              <div className="text-white/60 font-cinzel text-sm">
-                {stat.label}
-              </div>
-            </div>
-          ))}
         </div>
 
         {/* Main Display */}
@@ -237,24 +207,8 @@ const SystemInfrastructure = () => {
             <div className="rounded-lg border border-white/10 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-sm p-8">
               {/* Status Badge */}
               <div className="flex items-center gap-3 mb-6">
-                <div
-                  className={`w-3 h-3 rounded-full pulse-dot ${
-                    currentModule.status === 'LIVE'
-                      ? 'bg-mostar-yellow-400'
-                      : currentModule.status === 'ACTIVE'
-                        ? 'bg-orange-400'
-                        : 'bg-mostar-gold-400'
-                  }`}
-                />
-                <span
-                  className={`font-cinzel text-sm tracking-wider uppercase ${
-                    currentModule.status === 'LIVE'
-                      ? 'text-mostar-yellow-400'
-                      : currentModule.status === 'ACTIVE'
-                        ? 'text-orange-400'
-                        : 'text-mostar-gold-400'
-                  }`}
-                >
+                <div className="w-3 h-3 rounded-full pulse-dot bg-mostar-yellow-400" />
+                <span className="font-cinzel text-sm tracking-wider uppercase text-mostar-yellow-400">
                   {currentModule.status}
                 </span>
                 <span className="text-white/40 font-cinzel text-sm">
@@ -332,15 +286,7 @@ const SystemInfrastructure = () => {
                   >
                     <div className="flex items-start gap-3">
                       {/* Status indicator */}
-                      <div
-                        className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${
-                          module.status === 'LIVE'
-                            ? 'bg-mostar-yellow-400'
-                            : module.status === 'ACTIVE'
-                              ? 'bg-orange-400'
-                              : 'bg-mostar-gold-400'
-                        }`}
-                      />
+                      <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0 bg-mostar-yellow-400" />
 
                       {/* Text */}
                       <div>

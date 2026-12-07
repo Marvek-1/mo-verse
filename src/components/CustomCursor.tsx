@@ -126,7 +126,7 @@ export const CustomCursor: React.FC = () => {
       const customLabel =
         agentEl.getAttribute('data-cursor-label') ||
         agentEl.querySelector('h3, h4, .font-display')?.textContent?.trim() ||
-        'SENTINEL SCAN';
+        'INSPECT ENTITY';
       setCursorLabel(customLabel.slice(0, 18));
     } else if (guardianEl) {
       setCursorState('guardian');

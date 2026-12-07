@@ -9,7 +9,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Radio, Sliders, UserCheck, ScanLine, ArrowRight, RotateCcw, Monitor, ShieldAlert } from 'lucide-react';
 import { AnimatedSection } from './AnimatedSection';
-import BackgroundField from './BackgroundField';
 
 interface StageData {
   id: string;
@@ -18,7 +17,7 @@ interface StageData {
   system: string;
   whatItDoes: string;
   whatItDoesntDo: string;
-  status: 'Confirm' | 'Planned';
+  status: 'PILOT' | 'Planned';
   icon: React.ComponentType<{ className?: string }>;
   paperUrl: string;
   hasPersonMarker?: boolean;
@@ -33,7 +32,7 @@ const stages: StageData[] = [
     system: 'signals in',
     whatItDoes: 'Collects signals from public data sources and records each with its source and time.',
     whatItDoesntDo: "Doesn't judge them.",
-    status: 'Confirm',
+    status: 'PILOT',
     icon: Radio,
     paperUrl: '/docs/principles/answer-from-what-we-hold',
   },
@@ -44,7 +43,7 @@ const stages: StageData[] = [
     system: 'DeepCAL',
     whatItDoes: 'Scores candidate options with multi-criteria methods (N-AHP, N-TOPSIS, Grey Theory) and shows the uncertainty.',
     whatItDoesntDo: "Doesn't decide.",
-    status: 'Confirm',
+    status: 'PILOT',
     icon: Sliders,
     paperUrl: '/technologies',
   },
@@ -55,7 +54,7 @@ const stages: StageData[] = [
     system: 'people',
     whatItDoes: 'A named person approves, changes or rejects each proposal. Operators carry it out.',
     whatItDoesntDo: "The system doesn't act on its own.",
-    status: 'Confirm',
+    status: 'PILOT',
     hasPersonMarker: true,
     icon: UserCheck,
     paperUrl: '/docs/principles/keep-people-in-charge',
@@ -67,7 +66,7 @@ const stages: StageData[] = [
     system: 'AfroTrack',
     whatItDoes: "Tracks shipments by RFID and QR code, so what happened is on record. That's compared with what was proposed, on measures chosen in advance.",
     whatItDoesntDo: "Doesn't measure health outcomes.",
-    status: 'Confirm',
+    status: 'PILOT',
     icon: ScanLine,
     paperUrl: '/docs/principles/keep-the-record-straight',
     notes: 'Measures defined in paper before comparisons are published.',
@@ -76,19 +75,7 @@ const stages: StageData[] = [
 
 const PipelineSection: React.FC = () => {
   return (
-    <section id="decision-loop" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30]/95 scroll-mt-20 border-b border-[#35577D]/30">
-      {/* Animated Nodes Background Field - Crisp & Non-Dimmed */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <BackgroundField
-          opacity={0.30}
-          fadeMask={false}
-          color="#38bdf8"
-          nodes={30}
-          className="h-full w-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141E30]/60 via-[#1e3352]/25 to-[#141E30]/80" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:32px_32px] opacity-10" />
-      </div>
+    <section id="decision-loop" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#0d1626]/35 scroll-mt-20 border-b border-[#35577D]/30">
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
         {/* Section Header */}

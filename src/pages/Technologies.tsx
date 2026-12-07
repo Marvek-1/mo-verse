@@ -1,14 +1,9 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Cpu, Network, Flame, Shield, Zap, Globe, RotateCw, CheckCircle2, ArrowRight } from 'lucide-react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import ChatBot from '@/components/ChatBot';
-import BackgroundField from '@/components/BackgroundField';
-import BlinkingSquares from '@/components/BlinkingSquares';
+import { RotateCw, CheckCircle2 } from 'lucide-react';
 import FlipCard from '@/components/ui/FlipCard';
 import SplitFlapText from '@/components/ui/SplitFlapText';
 import MoStarSigilRelic from '@/components/MoStarSigilRelic';
+import { AnimatedSection, StaggerContainer, StaggerItem } from '@/components/AnimatedSection';
 
 interface Technology {
   id: string;
@@ -24,114 +19,96 @@ interface Technology {
 
 const technologies: Technology[] = [
   {
+    id: 'mostar-native',
+    name: 'MoStar Native',
+    tagline: 'African Foundation AI Model',
+    description:
+      'Our first foundation AI model, trained from scratch on strictly governed African-language and knowledge resources, with Ibibio as a priority language.',
+    status: 'IN TRAINING',
+    sigilType: 'engineering',
+    year: 2025,
+    image: '/images/agent-writer.png',
+    specs: ['Built From Scratch', 'Ibibio Priority Language', 'Strictly Governed Corpus'],
+  },
+  {
     id: 'mntrk',
     name: 'MNTRK',
     tagline: 'Vector Biosurveillance Grid',
     description:
-      'An intelligent biosurveillance platform tracking rodent vector movement using hybrid IoT and AI grid signals. Integrated with MoStar Grid for predictive outbreak control and environmental correlation analytics.',
-    status: 'Operational',
+      'A biosurveillance platform tracking rodent vector movement using sensor and vision signals. Integrated with the MoStar Grid for early outbreak alerts and human review.',
+    status: 'PILOT',
     sigilType: 'compliance',
     year: 2023,
     image: '/images/eco-monitoring.png',
-    specs: ['IoT Signal Ingestion', 'Epidemic Early Warning', 'MoStar Grid Sync'],
+    specs: ['Sensor Signal Ingestion', 'Epidemic Early Warning', 'MoStar Grid Sync'],
   },
   {
     id: 'deepcal',
     name: 'DeepCAL',
     tagline: 'Adaptive Logistics Suite',
     description:
-      'Deep Contextual Adaptive Logistics — a hybrid intelligence engine coordinating distributed assets in real time. Merges Reinforcement Learning, Supply Chain Optimization, and Predictive Routing.',
-    status: 'Active',
+      'Deep Contextual Adaptive Logistics — a neural and symbolic reasoning engine using N-AHP, N-TOPSIS, and Grey Theory for transparent supply prepositioning.',
+    status: 'PILOT',
     sigilType: 'engineering',
     year: 2024,
     image: '/images/eco-processing.png',
-    specs: ['Reinforcement Learning', 'Supply Chain Prepositioning', 'Sovereign Route Mapping'],
+    specs: ['N-AHP + N-TOPSIS', 'Supply Chain Prepositioning', 'Grey Theory Bounds'],
   },
   {
     id: 'flameborn',
     name: 'FlameBorn',
-    tagline: 'AI Tokenization Layer',
+    tagline: 'Community Health Layer',
     description:
-      'FlameBorn enables digital asset tokenization for AI behaviors, establishing identity and provenance in synthetic cognition. Integrated with MoStar Oracle for proof-of-reason.',
-    status: 'Deployed',
+      'Planned digital health knowledge and stewardship framework establishing verifiable provenance and consent-first attribution under human governance.',
+    status: 'Planned',
     sigilType: 'ip',
     year: 2024,
     image: '/images/flameborn-logo.png',
-    specs: ['FLB Asset Tokenization', 'SANKOFA Attestation', 'Behavioral Proof-of-Reason'],
+    specs: ['Community Health Records', 'SANKOFA Attestation', 'Consent-First Identity'],
   },
   {
     id: 'radxflb',
-    name: 'RAD-X FLB',
-    tagline: 'Radiometric Analysis Engine',
+    name: 'RAD-X-FLB',
+    tagline: 'Root-Cause Disease Surveillance',
     description:
-      'An experimental fusion platform connecting radiometric environmental inputs to adaptive neural fields. Enables anomaly prediction for climate-linked biological events.',
-    status: 'Research',
+      'Root-cause disease surveillance linking environmental telemetry and SANKOFA infrastructure tracing so recovery addresses causes, not only symptoms.',
+    status: 'PILOT',
     sigilType: 'engineering',
     year: 2023,
     image: '/images/radx.png',
-    specs: ['Radiometric Sensor Mesh', 'Adaptive Neural Fields', 'Pathogen Climate Linkage'],
+    specs: ['Sensor Mesh Fusion', 'Root-Cause Tracing', 'SANKOFA Recovery Protocol'],
   },
   {
     id: 'tsatsefly',
     name: 'TsaTse Fly',
-    tagline: 'Micro-Surveillance Mesh AI',
+    tagline: 'Micro-Surveillance AI',
     description:
-      'A miniaturized surveillance AI designed for vector tracking, low-power mesh networking, and intelligent pathogen signal analysis operating autonomously.',
-    status: 'Active',
+      'A lightweight surveillance AI designed for vector monitoring and pathogen signal analysis, flagging findings for human clinical sign-off.',
+    status: 'PILOT',
     sigilType: 'consultancy',
     year: 2024,
     image: '/images/tsatsefly.png',
-    specs: ['Low-Power Mesh Protocol', 'Autonomous Signal Filtering', 'Vector Pathogen Analysis'],
+    specs: ['Low-Power Signal Protocol', 'Flagging for Human Review', 'Vector Pathogen Analysis'],
   },
   {
     id: 'mogrid',
     name: 'MoStar Grid',
-    tagline: 'Multi-Model Decision Fabric',
+    tagline: 'Sovereign Knowledge Substrate',
     description:
-      'The cognitive substrate of MoStar Intelligent Systems. MoStar Grid orchestrates decision routing, grid intelligence, and adaptive diagnostics across all AI nodes using a hybrid core.',
-    status: 'Core System',
+      'The cognitive substrate of MoStar Intelligent Systems. Connects knowledge-graph memory, signal records, and governance rules under human sign-off.',
+    status: 'PILOT',
     sigilType: 'engineering',
     year: 2025,
     image: '/images/mostargrid.png',
-    specs: ['Multi-Model Orchestration', 'Distributed Mesh Terminal', 'Covenant Consensus Gate'],
+    specs: ['Knowledge-Graph Memory', 'Multi-Model Synthesis', 'Every Decision Recorded'],
   },
 ];
 
 const Technologies: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#141E30] bg-navy-mirage-canvas text-white relative overflow-x-hidden">
-      {/* Background Technology Vault Atmosphere (Distant server monolith traces + feathered right energy field) */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <BackgroundField opacity={0.16} fadeMask={false} color="#38bdf8" className="h-full w-full absolute inset-0" />
-        <BlinkingSquares
-          squareSize={14}
-          gap={4}
-          color="#d7b56d"
-          maxOpacity={0.18}
-          minOpacity={0.02}
-          twinkleProbability={0.02}
-          twinkleSpeed={0.02}
-          fadeMask={false}
-          className="absolute inset-0 opacity-60"
-        />
-        <div className="absolute inset-0 bg-radial-gradient from-[#1e3352]/35 via-[#141E30]/85 to-[#0c1522]" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:36px_36px] opacity-10" />
-
-        {/* Feathered Right-Side Energy Field */}
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#38bdf8]/10 via-[#d7b56d]/5 to-transparent blur-3xl pointer-events-none" />
-      </div>
-
-      <Navbar />
-
-      <main className="flex-1 text-white px-4 sm:px-6 lg:px-8 py-12 pt-32 relative z-10 max-w-7xl mx-auto w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="w-full"
-        >
-          {/* Header */}
-          <div className="text-center mb-10">
+    <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      {/* Header */}
+      <AnimatedSection animation="fadeUp" className="text-center mb-10 w-full">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-3 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               TECHNOLOGY VAULT · SYSTEMS MATRIX
@@ -145,11 +122,12 @@ const Technologies: React.FC = () => {
             <div className="my-5 flex justify-center overflow-x-auto py-1">
               <SplitFlapText
                 words={[
-                  'MOGRID DECISION MESH',
+                  'MOSTAR NATIVE TRAINING',
+                  'MOSTAR GRID SUBSTRATE',
                   'MNTRK BIOSURVEILLANCE',
                   'DEEPCAL LOGISTICS',
-                  'FLAMEBORN TOKEN LAYER',
-                  'RAD-X RADIOMETRICS'
+                  'RAD-X-FLB SURVEILLANCE',
+                  'FLAMEBORN PLANNED'
                 ]}
                 fontSize={20}
                 tileRadius={5}
@@ -162,18 +140,18 @@ const Technologies: React.FC = () => {
             </div>
 
             <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl mx-auto leading-relaxed font-sans">
-              Operational technological dossiers stored within MoStar sovereign infrastructure. Inspect system specifications, proof of reason, and deployment bounds.
+              Pilot technological dossiers stored within MoStar sovereign infrastructure. Inspect system specifications, governance bounds, and human oversight gates.
             </p>
-          </div>
+          </AnimatedSection>
 
           {/* Interactive Flip Dossier Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch" staggerDelay={0.06}>
             {technologies.map((tech) => {
               // Status Pill Style
               const statusStyle =
-                tech.status === 'Operational' || tech.status === 'Active'
+                tech.status === 'IN TRAINING'
                   ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                  : tech.status === 'Deployed' || tech.status === 'Core System'
+                  : tech.status === 'PILOT'
                   ? 'bg-amber-400/15 border-amber-400/40 text-amber-300'
                   : 'bg-[#38BDF8]/15 border-[#38BDF8]/40 text-[#38BDF8]';
 
@@ -183,7 +161,7 @@ const Technologies: React.FC = () => {
                   {/* Top Hardware Header Bar */}
                   <div className="relative z-10 flex items-center justify-between pb-2 border-b border-[#35577D]/30">
                     <span className="px-2.5 py-1 rounded-md bg-[#080d1a]/90 border border-[#35577D]/60 text-[10px] font-mono font-bold text-[#CBD5E1] shadow-md backdrop-blur-md">
-                      EST. {tech.year}
+                      {tech.status === 'Planned' ? 'ROADMAP SPEC' : 'PILOT SPEC'}
                     </span>
                     <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase border backdrop-blur-md shadow-md ${statusStyle}`}>
                       {tech.status}
@@ -253,16 +231,16 @@ const Technologies: React.FC = () => {
                   </div>
 
                   <div className="pt-3 border-t border-[#35577D]/40 flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#94A3B8] text-[11px]">Vault Status: Verified</span>
+                    <span className="text-[#94A3B8] text-[11px]">Status: {tech.status}</span>
                     <span className="text-amber-300 font-bold text-[11px]">
-                      Deployed {tech.year}
+                      {tech.status === 'Planned' ? 'Roadmap' : 'Pilot Spec'}
                     </span>
                   </div>
                 </div>
               );
 
               return (
-                <div key={tech.id} className="flex justify-center w-full">
+                <StaggerItem key={tech.id} animation="scaleUp" className="flex justify-center w-full">
                   <FlipCard
                     front={frontContent}
                     back={backContent}
@@ -280,19 +258,14 @@ const Technologies: React.FC = () => {
                     shadowOpacity={0.6}
                     ariaLabel={`Flip dossier card for ${tech.name}`}
                   />
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerContainer>
 
           <div className="mt-16 text-center text-[#94A3B8] font-mono text-xs border-t border-[#35577D]/20 pt-6">
             © {new Date().getFullYear()} MoStar Intelligent Systems — Sovereign Technology Vault
           </div>
-        </motion.div>
-      </main>
-
-      <Footer />
-      <ChatBot />
     </div>
   );
 };

@@ -35,17 +35,35 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-    background: radial-gradient(ellipse 85% 65% at 50% 12%, #1e3352 0%, #141E30 55%, #0c1522 100%);
+    background: #0a101d;
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   /* 4K Hardware Acceleration & Razor Sharp Rendering */

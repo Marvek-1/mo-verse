@@ -2,9 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Menu, 
   X, 
-  LogOut, 
-  User, 
-  ExternalLink,
   Home,
   FileText,
   Shield,
@@ -13,43 +10,24 @@ import {
   Info,
   Users,
   Cpu,
-  LogIn,
   ChevronDown,
   Compass,
   Zap,
   Network,
-  Layers,
   Search,
   Code2
 } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { toast } from 'sonner';
-import { useAuth } from '@/contexts/AuthContext';
 import BranchedMenu, { MenuItem } from './BranchedMenu';
 import {
-  Ms1Hexagon,
-  Ms2TriangleUp,
   Ms3TriangleDown,
   G12MonadGold,
   G14TriangleBlack,
   Ms5LinkedSquares,
-  Ms6MonadWhite,
-  Ms7CosmicStar,
 } from './NavIcons';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { THE_GRID_REDIRECT_URL } from '@/config/navigation';
 import { translations, Locale } from '../data/i18n';
+import { useSmoothScroll } from '@/contexts/SmoothScrollContext';
 
 interface UniverseSubItem {
   label: string;
@@ -61,13 +39,13 @@ interface UniverseSubItem {
 
 const universeItems: UniverseSubItem[] = [
   {
-    label: 'The Universe & 11 Realms',
+    label: 'The Universe & Realms',
     sublabel: 'Celestial Cosmology & Architecture',
     path: '/universe',
     icon: Globe,
   },
   {
-    label: 'The 11 Guardians',
+    label: 'The Guardians',
     sublabel: 'African Sovereign AI Guardians',
     path: '/guardians',
     icon: Shield,
@@ -86,7 +64,7 @@ const universeItems: UniverseSubItem[] = [
   },
   {
     label: 'The Grid',
-    sublabel: 'Decentralized Multi-Model Mesh Terminal',
+    sublabel: 'Sovereign Knowledge-Graph Substrate',
     path: THE_GRID_REDIRECT_URL,
     icon: Cpu,
     isExternal: true,
@@ -99,9 +77,9 @@ const Navbar: React.FC = () => {
   const [isMobileUniverseOpen, setIsMobileUniverseOpen] = useState(true);
   const universeRef = useRef<HTMLDivElement>(null);
   
-  const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const { scrollToTarget } = useSmoothScroll();
 
   const [locale, setLocale] = useState<Locale>(() => {
     try {
@@ -110,7 +88,7 @@ const Navbar: React.FC = () => {
     } catch {
       /* localStorage not available */
     }
-    return 'ibb';
+    return 'en';
   });
 
   const handleLocaleChange = (newLocale: Locale) => {
@@ -142,30 +120,24 @@ const Navbar: React.FC = () => {
     setIsUniverseOpen(false);
   }, [location.pathname]);
 
-  const handleSignOut = async () => {
-    await signOut();
-    toast.success('Signed out successfully');
-    navigate('/');
-  };
-
   const isUniverseActive = ['/universe', '/guardians', '/docs', '/technologies', '/moscripts'].includes(location.pathname);
 
   const branchedMenuItems: MenuItem[] = [
     {
       label: 'Sovereign Universe',
       children: [
-        { value: '/universe', label: '11 Realms & Cosmology', icon: Globe },
-        { value: '/guardians', label: 'The 11 Guardians', icon: Shield },
+        { value: '/universe', label: 'Realms & Cosmology', icon: Globe },
+        { value: '/guardians', label: 'The Guardians', icon: Shield },
         { value: '/moscripts', label: 'MoScripts (.ms) Spec', icon: Code2, badge: 'Spec' },
         { value: '/docs', label: 'Docs & Principles', icon: FileText },
       ],
     },
     {
-      label: 'Architecture & Mesh',
+      label: 'Architecture & Substrate',
       children: [
         { value: '/technologies', label: 'MoStar Technologies', icon: Cpu },
         { value: '/#grid-architecture', label: 'Grid Architecture', icon: Network },
-        { value: THE_GRID_REDIRECT_URL, label: 'Multi-Model Mesh', icon: Zap, isExternal: true },
+        { value: THE_GRID_REDIRECT_URL, label: 'MoStar Grid', icon: Zap, isExternal: true },
       ],
     },
     {
@@ -190,7 +162,7 @@ const Navbar: React.FC = () => {
       } else {
         const el = document.getElementById(hash);
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
+          scrollToTarget(hash, -80);
         } else {
           navigate(value);
         }
@@ -199,10 +171,6 @@ const Navbar: React.FC = () => {
       navigate(value);
     }
   };
-
-  // Transparent custom nav icon button styling (no background container box)
-  const iconBtn = "p-1.5 flex items-center justify-center transition-all duration-200 cursor-pointer opacity-45 hover:opacity-100 hover:scale-110 active:scale-95 bg-transparent border-0 rounded-none shadow-none hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.5)]";
-  const iconBtnActive = "p-1.5 flex items-center justify-center transition-all duration-200 cursor-pointer opacity-100 scale-110 active:scale-95 bg-transparent border-0 rounded-none shadow-none filter drop-shadow-[0_0_12px_rgba(250,204,21,0.85)]";
 
   // Mobile drawer button styling
   const mobilePill = "inline-flex items-center gap-2.5 px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider font-bold transition-colors bg-[#141E30]/75 hover:bg-[#141E30]/90 text-[#CBD5E1] hover:text-white border border-[#35577D]/45 backdrop-blur-xl";
@@ -336,44 +304,6 @@ const Navbar: React.FC = () => {
             <Ms5LinkedSquares size={18} />
             <span>Join Circle</span>
           </Link>
-
-          {/* Auth State Control */}
-          <div className="flex items-center pl-1">
-            {user ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60 transition-all cursor-pointer"
-                    aria-label="Account Menu"
-                  >
-                    <Ms6MonadWhite size={18} />
-                    <span className="truncate max-w-[100px]">{user.email?.split('@')[0]}</span>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="bg-[#0F2027]/95 backdrop-blur-2xl border border-[#35577D]/50">
-                  <div className="px-3 py-1.5 text-[11px] font-mono text-[#94A3B8] border-b border-[#35577D]/30 truncate max-w-[200px]">
-                    {user.email}
-                  </div>
-                  <DropdownMenuItem onClick={handleSignOut} className="text-[#CBD5E1] hover:text-white hover:bg-[#141E30] cursor-pointer font-mono text-xs">
-                    <LogOut className="h-3.5 w-3.5 mr-2" />
-                    Sign Out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link
-                to="/auth"
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all ${
-                  location.pathname === '/auth'
-                    ? 'bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D]'
-                    : 'text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60'
-                }`}
-              >
-                <Ms6MonadWhite size={18} />
-                <span>Sign In</span>
-              </Link>
-            )}
-          </div>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -496,35 +426,6 @@ const Navbar: React.FC = () => {
             <Users className="w-3.5 h-3.5 text-[#93C5FD]" />
             <span>Join Circle</span>
           </Link>
-
-          {/* Auth */}
-          {user ? (
-            <div className="pt-2 flex items-center justify-between">
-              <div className="text-white font-mono text-xs flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#141E30]/90 border border-[#35577D]/45">
-                <User className="h-3.5 w-3.5 text-[#93C5FD]" />
-                {user.email?.split('@')[0]}
-              </div>
-              <button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  handleSignOut();
-                }}
-                className="text-[#CBD5E1] hover:text-white px-3 py-1.5 rounded-full font-mono text-xs border border-[#35577D]/40 transition-colors flex items-center gap-1.5 cursor-pointer"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/auth"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D] font-mono text-xs uppercase tracking-wider font-bold shadow-lg"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              Sign In
-            </Link>
-          )}
         </div>
       </div>
     </header>

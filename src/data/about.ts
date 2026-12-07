@@ -20,6 +20,7 @@ export interface AboutData {
   jurisdiction: string;
   registeredOffice: string;
   governingAct: string;
+  canonicalDescription: string;
   contactEmail: string;
   public: boolean;
   approvedBy?: string | null;
@@ -86,5 +87,6 @@ export const ABOUT_DATA: AboutData = {
   jurisdiction: "Federal Republic of Nigeria",
   registeredOffice: "Nigeria",
   governingAct: "Companies and Allied Matters Act (CAMA) 2020",
-  contactEmail: "covenant@mostarsystems.com"
+  canonicalDescription: "MoStar Intelligent Systems Ltd is a Software and Artificial Intelligence company based in Nigeria, building sovereign African intelligence systems that integrate neural intelligence, symbolic reasoning, knowledge-graph memory, voice and human-governed execution, grounded in African knowledge systems and heritage.",
+  contactEmail: "flamearc@mostarsystems.com"
 };

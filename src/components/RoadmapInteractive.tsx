@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Play, Pause, Edit3, Check, X, Sparkles, Compass } from 'lucide-react';
+import React, { useState } from 'react';
+import { Play, Pause } from 'lucide-react';
 
 export interface PhaseItem {
   id: number;
@@ -99,7 +98,7 @@ const DEFAULT_ROADMAP: PhaseItem[] = [
 ];
 
 export const RoadmapInteractive: React.FC = () => {
-  const [roadmap, setRoadmap] = useState<PhaseItem[]>(() => {
+  const [roadmap] = useState<PhaseItem[]>(() => {
     try {
       const saved = localStorage.getItem('mostarRoadmap');
       if (saved) {
@@ -113,30 +112,6 @@ export const RoadmapInteractive: React.FC = () => {
   });
 
   const [paused, setPaused] = useState(false);
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
-  const [jsonInput, setJsonInput] = useState('');
-  const [editorError, setEditorError] = useState<string | null>(null);
-
-  const handleOpenEditor = () => {
-    setJsonInput(JSON.stringify(roadmap, null, 2));
-    setEditorError(null);
-    setIsEditorOpen(true);
-  };
-
-  const handleApplyEditor = () => {
-    try {
-      const next = JSON.parse(jsonInput);
-      if (!Array.isArray(next) || next.length !== 6) {
-        throw new Error('Roadmap must contain exactly 6 phases.');
-      }
-      setRoadmap(next);
-      localStorage.setItem('mostarRoadmap', JSON.stringify(next));
-      setIsEditorOpen(false);
-      setEditorError(null);
-    } catch (err: any) {
-      setEditorError(err.message || 'Invalid JSON format.');
-    }
-  };
 
   const leftPhases = roadmap.filter((x) => [1, 3, 5].includes(x.id));
   const rightPhases = roadmap.filter((x) => [2, 4, 6].includes(x.id));
@@ -342,52 +317,6 @@ export const RoadmapInteractive: React.FC = () => {
           A more just, healthy, sovereign and empowered world.
         </span>
       </section>
-
-      {/* Modal JSON Editor */}
-      {isEditorOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="w-full max-w-2xl bg-[#080c12] border border-[#d7b56d]/40 rounded-3xl p-6 shadow-2xl text-white">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-              <h4 className="text-lg font-display font-bold text-[#f2d993]">
-                Edit Roadmap Data (JSON)
-              </h4>
-              <button
-                onClick={() => setIsEditorOpen(false)}
-                className="text-white/50 hover:text-white transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {editorError && (
-              <div className="mb-3 p-2.5 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-mono">
-                {editorError}
-              </div>
-            )}
-
-            <textarea
-              value={jsonInput}
-              onChange={(e) => setJsonInput(e.target.value)}
-              className="w-full h-80 bg-[#05080d] border border-white/10 rounded-2xl p-4 text-xs font-mono text-emerald-300 focus:outline-none focus:border-[#d7b56d]/60 resize-y"
-            />
-
-            <div className="flex items-center justify-end gap-3 mt-4">
-              <button
-                onClick={() => setIsEditorOpen(false)}
-                className="px-4 py-2 rounded-xl border border-white/10 text-xs font-mono hover:bg-white/5 transition-colors cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleApplyEditor}
-                className="px-5 py-2 rounded-xl bg-gradient-to-b from-[#e8cf90] to-[#b58c45] text-[#17120a] font-bold text-xs font-mono hover:brightness-110 transition-all cursor-pointer"
-              >
-                Apply Changes
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

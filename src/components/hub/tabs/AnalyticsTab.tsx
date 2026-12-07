@@ -43,47 +43,21 @@ const AnalyticsTab: React.FC<AnalyticsTabProps> = ({ performanceData }) => {
           </div>
         </div>
 
-        {/* Doctrine Stats */}
+        {/* Doctrine Capabilities */}
         <div className="glassmorphism rounded-lg p-6 border border-mostar-cyan/10">
-          <h4 className="font-mono text-sm text-white/70 mb-6">Doctrine Composition Metrics</h4>
-          <div className="grid grid-cols-2 gap-6">
-            <div>
-              {[
-                { label: 'Predictive Analytics', value: 25, color: 'mostar-light-blue' },
-                { label: 'Neural Networks', value: 30, color: 'mostar-cyan' },
-                { label: 'ML Algorithms', value: 20, color: 'mostar-green' },
-              ].map(({ label, value, color }) => (
-                <div key={label} className="mb-4">
-                  <div className="flex justify-between mb-1">
-                    <span className="text-xs text-white">{label}</span>
-                    <span className={`text-xs text-${color}`}>{value}%</span>
-                  </div>
-                  <div className="w-full bg-white/10 h-1 rounded-full">
-                    <div className={`h-full bg-${color}`} style={{ width: `${value}%` }}></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div>
-              {[
-                { label: 'Data Fusion', value: 15, color: 'mostar-magenta' },
-                { label: 'Quantum Computing', value: 10, color: 'mostar-yellow' },
-              ].map(({ label, value, color }) => (
-                <div key={label} className="mb-4">
-                  <div className="flex justify-between mb-1">
-                    <span className="text-xs text-white">{label}</span>
-                    <span className={`text-xs text-${color}`}>{value}%</span>
-                  </div>
-                  <div className="w-full bg-white/10 h-1 rounded-full">
-                    <div className={`h-full bg-${color}`} style={{ width: `${value}%` }}></div>
-                  </div>
-                </div>
-              ))}
-              <div className="flex justify-between">
-                <span className="text-xs text-white font-medium">Efficiency Rating</span>
-                <span className="text-xs text-mostar-green font-medium">94.3%</span>
+          <h4 className="font-mono text-sm text-white/70 mb-6">Architecture Capabilities</h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { label: 'Neural & Symbolic Reasoning', note: 'Pilot', color: 'mostar-light-blue' },
+              { label: 'Knowledge-Graph Memory', note: 'Pilot', color: 'mostar-cyan' },
+              { label: 'Multi-Model Synthesis', note: 'Pilot', color: 'mostar-green' },
+              { label: 'Human Sign-Off Review', note: 'Required', color: 'mostar-magenta' },
+            ].map(({ label, note, color }) => (
+              <div key={label} className="p-3 rounded bg-black/20 border border-white/10">
+                <div className="text-xs text-white font-medium">{label}</div>
+                <div className={`text-[11px] font-mono text-${color} mt-1`}>{note}</div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

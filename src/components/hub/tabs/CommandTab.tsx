@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, Zap, AlertTriangle, Server, Shield, Database, Terminal } from 'lucide-react';
 import { toast } from 'sonner';
-import { useAuth } from '@/contexts/AuthContext';
 
 interface CommandHistory {
   input: string;
@@ -16,22 +15,20 @@ const CommandTab = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { session } = useAuth();
 
     useEffect(() => {
     setHistory([
       { input: '', output: '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', timestamp: new Date(), type: 'info' },
-      { input: '', output: '  THE HAND OF OVERLORD — v2.1.0', timestamp: new Date(), type: 'success' },
-      { input: '', output: '  Africa\'s First Omni-Neuro Symbolic AI', timestamp: new Date(), type: 'info' },
+      { input: '', output: '  MOSTAR GRID COMMAND INTERFACE — PILOT', timestamp: new Date(), type: 'success' },
+      { input: '', output: '  Neural Intelligence & Symbolic Reasoning', timestamp: new Date(), type: 'info' },
       { input: '', output: '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', timestamp: new Date(), type: 'info' },
       { input: '', output: '', timestamp: new Date(), type: 'info' },
-      { input: '', output: '⚡ MoGrid Core: ONLINE', timestamp: new Date(), type: 'success' },
-      { input: '', output: '🧠 Neuro-Symbolic Layer: ACTIVE', timestamp: new Date(), type: 'success' },
-      { input: '', output: '🔐 Truth Engine: VERIFIED', timestamp: new Date(), type: 'success' },
-      { input: '', output: '💾 NeonDB Connection: ESTABLISHED', timestamp: new Date(), type: 'info' },
-      { input: '', output: '🔄 Supabase Mirror: SYNCED', timestamp: new Date(), type: 'info' },
+      { input: '', output: '⚡ MoStar Grid Core: PILOT', timestamp: new Date(), type: 'success' },
+      { input: '', output: '🧠 Neural & Symbolic Reasoning: PILOT', timestamp: new Date(), type: 'success' },
+      { input: '', output: '🔐 Truth Engine Review: RECORDED', timestamp: new Date(), type: 'success' },
+      { input: '', output: '💾 Knowledge-Graph Memory: CONNECTED', timestamp: new Date(), type: 'info' },
       { input: '', output: '', timestamp: new Date(), type: 'info' },
-      { input: '', output: '🌍 Ready to serve — Type "help" for command registry', timestamp: new Date(), type: 'info' },
+      { input: '', output: '🌍 Ready — Type "help" for command registry', timestamp: new Date(), type: 'info' },
     ]);
 
     inputRef.current?.focus();
@@ -54,48 +51,41 @@ const CommandTab = () => {
       if (normalizedCmd === 'help') {
         response = `
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  HAND OF OVERLORD — Command Registry
+  MOSTAR GRID — Command Registry
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Core Operations:
-  status              Show Overlord system status
+  status              Show MoStar Grid pilot status
   diagnose [loc] [...symptoms]
-                      Connect to MoGrid Core
+                      Connect to MoStar Grid signal workflow
                       Example: diagnose Grid-7 fever headache
-  analyze [data]      Run Omni-Neuro analysis
-  secure [protocol]   Activate security layer
-  deploy [node]       Deploy AI node to Grid
-  grid-status         Check MoGrid health
+  analyze [data]      Run neural and symbolic reasoning check
+  secure [protocol]   Check governance boundary
+  deploy [node]       Stage AI node for human sign-off
   clear               Clear terminal
 
-The Hand of Overlord — Africa's Symbolic AI
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `;
       }
       else if (normalizedCmd === 'status') {
         response = `
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  THE HAND OF OVERLORD — System Status
+  MOSTAR GRID — Pilot Status
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Core Systems:
-  ⚡ Overlord Core        ONLINE (v2.1.0)
-  🧠 Neuro-Symbolic AI    ACTIVE
-  🔐 Truth Engine         VERIFIED
-  🌐 MoGrid Connection    ESTABLISHED
-  💾 NeonDB Core          Connected ✅
-  🔄 Supabase Mirror      Active
+Core Architecture:
+  ⚡ MoStar Grid Core     PILOT
+  🧠 Symbolic Reasoning   PILOT
+  🔐 Truth Engine         SOURCE-LINKED
+  💾 Knowledge-Graph Memory  CONFIGURED
 
-Grid Intelligence:
-  📡 Active AI Nodes      27
-  🎯 System Load          19.3%
-  ⚡ Grid Latency         12ms
-  🧬 Neural Harmony       99.8%
+Human Governance:
+  ✓ Every decision and revision is recorded
+  ✓ Consequential actions require human sign-off
 
-The Hand of Overlord — Africa's First Symbolic AI
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `;
-        toast('Overlord System Status — All Systems Operational', { 
+        toast('MoStar Grid — Pilot Status Checked', { 
           icon: <Database className="h-5 w-5 text-mostar-cyan" /> 
         });
       }
@@ -110,60 +100,13 @@ Usage: diagnose [location] [symptom1] [symptom2] ...
 Example: diagnose Grid-7 fever headache`;
           toast.error('Invalid command format', { icon: <AlertTriangle className="h-5 w-5" /> });
         } else {
-        try {
-            // Call the real MoGrid signal edge function
-            const SIGNAL_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/signal`;
-            
-            // Use session token for authentication
-            const authToken = session?.access_token;
-            if (!authToken) {
-              throw new Error('Authentication required');
-            }
-            
-            const res = await fetch(SIGNAL_URL, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${authToken}`,
-              },
-              body: JSON.stringify({
-                location,
-                symptoms: symptomsArr,
-                evidence: []
-              }),
-            });
-
-            if (!res.ok) {
-              throw new Error(`Grid API Error: ${res.status}`);
-            }
-
-            const result = await res.json();
-
-            response = `✓ MoGrid Diagnostic Complete
-━━━━━━━━━━━━━━━━━━━━━━━━
-Location: ${result.location}
-Status: ${result.status}
-Root Cause: ${result.root_cause}
-ODU Score: ${result.odu}
-Confidence: ${(result.confidence * 100).toFixed(1)}%
-Recommended Action: ${result.recommended_action}
-Policy: ${result.policy}
-
-Assessor Hash: ${result.assessor_hash?.substring(0, 12)}...
-Decision Hash: ${result.decision_hash?.substring(0, 12)}...
-Orchestrated: ${new Date(result.orchestrated_at).toLocaleString()}
-
-Source: MoGrid Core — Hand of Overlord
-`;
-
-            toast('MoGrid diagnosis complete', {
-              icon: <Zap className="h-5 w-5 text-mostar-cyan" />,
-            });
-          } catch (err) {
-            response = `✗ MoGrid Connection Error: ${err instanceof Error ? err.message : 'Unknown error'}
-Please verify Grid connectivity and try again.`;
-            toast.error('Grid diagnostic failed', { icon: <AlertTriangle className="h-5 w-5" /> });
-          }
+          response = `ℹ Static Public Mode: Live Grid backend submission is disabled on the public site.
+Location: ${location}
+Indicators: ${symptomsArr.join(', ')}
+Status: PILOT (human sign-off required)`;
+          toast('Static public mode — backend submission disabled', {
+            icon: <Zap className="h-5 w-5 text-mostar-cyan" />,
+          });
         }
       }
       else if (normalizedCmd.startsWith('analyze')) {
@@ -171,58 +114,34 @@ Please verify Grid connectivity and try again.`;
 
         response = `
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  OMNI-NEURO SYMBOLIC ANALYSIS
+  NEURAL & SYMBOLIC ANALYSIS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Analyzing: ${data}
 
-🧠 Neuro Layer Processing...
-   • Pattern Recognition: ✓
-   • Neural Correlations: ✓
-   • Temporal Analysis: ✓
-
-🔮 Symbolic Layer Processing...
-   • Logical Reasoning: ✓
-   • Ethical Validation: ✓
-   • Causal Inference: ✓
-
-Results:
-  Key Vectors Identified: 9
-  Predictive Accuracy: 92.4%
-  Confidence Level: HIGH
-  
-  Correlations Found:
-  • Spatiotemporal clusters
-  • Signal interference patterns
-  • Network health indicators
-  • Ethical compliance markers
-
-Source: Omni-Neuro Symbolic AI — Hand of Overlord
+🧠 Neural Reasoning: Pattern extraction queued
+🔮 Symbolic Reasoning: Covenant gate check queued
+✓ Human sign-off required prior to execution.
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `;
-        toast('Omni-Neuro analysis complete', { icon: <Zap className="h-5 w-5 text-mostar-green" /> });
+        toast('Symbolic analysis queued for review', { icon: <Zap className="h-5 w-5 text-mostar-green" /> });
       }
       else if (normalizedCmd.startsWith('secure')) {
         const protocol = cmd.split(' ')[1] || 'standard';
-        response = `⚡ Initiating ${protocol.toUpperCase()} security protocol...
-Quantum encryption verified.
-Neural firewall active.
-Supabase auth mirrored.
-System: Secure Mode Alpha.
+        response = `⚡ Initiating ${protocol.toUpperCase()} governance boundary check...
+Record linkage verified.
+Human sign-off enforcement ready.
 `;
-        toast(`Security protocol ${protocol.toUpperCase()} active`, {
+        toast(`Boundary check ${protocol.toUpperCase()} complete`, {
           icon: <Shield className="h-5 w-5 text-mostar-magenta" />,
         });
       } 
       else if (normalizedCmd.startsWith('deploy')) {
         const node = cmd.split(' ')[1] || 'compute-node';
-        response = `🚀 Deploying node "${node}"...
-Node initialized in Neon Grid.
-Resources allocated.
-Cognitive link synchronized.
-Operational efficiency +3.5%.
+        response = `Staging node "${node}" for human sign-off...
+Registered in knowledge-graph memory queue.
 `;
-        toast(`AI node "${node}" deployed`, { icon: <Server className="h-5 w-5 text-mostar-green" /> });
+        toast(`Node "${node}" staged for review`, { icon: <Server className="h-5 w-5 text-mostar-green" /> });
       } 
       else if (normalizedCmd === 'clear') {
         setHistory([]);
@@ -351,7 +270,7 @@ Operational efficiency +3.5%.
             <h4 className="font-mono text-sm text-white/70 mb-4">🌍 Grid Command Set</h4>
             {[
               { cmd: 'status', desc: 'Overlord system status', color: 'text-mostar-green' },
-              { cmd: 'diagnose [loc] [symptoms...]', desc: 'MoGrid Core diagnostic', color: 'text-mostar-cyan' },
+              { cmd: 'diagnose [loc] [symptoms...]', desc: 'MoStar Grid signal check', color: 'text-mostar-cyan' },
               { cmd: 'analyze [data]', desc: 'Omni-Neuro analysis', color: 'text-mostar-light-blue' },
               { cmd: 'secure [protocol]', desc: 'Truth Engine security', color: 'text-mostar-magenta' },
               { cmd: 'deploy [node]', desc: 'Deploy AI node to Grid', color: 'text-mostar-green' },

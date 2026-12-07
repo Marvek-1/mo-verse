@@ -1,32 +1,19 @@
 import React from 'react';
 import { AnimatedSection, StaggerContainer, StaggerItem } from './AnimatedSection';
-import BackgroundField from './BackgroundField';
 
 const updates = [
-  { date: 'Mar 2026', badge: 'PROTOCOL', badgeColor: 'bg-mostar-cyan/15 text-mostar-cyan', text: 'Governed AI protocol v3.2 deployed — immutable audit logs and source attribution gates' },
-  { date: 'Mar 2026', badge: 'LOGISTICS', badgeColor: 'bg-mostar-green/15 text-mostar-green', text: 'QR code shipment verification protocol deployed for transparent supply chain tracking' },
-  { date: 'Feb 2026', badge: 'ENGINE', badgeColor: 'bg-mostar-purple/15 text-mostar-purple', text: 'TruthEngine LIVE — multi-model validation gates and consensus verification operational' },
+  { date: 'Mar 2026', badge: 'PROTOCOL', badgeColor: 'bg-mostar-cyan/15 text-mostar-cyan', text: 'Governed AI protocol v3.2 pilot — every decision and revision is recorded with source attribution gates' },
+  { date: 'Mar 2026', badge: 'LOGISTICS', badgeColor: 'bg-mostar-green/15 text-mostar-green', text: 'QR code shipment verification protocol for transparent supply chain tracking' },
+  { date: 'Feb 2026', badge: 'ENGINE', badgeColor: 'bg-mostar-purple/15 text-mostar-purple', text: 'TruthEngine pilot — multi-model synthesis validation gates and source verification' },
   { date: 'Feb 2026', badge: 'COVENANT', badgeColor: 'bg-mostar-green/15 text-mostar-green', text: 'NOODL license integrated. Akwa Ibom Pilot Covenant hardened for community consent.' },
-  { date: 'Jan 2026', badge: 'GRAPH', badgeColor: 'bg-mostar-cyan/15 text-mostar-cyan', text: 'Knowledge store schema mapped with deterministic provenance and negative lookup proofs' },
-  { date: 'Dec 2025', badge: 'PIPELINE', badgeColor: 'bg-mostar-light-blue/15 text-mostar-light-blue', text: 'Four-stage logistics pipeline finalized: Dashboard → LPI → DeepCAL → AfroTrack' },
-  { date: 'Sep 2025', badge: 'RAD-X', badgeColor: 'bg-mostar-magenta/15 text-mostar-magenta', text: 'RAD-X-FLB architecture integrated — 38 endpoints with SANKOFA audit protocol' },
+  { date: 'Jan 2026', badge: 'GRAPH', badgeColor: 'bg-mostar-cyan/15 text-mostar-cyan', text: 'Knowledge-graph memory mapped with source provenance and absence checks' },
+  { date: 'Dec 2025', badge: 'PIPELINE', badgeColor: 'bg-mostar-light-blue/15 text-mostar-light-blue', text: 'Four-stage logistics pipeline defined: Sense → Assess (DeepCAL) → Decide → AfroTrack' },
+  { date: 'Sep 2025', badge: 'RAD-X', badgeColor: 'bg-mostar-magenta/15 text-mostar-magenta', text: 'RAD-X-FLB architecture integrated with SANKOFA root-cause audit protocol' },
 ];
 
 export const NewsCarousel = () => {
   return (
-    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#141E30]/95 border-b border-[#35577D]/30">
-      {/* Animated Nodes Background Field */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <BackgroundField
-          opacity={0.12}
-          fadeMask={false}
-          color="#38bdf8"
-          nodes={24}
-          className="h-full w-full"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#141E30]/60 via-[#1e3352]/15 to-[#141E30]/80" />
-        <div className="absolute inset-0 bg-cyber-grid bg-[length:24px_24px] opacity-10" />
-      </div>
+    <section className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#0d1626]/35 border-b border-[#35577D]/30">
 
       <div className="w-full max-w-7xl mx-auto relative z-10">
         <AnimatedSection animation="fadeUp" className="text-center mb-14">

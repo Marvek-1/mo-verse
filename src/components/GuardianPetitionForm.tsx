@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, AlertCircle, CheckCircle2, Scale, Loader2, Sparkles, ScrollText } from 'lucide-react';
+import { Send, AlertCircle, CheckCircle2, Scale, Loader2, ScrollText } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { sendSignal, type GridProposal, type Result } from '@/services/gridSignals';
 
@@ -259,7 +259,7 @@ export const GuardianPetitionForm = ({ guardian }: GuardianPetitionFormProps) =>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono text-white/70 pt-2 border-t border-white/10">
             <div>
               <span className="text-white/40 block">Confidence</span>
-              <span className="text-amber-400 font-semibold">{(proposal.confidence * 100).toFixed(1)}%</span>
+              <span className="text-amber-400 font-semibold">{proposal.confidence.toFixed(2)}</span>
             </div>
             <div>
               <span className="text-white/40 block">Odu Seal</span>

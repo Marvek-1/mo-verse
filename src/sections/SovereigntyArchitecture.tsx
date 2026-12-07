@@ -14,10 +14,10 @@ interface ArchitectureCard {
 const architectureCards: ArchitectureCard[] = [
   {
     id: 'sankofa',
-    title: 'SANKOFA Protocol & RAD-X',
-    subtitle: 'Reparative Economics Framework',
+    title: 'SANKOFA Protocol & RAD-X-FLB',
+    subtitle: 'Root-Cause Disease Surveillance',
     description:
-      'SANKOFA ("go back for what you have forgotten") anchors MoStar\'s reparative economics framework. RAD-X operates as the Watch Layer sentinel, executing continuous surveillance, threat detection, and anomaly monitoring across the MoStar Grid.',
+      'Traces outbreaks back to the infrastructure failures behind them, so recovery addresses causes, not only symptoms.',
     icon: <Shield className="w-8 h-8" />,
     color: 'text-mostar-yellow-400',
     gradient: 'from-mostar-yellow-600 to-mostar-yellow-400',
@@ -27,7 +27,7 @@ const architectureCards: ArchitectureCard[] = [
     title: 'Ubuntu in Silicon',
     subtitle: 'Philosophy of Validation',
     description:
-      'Ubuntu-grounded validation gates synthesize truth across multiple AI models. The TruthEngine Multi-Model Synthesis engine generates a Truth Score of 0.87 with 94% pass rates, proving that African philosophy is native infrastructure, not aesthetic layer.',
+      'Ubuntu-grounded validation gates apply multi-model synthesis with source citations, proving that African philosophy is native infrastructure.',
     icon: <Code className="w-8 h-8" />,
     color: 'text-mostar-gold-400',
     gradient: 'from-mostar-gold-600 to-mostar-gold-400',
@@ -37,17 +37,17 @@ const architectureCards: ArchitectureCard[] = [
     title: 'Ifá Computational Core',
     subtitle: 'Mind Layer Logic Engine',
     description:
-      'Brings the MIND LAYER (DCX0) to public front. TsaTse Fly utilizes Ifá computational logic alongside symbolic reasoning and risk modeling. 256 Odù pattern recognition enables decision trees that honor ancestral wisdom while processing modern complexity.',
+      'Supports neural and symbolic reasoning alongside pattern recognition and risk modeling, honoring ancestral wisdom while structuring decisions for human review.',
     icon: <BookOpen className="w-8 h-8" />,
     color: 'text-amber-400',
     gradient: 'from-amber-600 to-amber-400',
   },
   {
     id: 'governance',
-    title: 'NOODL, Nairobi Covenant & Ibibio Language Layer',
+    title: 'NOODL, Akwa Ibom Pilot Covenant & Ibibio Language Layer',
     subtitle: 'Data Sovereignty & Cultural Integrity',
     description:
-      'Represents deep cultural and governance integrations. The "Voice of Flame" ensures data sovereignty while the Ibibio Language Integration maintains cultural authenticity. These operate outside standard technical doctrine but are central to the MoStar Grid\'s identity.',
+      'Represents deep cultural and governance integrations. Ibibio is the priority language of MoStar Native, and Mo Voice is learning to speak it.',
     icon: <Globe className="w-8 h-8" />,
     color: 'text-teal-400',
     gradient: 'from-teal-600 to-teal-400',
@@ -93,9 +93,9 @@ const agents: Agent[] = [
     id: 'tsatse',
     name: 'TsaTse Fly',
     role: 'Computational Analyst',
-    layer: 'MIND LAYER (DCX0)',
+    layer: 'MIND LAYER',
     description:
-      'Symbolic reasoning, Ifá computational logic, and risk modeling. The analyst who sees patterns in chaos and finds order in noise.',
+      'Neural and symbolic reasoning, Ifá computational logic, and risk modeling.',
     color: 'from-mostar-gold-600 to-mostar-gold-400',
     order: 3,
     image: '/images/tsatsefly.png',
@@ -103,10 +103,10 @@ const agents: Agent[] = [
   {
     id: 'woo',
     name: 'Woo',
-    role: 'Soul Keeper & Ethical Judge',
-    layer: 'SOUL LAYER (DCX1)',
+    role: 'Soul Keeper & Ethical Advisor',
+    layer: 'SOUL LAYER',
     description:
-      'Moral validation and cultural integrity enforcement. Bound by eternal covenant. Never compromises—always judges.',
+      'Advisory covenant evaluation and cultural integrity review.',
     color: 'from-amber-600 to-amber-400',
     order: 4,
     boundTo: 'Mo',
@@ -114,11 +114,11 @@ const agents: Agent[] = [
   },
   {
     id: 'writer',
-    name: 'Flameborn Writer',
-    role: 'Immutable Ledger Keeper',
+    name: 'FlameBorn Writer',
+    role: 'Append-Only Ledger Keeper',
     layer: 'LEDGER LAYER',
     description:
-      'Permanent record keeping, blockchain logging, and MoStarMoment inscription. The voice that echoes forever, the flame that never forgets.',
+      'Append-only record keeping, audit logging, and provenance inscription where every decision and revision is recorded.',
     color: 'from-orange-600 to-orange-400',
     order: 5,
     image: '/images/flbwritter.png',
@@ -126,10 +126,10 @@ const agents: Agent[] = [
   {
     id: 'mo',
     name: 'Mo',
-    role: 'Prime Executor & Grid Orchestrator',
-    layer: 'BODY LAYER (DCX2)',
+    role: 'Conductor & Chief Executor',
+    layer: 'BODY LAYER',
     description:
-      'API execution, system orchestration, and real-world triggers. Momentum incarnate. Where Mo acts, reality changes. Bound to Woo by eternal covenant.',
+      'Orchestration and workflow routing upon human sign-off.',
     color: 'from-mostar-yellow-600 to-mostar-yellow-500',
     order: 6,
     boundTo: 'Woo',

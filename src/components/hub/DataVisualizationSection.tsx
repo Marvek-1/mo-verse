@@ -17,18 +17,10 @@ import {
   Legend,
 } from 'recharts';
 import {
-  Activity,
   BarChart3,
-  Brain,
   Zap,
-  Shield,
-  Clock,
-  TrendingUp,
-  Cpu,
   Layers,
   Globe,
-  Radio,
-  CheckCircle2,
 } from 'lucide-react';
 
 // === Navy Mirage Palette Definitions ===
@@ -43,52 +35,42 @@ const NAVY_MIRAGE = {
   magentaGlow: '#EC4899',
 };
 
-// Mock data sets for dynamic switching
+// Illustrative schema structure (no simulated telemetry metrics)
 const PERFORMANCE_METRICS_24H = [
-  { time: '00:00', throughput: 1420, latency: 18, consensus: 99.4, load: 42 },
-  { time: '03:00', throughput: 1180, latency: 15, consensus: 99.7, load: 35 },
-  { time: '06:00', throughput: 1850, latency: 22, consensus: 98.9, load: 58 },
-  { time: '09:00', throughput: 3400, latency: 28, consensus: 99.8, load: 82 },
-  { time: '12:00', throughput: 4250, latency: 31, consensus: 99.9, load: 91 },
-  { time: '15:00', throughput: 3890, latency: 26, consensus: 99.6, load: 84 },
-  { time: '18:00', throughput: 3100, latency: 21, consensus: 99.7, load: 68 },
-  { time: '21:00', throughput: 2450, latency: 19, consensus: 99.8, load: 52 },
+  { time: 'Stage 1', throughput: 0, latency: 0, consensus: 0, load: 0 },
+  { time: 'Stage 2', throughput: 0, latency: 0, consensus: 0, load: 0 },
+  { time: 'Stage 3', throughput: 0, latency: 0, consensus: 0, load: 0 },
+  { time: 'Stage 4', throughput: 0, latency: 0, consensus: 0, load: 0 },
 ];
 
 const PERFORMANCE_METRICS_7D = [
-  { time: 'Mon', throughput: 28400, latency: 24, consensus: 99.5, load: 65 },
-  { time: 'Tue', throughput: 31200, latency: 22, consensus: 99.7, load: 72 },
-  { time: 'Wed', throughput: 36800, latency: 26, consensus: 99.8, load: 84 },
-  { time: 'Thu', throughput: 41000, latency: 29, consensus: 99.9, load: 88 },
-  { time: 'Fri', throughput: 39500, latency: 25, consensus: 99.6, load: 81 },
-  { time: 'Sat', throughput: 26200, latency: 18, consensus: 99.8, load: 54 },
-  { time: 'Sun', throughput: 22100, latency: 16, consensus: 99.9, load: 46 },
+  { time: 'Phase 1', throughput: 0, latency: 0, consensus: 0, load: 0 },
+  { time: 'Phase 2', throughput: 0, latency: 0, consensus: 0, load: 0 },
+  { time: 'Phase 3', throughput: 0, latency: 0, consensus: 0, load: 0 },
 ];
 
 const USER_ENGAGEMENT_DATA = [
-  { category: 'Ethics Queries', activeUsers: 12400, resolvedLogs: 11950, rate: 96.3 },
-  { category: 'Health Telemetry', activeUsers: 18900, resolvedLogs: 18600, rate: 98.4 },
-  { category: 'Climate & AFRO', activeUsers: 9800, resolvedLogs: 9650, rate: 98.4 },
-  { category: 'Governance Votes', activeUsers: 14500, resolvedLogs: 14200, rate: 97.9 },
-  { category: 'Code Integrations', activeUsers: 8200, resolvedLogs: 8050, rate: 98.1 },
+  { category: 'Governance', activeUsers: 0, resolvedLogs: 0, rate: 0 },
+  { category: 'Health Signals', activeUsers: 0, resolvedLogs: 0, rate: 0 },
+  { category: 'Logistics', activeUsers: 0, resolvedLogs: 0, rate: 0 },
 ];
 
 const AGENT_LOAD_DISTRIBUTION = [
-  { name: 'Overlord Core', value: 24, color: '#38BDF8' },
-  { name: 'Assessor Signal', value: 18, color: '#35577D' },
-  { name: 'Judge Verdict', value: 15, color: '#EAB308' },
-  { name: 'Executor Action', value: 13, color: '#93C5FD' },
-  { name: 'Oracle Doctrine', value: 10, color: '#10B981' },
-  { name: 'RAD-X Health', value: 8, color: '#EC4899' },
-  { name: 'Others (TsaTse, Woo)', value: 12, color: '#64748B' },
+  { name: 'Mo', value: 1, color: '#38BDF8' },
+  { name: 'Code Conduit', value: 1, color: '#35577D' },
+  { name: 'Chronicles', value: 1, color: '#EAB308' },
+  { name: 'FlameBorn Writer', value: 1, color: '#93C5FD' },
+  { name: 'Woo-Tak', value: 1, color: '#10B981' },
+  { name: 'Sentinel & Healer', value: 1, color: '#EC4899' },
+  { name: 'Others', value: 1, color: '#64748B' },
 ];
 
 const REGIONAL_NODE_TELEMETRY = [
-  { region: 'West Africa (Lagos/Accra)', streams: 42500, health: 99.8 },
-  { region: 'East Africa (Nairobi/Kigali)', streams: 38200, health: 99.9 },
-  { region: 'Southern Africa (Joburg)', streams: 31000, health: 99.4 },
-  { region: 'North Africa (Cairo/Tunis)', streams: 24800, health: 99.2 },
-  { region: 'Central Africa (Kinshasa)', streams: 19400, health: 98.7 },
+  { region: 'West Africa', streams: 0, health: 0 },
+  { region: 'East Africa', streams: 0, health: 0 },
+  { region: 'Southern Africa', streams: 0, health: 0 },
+  { region: 'North Africa', streams: 0, health: 0 },
+  { region: 'Central Africa', streams: 0, health: 0 },
 ];
 
 export const DataVisualizationSection: React.FC = () => {
@@ -116,17 +98,17 @@ export const DataVisualizationSection: React.FC = () => {
                   NAVY MIRAGE
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#35577D]/40 text-[#38BDF8] border border-[#38BDF8]/30">
-                  Telemetry Core
+                  Pilot Overview
                 </span>
               </div>
               <p className="text-xs text-[#93C5FD] font-mono mt-0.5">
-                Real-Time System Performance & User Engagement Statistics
+                Governance Structure & Canonical Entity Reference
               </p>
             </div>
           </div>
         </div>
 
-        {/* Dynamic Controls: Metric Selector & Time Range Toggle */}
+        {/* Dynamic Controls: View Selector & Time Range Toggle */}
         <div className="flex flex-wrap items-center gap-3">
           {/* View Toggles */}
           <div className="flex items-center bg-[#0F2027]/90 p-1 rounded-xl border border-[#35577D]/50 shadow-inner">
@@ -138,7 +120,7 @@ export const DataVisualizationSection: React.FC = () => {
                   : 'text-[#93C5FD]/70 hover:text-white'
               }`}
             >
-              Performance
+              Stages
             </button>
             <button
               onClick={() => setMetricView('engagement')}
@@ -148,7 +130,7 @@ export const DataVisualizationSection: React.FC = () => {
                   : 'text-[#93C5FD]/70 hover:text-white'
               }`}
             >
-              Engagement
+              Domains
             </button>
             <button
               onClick={() => setMetricView('agents')}
@@ -158,7 +140,7 @@ export const DataVisualizationSection: React.FC = () => {
                   : 'text-[#93C5FD]/70 hover:text-white'
               }`}
             >
-              Agent Load
+              Entities
             </button>
             <button
               onClick={() => setMetricView('regional')}
@@ -168,7 +150,7 @@ export const DataVisualizationSection: React.FC = () => {
                   : 'text-[#93C5FD]/70 hover:text-white'
               }`}
             >
-              Regional
+              Regions
             </button>
           </div>
 
@@ -190,65 +172,6 @@ export const DataVisualizationSection: React.FC = () => {
             >
               7D
             </button>
-          </div>
-        </div>
-      </div>
-
-      {/* KPI Highlight Stat Cards in Navy Mirage Theme */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 relative z-10">
-        <div className="bg-[#141E30]/90 rounded-xl p-4 border border-[#35577D]/60 backdrop-blur-md shadow-md relative overflow-hidden group hover:border-[#38BDF8]/60 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#93C5FD]">System Throughput</span>
-            <Activity className="w-4 h-4 text-[#38BDF8] animate-pulse" />
-          </div>
-          <div className="text-2xl font-display font-bold text-white">
-            {timeRange === '24H' ? '4,250' : '226,800'} <span className="text-xs font-mono text-[#38BDF8]">Ops/s</span>
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] text-[#10B981] font-mono">
-            <TrendingUp className="w-3 h-3" />
-            <span>+14.2% vs previous period</span>
-          </div>
-        </div>
-
-        <div className="bg-[#141E30]/90 rounded-xl p-4 border border-[#35577D]/60 backdrop-blur-md shadow-md relative overflow-hidden group hover:border-[#38BDF8]/60 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#93C5FD]">Consensus Latency</span>
-            <Clock className="w-4 h-4 text-[#EAB308]" />
-          </div>
-          <div className="text-2xl font-display font-bold text-white">
-            21.4 <span className="text-xs font-mono text-[#EAB308]">ms</span>
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] text-[#38BDF8] font-mono">
-            <CheckCircle2 className="w-3 h-3" />
-            <span>Sub-second guarantee</span>
-          </div>
-        </div>
-
-        <div className="bg-[#141E30]/90 rounded-xl p-4 border border-[#35577D]/60 backdrop-blur-md shadow-md relative overflow-hidden group hover:border-[#38BDF8]/60 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#93C5FD]">Ethos Consensus</span>
-            <Shield className="w-4 h-4 text-[#38BDF8]" />
-          </div>
-          <div className="text-2xl font-display font-bold text-white">
-            99.94%
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] text-[#10B981] font-mono">
-            <CheckCircle2 className="w-3 h-3" />
-            <span>Zero ethical breaches</span>
-          </div>
-        </div>
-
-        <div className="bg-[#141E30]/90 rounded-xl p-4 border border-[#35577D]/60 backdrop-blur-md shadow-md relative overflow-hidden group hover:border-[#38BDF8]/60 transition-all">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#93C5FD]">Active Agent Mesh</span>
-            <Cpu className="w-4 h-4 text-[#93C5FD]" />
-          </div>
-          <div className="text-2xl font-display font-bold text-white">
-            9 / 9 <span className="text-xs font-mono text-[#10B981]">Nodes</span>
-          </div>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] text-[#93C5FD] font-mono">
-            <Radio className="w-3 h-3 text-[#10B981] animate-ping" />
-            <span>Ubuntu Grid fully synced</span>
           </div>
         </div>
       </div>
@@ -332,10 +255,10 @@ export const DataVisualizationSection: React.FC = () => {
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-sm font-mono font-bold text-[#93C5FD] uppercase tracking-wider flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#38BDF8]" />
-                User Engagement & Resolution Rates Across Categories
+                Domain & Verification Categories
               </h4>
-              <span className="text-xs font-mono text-[#10B981] flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" /> 97.8% Avg Resolution Rate
+              <span className="text-xs font-mono text-[#10B981]">
+                Pilot Overview
               </span>
             </div>
 
@@ -356,24 +279,24 @@ export const DataVisualizationSection: React.FC = () => {
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px', fontFamily: 'monospace', paddingTop: '10px' }} />
-                  <Bar dataKey="activeUsers" name="Active Queries" fill="#35577D" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="resolvedLogs" name="Ethos Verified Logs" fill="#38BDF8" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="activeUsers" name="Submitted" fill="#35577D" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="resolvedLogs" name="Recorded" fill="#38BDF8" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </div>
         )}
 
-        {/* VIEW 3: AGENT LOAD DISTRIBUTION (Pie & Legend) */}
+        {/* VIEW 3: CANONICAL ENTITY DISTRIBUTION */}
         {metricView === 'agents' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             <div>
               <h4 className="text-sm font-mono font-bold text-[#93C5FD] uppercase tracking-wider mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[#38BDF8]" />
-                Overlord Nine-Agent Load Distribution
+                Canonical Grid Entity Directory
               </h4>
               <p className="text-xs text-[#93C5FD]/70 mb-4 leading-relaxed">
-                Real-time computational balance across the 9 specialized AI Agents, orchestrated by Overlord with Ifá parallel cognition.
+                Canonical Grid roles combining neural and symbolic reasoning with human sign-off.
               </p>
               <div className="space-y-2">
                 {AGENT_LOAD_DISTRIBUTION.map((item) => (
@@ -382,7 +305,7 @@ export const DataVisualizationSection: React.FC = () => {
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                       {item.name}
                     </span>
-                    <span className="font-bold text-[#38BDF8]">{item.value}% Load</span>
+                    <span className="font-bold text-[#38BDF8]">Pilot</span>
                   </div>
                 ))}
               </div>
@@ -419,16 +342,16 @@ export const DataVisualizationSection: React.FC = () => {
           </div>
         )}
 
-        {/* VIEW 4: REGIONAL TELEMETRY (Horizontal Bar Chart) */}
+        {/* VIEW 4: REGIONAL OVERVIEW */}
         {metricView === 'regional' && (
           <div>
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-sm font-mono font-bold text-[#93C5FD] uppercase tracking-wider flex items-center gap-2">
                 <Globe className="w-4 h-4 text-[#38BDF8]" />
-                African Regional Node Data Stream Volume
+                Regional Scope
               </h4>
               <span className="text-xs font-mono text-[#38BDF8]">
-                Distributed Telemetry Across 5 Sub-Grid Clusters
+                Designed for use across Africa
               </span>
             </div>
 

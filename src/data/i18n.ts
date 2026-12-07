@@ -149,9 +149,9 @@ export const translations: Record<Locale, TranslationSchema> = {
   },
   ibb: {
     hero: {
-      tag: "AKILI EMI EKỤBEDE",
-      headline: "Ndikọ emi anamde uŋwọŋọ esie.",
-      text: "MoStar Intelligent Systems obọp AI emi ekpemede oto ke ifiọk Afrika. Mbọrọ owụt ebiet eke ẹbọde, ukpụhọde odu ke nwed, ndien owo ebiere.",
+      tag: "GOVERNED INTELLIGENCE",
+      headline: "Akwa Ufan, abadie?",
+      text: "MoStar Intelligent Systems builds governed AI rooted in African knowledge. Answers show their sources, corrections stay on the record, and people decide.",
       seeWhatWeDo: "Se se inamde ↓",
       exploreUniverse: "Dụn̄ọde Ekondo →",
     },
