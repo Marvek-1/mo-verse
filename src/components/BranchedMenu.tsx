@@ -124,14 +124,14 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                   if (hasChildren) toggleParent(pIndex);
                   handleItemClick(parent);
                 }}
-                className={`group flex items-center justify-between px-2.5 py-1 rounded-xl cursor-pointer transition-all duration-200 border backdrop-blur-md ${
+                className={`group flex items-center justify-between px-2.5 py-1.5 rounded-xl cursor-pointer transition-all duration-200 border ${
                   isParentActive
-                    ? 'bg-[#0F2027]/90 border-[#38bdf8]/70 text-white shadow-[0_0_15px_rgba(56,189,248,0.25)]'
-                    : 'bg-[#0F2027]/70 border-[#35577D]/40 hover:bg-[#141E30]/90 hover:border-[#38bdf8]/50 text-[#CBD5E1]'
+                    ? 'bg-[#16243d] border-[#38bdf8]/80 text-white shadow-[0_0_15px_rgba(56,189,248,0.25)]'
+                    : 'bg-[#10192b] border-[#35577D]/60 hover:bg-[#17253f] hover:border-[#38bdf8]/60 text-[#E2E8F0]'
                 }`}
-                style={{ height: `${rowHeight}px` }}
+                style={{ minHeight: `${rowHeight}px` }}
               >
-                <div className="flex items-center gap-2.5 truncate">
+                <div className="flex items-center gap-2.5 min-w-0">
                   {/* Vertical Trunk Start Node */}
                   <span
                     className="w-2 h-2 rounded-full border border-[#35577D] transition-colors shrink-0"
@@ -146,14 +146,14 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                       style={{
                         color: isParentActive ? accentColor : color,
                       }}
-                      className="group-hover:text-white transition-colors"
+                      className="group-hover:text-white transition-colors shrink-0"
                     >
                       {renderIcon(parent.icon)}
                     </span>
                   )}
 
                   <span
-                    className="font-bold truncate transition-colors"
+                    className="font-bold leading-snug transition-colors"
                     style={{
                       color: isParentActive ? accentColor : color,
                     }}
@@ -255,17 +255,17 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                           <div
                             key={child.value || `child-${cIndex}`}
                             onClick={() => handleItemClick(child)}
-                            className={`group flex items-center justify-between px-2.5 rounded-lg cursor-pointer transition-all duration-150 border backdrop-blur-md ${
+                            className={`group flex items-center justify-between px-2.5 py-1 rounded-lg cursor-pointer transition-all duration-150 border ${
                               isChildActive
-                                ? 'bg-[#141E30]/95 border-[#38bdf8] text-white shadow-[0_2px_12px_rgba(56,189,248,0.25)]'
-                                : 'bg-[#0F2027]/60 border-[#35577D]/30 hover:bg-[#141E30]/85 hover:border-[#35577D]/60 text-[#CBD5E1]'
+                                ? 'bg-[#16243d] border-[#38bdf8] text-white shadow-[0_2px_12px_rgba(56,189,248,0.25)]'
+                                : 'bg-[#0d1626] border-[#35577D]/45 hover:bg-[#142038] hover:border-[#35577D]/80 text-[#E2E8F0]'
                             }`}
-                            style={{ height: `${rowHeight}px` }}
+                            style={{ minHeight: `${rowHeight}px` }}
                           >
-                            <div className="flex items-center gap-2 truncate">
+                            <div className="flex items-center gap-2 min-w-0">
                               {child.icon && (
                                 <span
-                                  className="transition-colors group-hover:text-white"
+                                  className="transition-colors group-hover:text-white shrink-0"
                                   style={{
                                     color: isChildActive ? accentColor : color,
                                   }}
@@ -274,7 +274,7 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                                 </span>
                               )}
                               <span
-                                className="font-medium truncate transition-colors"
+                                className="font-medium leading-snug transition-colors"
                                 style={{
                                   color: isChildActive ? accentColor : color,
                                 }}
@@ -284,7 +284,7 @@ export const BranchedMenu: React.FC<BranchedMenuProps> = ({
                             </div>
 
                             {child.badge && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#35577D]/30 border border-[#35577D]/50 text-[#93C5FD]">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#142038] border border-[#35577D]/60 text-[#93C5FD] shrink-0 ml-1">
                                 {child.badge}
                               </span>
                             )}

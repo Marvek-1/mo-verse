@@ -4,7 +4,7 @@ import {
   Sun, ShieldCheck, BrainCircuit, Sparkles, Eye, Scale, BookOpenCheck,
   HeartPulse, Users, Hammer, Globe, ArrowRight, X, ExternalLink, Activity, Info
 } from 'lucide-react';
-import { UNIVERSE_REALMS, UNIVERSE_PATHWAYS, UniverseRealm } from '@/data/universe';
+import { UNIVERSE_REALMS, getUniverseSystemLabel } from '@/data/universe';
 import { Link } from 'react-router-dom';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -279,16 +279,16 @@ export const UniverseCosmologyMap: React.FC = () => {
 
             {/* Associated Systems */}
             <div>
-              <div className="text-[11px] font-mono text-white/40 uppercase tracking-wider mb-2">
+              <div className="text-[11px] font-mono text-slate-300 uppercase tracking-wider mb-2">
                 Connected Systems & Substrates
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {activeRealm.associatedSystems.map((sysId) => (
                   <span
                     key={sysId}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white/70 text-xs font-mono"
+                    className="px-2.5 py-1 rounded-lg bg-[#0d1626] border border-white/15 text-slate-200 text-xs font-mono"
                   >
-                    {sysId}
+                    {getUniverseSystemLabel(sysId)}
                   </span>
                 ))}
               </div>

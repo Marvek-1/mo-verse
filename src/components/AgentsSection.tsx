@@ -109,10 +109,10 @@ const AgentsSection: React.FC = () => {
                     </div>
 
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-yellow-300 transition-colors truncate">
+                      <h3 className="font-display font-bold text-base sm:text-lg text-white group-hover:text-yellow-300 transition-colors leading-snug break-words">
                         {guardian.name}
                       </h3>
-                      <p className="text-xs text-amber-300 font-mono font-medium truncate mt-0.5">
+                      <p className="text-xs text-amber-300 font-mono font-medium mt-0.5 leading-snug break-words">
                         {guardian.role}
                       </p>
                     </div>

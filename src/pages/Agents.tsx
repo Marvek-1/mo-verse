@@ -40,9 +40,9 @@ const Agents = () => {
   return (
     <div className="flex-1 flex flex-col w-full selection:bg-mostar-cyan/30 selection:text-mostar-cyan">
       {/* Hero Section */}
-      <section className="relative flex items-center justify-center overflow-hidden pt-28 sm:pt-32 pb-12 sm:pb-16 z-10">
-        <AnimatedSection animation="fadeUp" className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-20">
-            <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/10 border border-mostar-cyan/30 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-4">
+      <section className="relative flex items-center justify-center overflow-hidden pt-28 sm:pt-32 pb-10 sm:pb-14 z-10 px-4 sm:px-6 lg:px-8">
+        <AnimatedSection animation="fadeUp" className="w-full max-w-5xl mx-auto text-center relative z-20 rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 p-6 sm:p-8 backdrop-blur-md shadow-xl">
+            <span className="px-4 py-1.5 rounded-full bg-mostar-cyan/15 border border-mostar-cyan/40 text-mostar-cyan font-mono text-xs uppercase tracking-[2px] inline-block mb-4">
               Autonomous Node Network
             </span>
 
@@ -53,14 +53,14 @@ const Agents = () => {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-white/70 max-w-3xl mx-auto mb-8 leading-relaxed font-light">
+            <p className="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto mb-8 leading-relaxed">
               Governed entities bound by written covenants. Every decision and revision is recorded with human sign-off.
             </p>
 
             {/* Architecture Ribbon */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-6 py-2.5 glassmorphism border border-white/10 rounded-full shadow-lg">
-              <Layers className="w-4 h-4 text-mostar-cyan" />
-              <span className="font-mono text-xs text-white/80 tracking-wider">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 bg-[#10192b] border border-[#35577D]/50 rounded-2xl shadow-lg max-w-full">
+              <Layers className="w-4 h-4 text-mostar-cyan shrink-0" />
+              <span className="font-mono text-xs text-slate-200 tracking-wider leading-relaxed">
                 OVERLORD → ORIGIN → GUARDIAN → SOUL → MIND → LOGIC → HEART → CATALYST → META → BODY
               </span>
             </div>

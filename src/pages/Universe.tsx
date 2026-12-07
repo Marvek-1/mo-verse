@@ -11,7 +11,7 @@ import {
   Grid,
   RotateCw,
 } from 'lucide-react';
-import { UNIVERSE_SYSTEMS, UNIVERSE_REALMS } from '@/data/universe';
+import { UNIVERSE_SYSTEMS, UNIVERSE_REALMS, getUniverseSystemLabel } from '@/data/universe';
 import { UniverseCosmologyMap } from '@/components/universe/UniverseCosmologyMap';
 import SplitFlapText from '@/components/ui/SplitFlapText';
 import FlipCard from '@/components/ui/FlipCard';
@@ -58,8 +58,9 @@ const Universe: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col w-full selection:bg-yellow-400/30 selection:text-yellow-300">
       {/* Hero Header with SplitFlapText Component */}
-      <section className="relative pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 z-10">
-        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto text-center">
+      <section className="relative pt-28 sm:pt-32 pb-10 px-4 sm:px-6 lg:px-8 z-10">
+        <AnimatedSection animation="fadeUp" className="max-w-4xl mx-auto text-center">
+          <div className="bg-[#0a101d]/88 border border-[#35577D]/50 rounded-3xl p-6 sm:p-10 backdrop-blur-md shadow-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2px] mb-4 shadow-sm">
               <Compass className="w-3.5 h-3.5 animate-spin text-amber-300" style={{ animationDuration: '12s' }} />
               <span>COSMOLOGICAL CHAMBER · SYSTEM ARCHITECTURE</span>
@@ -69,69 +70,70 @@ const Universe: React.FC = () => {
               The MoStar <span className="bg-gradient-to-r from-yellow-300 via-amber-200 to-yellow-400 text-gradient">Universe</span>
             </h1>
 
-          {/* Interactive Split Flap Text Animation */}
-          <div className="my-6 flex justify-center overflow-x-auto py-2">
-            <SplitFlapText
-              words={[
-                'CELESTIAL REALMS',
-                'GOVERNED SUBSTRATE',
-                'MOSTAR NATIVE AI',
-                'PEOPLE DECIDE'
-              ]}
-              fontSize={24}
-              tileRadius={6}
-              tileColor="#141E30"
-              textColor="#facc15"
-              flipDuration={0.12}
-              cycleDelay={2600}
-              padTo={18}
-            />
-          </div>
+            {/* Interactive Split Flap Text Animation */}
+            <div className="my-5 flex justify-center overflow-x-auto py-2">
+              <SplitFlapText
+                words={[
+                  'CELESTIAL REALMS',
+                  'GOVERNED SUBSTRATE',
+                  'MOSTAR NATIVE AI',
+                  'PEOPLE DECIDE'
+                ]}
+                fontSize={24}
+                tileRadius={6}
+                tileColor="#141E30"
+                textColor="#facc15"
+                flipDuration={0.12}
+                cycleDelay={2600}
+                padTo={18}
+              />
+            </div>
 
-          <p className="text-base sm:text-lg text-yellow-100/80 max-w-3xl mx-auto mb-8 leading-relaxed font-light">
-            A governed network of reasoning intelligences built on truth, sovereignty, and shared African prosperity.
-            Every realm holds a distinct mandate; every system operates within explicit governance boundaries.
-          </p>
+            <p className="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto mb-7 leading-relaxed">
+              A governed network of reasoning intelligences built on truth, sovereignty, and shared African prosperity.
+              Every realm holds a distinct mandate; every system operates within explicit governance boundaries.
+            </p>
 
-          {/* View Mode Toggle */}
-          <div className="inline-flex items-center p-1.5 rounded-full bg-[#141E30]/90 border border-[#35577D]/60 backdrop-blur-xl mb-6 shadow-lg">
-            <button
-              onClick={() => setActiveTab('map')}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-mono transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'map'
-                  ? 'bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D] font-bold shadow-[0_0_16px_rgba(53,87,125,0.6)]'
-                  : 'text-white/70 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Globe className="w-4 h-4" />
-              <span>Cosmological Map</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('systems')}
-              className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-mono transition-all flex items-center gap-2 cursor-pointer ${
-                activeTab === 'systems'
-                  ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold shadow-[0_0_20px_rgba(250,204,21,0.5)]'
-                  : 'text-white/70 hover:text-white hover:bg-white/5'
-              }`}
-            >
-              <Grid className="w-4 h-4" />
-              <span>Interactive Flip Cards</span>
-            </button>
-          </div>
+            {/* View Mode Toggle */}
+            <div className="inline-flex flex-wrap justify-center items-center p-1.5 rounded-full bg-[#141E30] border border-[#35577D]/60 mb-6 shadow-lg">
+              <button
+                onClick={() => setActiveTab('map')}
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-mono transition-all flex items-center gap-2 cursor-pointer ${
+                  activeTab === 'map'
+                    ? 'bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D] font-bold shadow-[0_0_16px_rgba(53,87,125,0.6)]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Globe className="w-4 h-4" />
+                <span>Cosmological Map</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('systems')}
+                className={`px-5 py-2 rounded-full text-xs sm:text-sm font-mono transition-all flex items-center gap-2 cursor-pointer ${
+                  activeTab === 'systems'
+                    ? 'bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold shadow-[0_0_20px_rgba(250,204,21,0.5)]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <Grid className="w-4 h-4" />
+                <span>Interactive Flip Cards</span>
+              </button>
+            </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-3">
-            <Link
-              to="/next"
-              className="px-5 py-2.5 rounded-xl glassmorphism border border-yellow-400/30 text-yellow-300 hover:bg-yellow-400/10 text-xs font-mono tracking-wider transition-all inline-flex items-center gap-2"
-            >
-              The Way to Go (Roadmap) <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              to="/docs/principles/answer-from-what-we-hold"
-              className="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white/80 hover:text-white hover:bg-white/10 text-xs font-mono tracking-wider transition-all"
-            >
-              Read Principle Papers
-            </Link>
+            <div className="flex flex-wrap justify-center items-center gap-3">
+              <Link
+                to="/next"
+                className="px-5 py-2.5 rounded-xl bg-[#0d1626] border border-yellow-400/35 text-yellow-300 hover:bg-yellow-400/15 text-xs font-mono tracking-wider transition-all inline-flex items-center gap-2"
+              >
+                The Way to Go (Roadmap) <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                to="/docs/principles/answer-from-what-we-hold"
+                className="px-5 py-2.5 rounded-xl bg-[#0d1626] border border-white/15 text-slate-200 hover:text-white hover:bg-white/10 text-xs font-mono tracking-wider transition-all"
+              >
+                Read Principle Papers
+              </Link>
+            </div>
           </div>
         </AnimatedSection>
       </section>
@@ -226,8 +228,8 @@ const Universe: React.FC = () => {
                       </div>
 
                       {/* Front Middle Hero Object (3D Relic Sigil) */}
-                      <div className="relative z-10 my-auto text-center py-3 flex flex-col items-center">
-                        <div className="relative mb-3">
+                      <div className="relative z-10 my-auto text-center py-1 flex flex-col items-center">
+                        <div className="relative mb-2.5">
                           <div className="absolute inset-0 bg-radial-gradient from-amber-400/20 via-transparent to-transparent rounded-full blur-xl group-hover:scale-125 transition-transform duration-500 pointer-events-none" />
                           <MoStarSigilRelic
                             type={
@@ -239,12 +241,12 @@ const Universe: React.FC = () => {
                                 ? 'ip'
                                 : 'compliance'
                             }
-                            size={105}
+                            size={84}
                             className="group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
                           />
                         </div>
 
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-1 tracking-tight group-hover:text-amber-300 transition-colors drop-shadow-md">
+                        <h3 className="font-display text-xl font-bold text-white mb-1 tracking-tight group-hover:text-amber-300 transition-colors drop-shadow-md">
                           {sys.name}
                         </h3>
 
@@ -308,25 +310,22 @@ const Universe: React.FC = () => {
                               Works With
                             </span>
                             <div className="flex flex-wrap gap-1.5">
-                              {sys.worksWith.map((wId) => {
-                                const partner = UNIVERSE_SYSTEMS.find((p) => p.id === wId);
-                                return (
-                                  <span
-                                    key={wId}
-                                    className="px-2 py-0.5 rounded bg-[#35577D]/40 text-[10px] font-mono text-cyan-200 border border-[#38BDF8]/30"
-                                  >
-                                    {partner ? partner.name : wId}
-                                  </span>
-                                );
-                              })}
+                              {sys.worksWith.map((wId) => (
+                                <span
+                                  key={wId}
+                                  className="px-2 py-0.5 rounded bg-[#35577D]/45 text-[10px] font-mono text-cyan-100 border border-[#38BDF8]/35"
+                                >
+                                  {getUniverseSystemLabel(wId)}
+                                </span>
+                              ))}
                             </div>
                           </div>
                         )}
                       </div>
 
-                      {/* Footer Actions */}
-                      <div className="pt-2.5 border-t border-[#35577D]/40 flex items-center justify-between text-[11px] font-mono">
-                        <span className="text-[#94A3B8]">
+                      {/* Footer Actions pinned cleanly to bottom */}
+                      <div className="pt-2.5 border-t border-[#35577D]/40 flex items-center justify-between text-[11px] font-mono mt-auto shrink-0">
+                        <span className="text-slate-200 font-semibold">
                           {sys.status}
                         </span>
                         {sys.evidenceUrl ? (
@@ -351,7 +350,7 @@ const Universe: React.FC = () => {
                         back={backContent}
                         axis="y"
                         width="100%"
-                        height={430}
+                        height={365}
                         radius={20}
                         background="transparent"
                         hoverScale={1.03}
@@ -369,7 +368,7 @@ const Universe: React.FC = () => {
               </div>
 
               {filteredSystems.length === 0 && (
-                <div className="text-center py-20 text-white/50 font-mono text-sm">
+                <div className="text-center py-12 text-slate-300 font-mono text-sm">
                   No Universe systems found matching "{searchQuery}".
                 </div>
               )}
@@ -379,9 +378,9 @@ const Universe: React.FC = () => {
       )}
 
         {/* Governance Footnote */}
-        <section className="py-12 border-t border-[#35577D]/30 bg-[#0b1320]/45 relative z-10 mt-auto">
+        <section className="py-10 border-t border-[#35577D]/40 bg-[#0a101d]/95 relative z-10 mt-auto">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p className="text-xs font-mono text-white/50 leading-relaxed">
+            <p className="text-xs font-mono text-slate-300 leading-relaxed">
               All Universe systems are governed under the MoStar Constitution (RC 9753604).
               <br />
               "Models propose. People decide. Guardians bound."

@@ -81,17 +81,17 @@ const Join: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto justify-between">
       {/* Chamber Header */}
-      <AnimatedSection animation="fadeUp" className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 font-mono text-xs uppercase tracking-[2.5px] mb-3">
-            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-            CIRCLE CHAMBER · PARTICIPATION & RECIPROCITY
+      <AnimatedSection animation="fadeUp" className="text-center mb-10 rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 p-6 sm:p-8 backdrop-blur-md shadow-xl">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-200 font-mono text-xs uppercase tracking-[2px] mb-4 max-w-full text-center leading-snug">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+            <span>CIRCLE CHAMBER · PARTICIPATION & RECIPROCITY</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-white mb-3">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-display font-bold tracking-tight text-white mb-3 leading-tight break-words">
             Join the <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-gradient">Circle</span>
           </h1>
 
-          <div className="my-4 flex justify-center overflow-x-auto py-1">
+          <div className="my-4 flex justify-center overflow-x-hidden py-1">
             <SplitFlapText
               words={[
                 'BUILD ON MOSTAR',
@@ -109,9 +109,9 @@ const Join: React.FC = () => {
             />
           </div>
 
-          <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl mx-auto leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed font-sans">
             Choose an illuminated gate around the central platform to enter the circle.
-            <span className="block text-amber-300 font-mono text-xs mt-1.5">
+            <span className="block text-amber-300 font-mono text-xs sm:text-sm mt-2">
               "Consent comes first, and you can withdraw at any time."
             </span>
           </p>
@@ -136,7 +136,7 @@ const Join: React.FC = () => {
 
             {/* 4 Illuminated Gates Grid (Arranged in Circular Chamber Quad) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 relative z-10 mb-8">
-              {GATES.map((gate) => {
+              {GATES.map((gate, gateIdx) => {
                 const GateIcon = gate.icon;
                 const isSelected = selectedGate === gate.id;
 
@@ -149,14 +149,14 @@ const Join: React.FC = () => {
                     }}
                     className={`p-5 rounded-2xl border text-left transition-all duration-300 relative group cursor-pointer ${
                       isSelected
-                        ? `bg-[#141E30] ${gate.glow} scale-[1.03]`
-                        : 'bg-[#080d1a]/80 border-[#35577D]/50 hover:border-amber-400/50 hover:bg-[#141E30]/60'
+                        ? `bg-[#141E30] ${gate.glow} scale-[1.02]`
+                        : 'bg-[#080d1a]/90 border-[#35577D]/50 hover:border-amber-400/50 hover:bg-[#141E30]/80'
                     }`}
                   >
                     {/* Top Gate Badge */}
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center justify-between gap-2 mb-3">
                       <div
-                        className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
+                        className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors shrink-0 ${
                           isSelected
                             ? 'bg-amber-400/20 border-amber-400 text-amber-300'
                             : 'bg-[#141E30] border-[#35577D]/60 text-[#CBD5E1] group-hover:text-amber-300'
@@ -165,23 +165,23 @@ const Join: React.FC = () => {
                         <GateIcon className="w-5 h-5" />
                       </div>
                       <span
-                        className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border ${
+                        className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${
                           isSelected
                             ? 'bg-amber-400/20 border-amber-400/60 text-amber-300'
-                            : 'bg-black/40 border-[#35577D]/40 text-[#94A3B8]'
+                            : 'bg-[#0d1526] border-[#35577D]/50 text-slate-300'
                         }`}
                       >
-                        GATE {gate.id.toUpperCase().slice(0, 4)}
+                        GATE 0{gateIdx + 1}
                       </span>
                     </div>
 
-                    <h3 className="font-display text-lg font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">
+                    <h3 className="font-display text-lg font-bold text-white mb-1 group-hover:text-amber-300 transition-colors leading-snug">
                       {gate.name}
                     </h3>
-                    <p className="text-[11px] font-mono text-[#38BDF8] mb-2 font-medium">
+                    <p className="text-xs font-mono text-[#38BDF8] mb-2 font-medium leading-snug">
                       {gate.tag}
                     </p>
-                    <p className="text-xs text-[#CBD5E1] leading-relaxed font-sans font-light">
+                    <p className="text-xs text-slate-200 leading-relaxed font-sans">
                       {gate.description}
                     </p>
 

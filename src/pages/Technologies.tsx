@@ -108,18 +108,18 @@ const Technologies: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Header */}
-      <AnimatedSection animation="fadeUp" className="text-center mb-10 w-full">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-3 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              TECHNOLOGY VAULT · SYSTEMS MATRIX
+      <AnimatedSection animation="fadeUp" className="text-center mb-10 w-full rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 p-6 sm:p-8 backdrop-blur-md shadow-xl">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-slate-200 font-mono text-xs uppercase tracking-[2px] mb-3 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+              <span>TECHNOLOGY VAULT · SYSTEMS MATRIX</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight text-white mb-3">
+            <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-white mb-3">
               Cognitive <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-gradient">Infrastructure</span>
             </h1>
 
             {/* SplitFlap Header */}
-            <div className="my-5 flex justify-center overflow-x-auto py-1">
+            <div className="my-5 flex justify-center overflow-x-hidden py-1">
               <SplitFlapText
                 words={[
                   'MOSTAR NATIVE TRAINING',
@@ -139,7 +139,7 @@ const Technologies: React.FC = () => {
               />
             </div>
 
-            <p className="text-xs sm:text-sm text-[#94A3B8] max-w-2xl mx-auto leading-relaxed font-sans">
+            <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed font-sans">
               Pilot technological dossiers stored within MoStar sovereign infrastructure. Inspect system specifications, governance bounds, and human oversight gates.
             </p>
           </AnimatedSection>

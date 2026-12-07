@@ -146,17 +146,17 @@ export const RoadmapInteractive: React.FC = () => {
       </div>
 
       {/* Hero Header */}
-      <section className="text-center py-8 sm:py-12 relative">
+      <section className="text-center py-8 sm:py-10 px-6 sm:px-10 rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 backdrop-blur-md shadow-xl relative">
         <span className="text-[#f2d993] text-xs font-mono font-bold tracking-[3px] uppercase block mb-3">
-          Mostar Intelligent Systems
+          MoStar Intelligent Systems
         </span>
-        <h2 className="text-4xl sm:text-6xl lg:text-8xl font-display font-bold tracking-tight mb-6 leading-none text-white">
+        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-5 leading-none text-white">
           Build for a{' '}
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#f2d993] via-[#d7b56d] to-amber-200 drop-shadow-[0_0_30px_rgba(215,181,109,0.2)]">
             Higher Tomorrow
           </span>
         </h2>
-        <p className="max-w-3xl mx-auto text-base sm:text-lg text-[#b6c0cb] font-light leading-relaxed">
+        <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-200 leading-relaxed">
           A living roadmap for one intelligent ecosystem — moving from core infrastructure, into intelligence, real-world deployment, sovereign scale, and enduring impact.
         </p>
 
@@ -164,7 +164,7 @@ export const RoadmapInteractive: React.FC = () => {
           {['People', 'Intelligence', 'Sovereignty', 'Impact'].map((pill) => (
             <span
               key={pill}
-              className="px-3.5 py-1 rounded-full border border-[#d7b56d]/30 bg-[#d7b56d]/10 text-xs font-mono text-[#cfd7df]"
+              className="px-3.5 py-1 rounded-full border border-[#d7b56d]/40 bg-[#10192b] text-xs font-mono text-slate-200"
             >
               {pill}
             </span>

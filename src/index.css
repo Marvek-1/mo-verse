@@ -61,9 +61,9 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-    background: #0a101d;
+    background: #070b14;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* 4K Hardware Acceleration & Razor Sharp Rendering */
@@ -289,13 +289,7 @@
   overflow: hidden;
 }
 
-/* ── Custom Stylized Digital Cursor ── */
-@media (pointer: fine) {
-  body.custom-cursor-active,
-  body.custom-cursor-active * {
-    cursor: none !important;
-  }
-}
+/* ── Slow Spin Helper ── */
 
 @keyframes spin-slow {
   from {

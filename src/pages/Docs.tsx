@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -13,9 +15,11 @@ import {
 
 import { PrinciplePaperCard } from '@/components/docs/PrinciplePaperCard';
 import { PRINCIPLES } from '@/data/principles';
-import { AnimatedSection } from '@/components/AnimatedSection';
+import SplitFlapText from '@/components/ui/SplitFlapText';
+import { scrollCameraState, resetScrollCameraState } from '@/lib/scrollCamera';
+import { useSmoothScroll } from '@/contexts/SmoothScrollContext';
 
-// Image assets generated for the layout
+// Image assets
 import heroGuardianImg from '@/assets/images/mostar_hero_guardian_1789932026506.jpg';
 import reasoningBrainImg from '@/assets/images/mostar_reasoning_brain_1789932038608.jpg';
 import geospatialSatImg from '@/assets/images/mostar_geospatial_sat_1789932052173.jpg';
@@ -24,7 +28,9 @@ import substrateServersImg from '@/assets/images/mostar_neondb_servers_178993207
 import missionSavannahImg from '@/assets/images/mostar_mission_savannah_1789932089269.jpg';
 import multiAgentGridImg from '@/assets/images/celestial_african_world_1789917495681.jpg';
 
-import { THE_GRID_REDIRECT_URL } from '@/config/navigation';
+import { THE_GRID_REDIRECT_URL, PUBLIC_CONTACT_EMAIL } from '@/config/navigation';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface IntelligenceLayer {
   id: string;
@@ -50,7 +56,7 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
       'Explainable Inference Trees',
       'Multi-Model Synthesis'
     ],
-    docLink: '/guardians',
+    docLink: '/docs/principles/answer-from-what-we-hold',
     summary: 'Multi-model synthesis engine pairing neural inference with symbolic reasoning and knowledge-graph memory. Generates source-linked rationale chains before actions execute.'
   },
   {
@@ -65,7 +71,7 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
       'Designed for Use Across Africa',
       'Ground-Truth Human Review'
     ],
-    docLink: '/technologies',
+    docLink: '/docs/principles/say-what-we-do-not-know',
     summary: 'Environmental sensor feeds, space-weather telemetry, and regional hazard mapping designed for use across Africa with source attribution.'
   },
   {
@@ -80,7 +86,7 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
       'Revision, Not Deletion',
       'Every Decision Recorded'
     ],
-    docLink: '/docs/principles/answer-from-what-we-hold',
+    docLink: '/docs/principles/keep-the-record-straight',
     summary: 'Principle 01 and 02 enforcement module. Every factual statement links to a stored record; absence is explicitly asserted rather than fabricated.'
   },
   {
@@ -95,7 +101,7 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
       'Provenance Lineage',
       'Human Sign-Off Trails'
     ],
-    docLink: '/universe',
+    docLink: '/docs/principles/hold-knowledge-with-consent',
     summary: 'Persistent state repository tracking entity relationships, provenance links, and human-in-the-loop governance records.'
   },
   {
@@ -110,12 +116,12 @@ const INTELLIGENCE_LAYERS: IntelligenceLayer[] = [
       'Constitutional Safe Bounds',
       'Human Decision Authority'
     ],
-    docLink: '/guardians',
+    docLink: '/docs/principles/keep-people-in-charge',
     summary: 'Cooperative multi-agent architecture operating under the Ubuntu covenant ("Models propose. People decide."). Ensures human sign-off for all consequential acts.'
   }
 ];
 
-const GLOBAL_PARTNERS = [
+const BUILT_FOR_AUDIENCES = [
   { name: 'African Union', label: 'African Union' },
   { name: 'Health Agencies', label: 'Health Agencies' },
   { name: 'Ministries of Health', label: 'Ministries' },
@@ -131,128 +137,454 @@ export const Docs: React.FC = () => {
   const [showVisionModal, setShowVisionModal] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'layers' | 'principles'>('layers');
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { isReducedMotion } = useSmoothScroll();
+
+  useEffect(() => {
+    return () => {
+      resetScrollCameraState();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    if (isReducedMotion) {
+      resetScrollCameraState();
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      scrollCameraState.active = true;
+
+      // 1. Continuous forward Three.js camera path with explicit brief holds on Hero and Mission
+      const camTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.75,
+          onUpdate: (self) => {
+            scrollCameraState.progress = self.progress;
+          },
+        },
+      });
+
+      camTl
+        // Hold briefly on Hero statement
+        .to(scrollCameraState, {
+          x: 0.25,
+          y: 0.45,
+          z: 21.6,
+          lookX: 0,
+          lookY: 0.08,
+          lookZ: -2,
+          intensity: 1.0,
+          duration: 1.4,
+          ease: 'none',
+        })
+        // Advance to Chapter 2: Four Pillars
+        .to(scrollCameraState, {
+          x: -1.35,
+          y: 0.8,
+          z: 16.4,
+          lookX: 0.35,
+          lookY: 0,
+          lookZ: -2,
+          intensity: 0.72,
+          duration: 1.4,
+          ease: 'power1.inOut',
+        })
+        // Glide forward through Chapter 3: 5 Core Layers
+        .to(scrollCameraState, {
+          x: 1.45,
+          y: -0.35,
+          z: 10.6,
+          lookX: -0.25,
+          lookY: -0.15,
+          lookZ: -2,
+          intensity: 0.56,
+          duration: 2.0,
+          ease: 'power1.inOut',
+        })
+        // Approach Chapter 4: The Mission
+        .to(scrollCameraState, {
+          x: -0.35,
+          y: 0.12,
+          z: 7.4,
+          lookX: 0,
+          lookY: 0,
+          lookZ: -2,
+          intensity: 0.92,
+          duration: 1.2,
+          ease: 'power1.inOut',
+        })
+        // Hold camera briefly on Mission statement
+        .to(scrollCameraState, {
+          x: -0.22,
+          y: 0.08,
+          z: 7.05,
+          lookX: 0,
+          lookY: 0,
+          lookZ: -2,
+          intensity: 0.94,
+          duration: 1.1,
+          ease: 'none',
+        })
+        // Emerge forward to Chapter 5: Who We Build For
+        .to(scrollCameraState, {
+          x: 0.75,
+          y: -0.4,
+          z: 3.6,
+          lookX: 0,
+          lookY: -0.2,
+          lookZ: -3,
+          intensity: 0.66,
+          duration: 1.4,
+          ease: 'power1.inOut',
+        })
+        // Settle through the center for Chapter 6 / Footer & Enter the Grid
+        .to(scrollCameraState, {
+          x: 0,
+          y: 0,
+          z: 1.6,
+          lookX: 0,
+          lookY: 0,
+          lookZ: -4,
+          intensity: 0.95,
+          duration: 1.0,
+          ease: 'power1.out',
+        });
+
+      // 2. Hero line-by-line mount reveal + outgoing recede on scroll
+      const heroLines = root.querySelectorAll('#hero [data-line-reveal]');
+      if (heroLines.length) {
+        gsap.fromTo(
+          heroLines,
+          { opacity: 0, y: 22 },
+          { opacity: 1, y: 0, duration: 0.68, stagger: 0.09, ease: 'power3.out', clearProps: 'transform' }
+        );
+      }
+
+      const heroStage = root.querySelector('#hero [data-chapter-stage]');
+      if (heroStage) {
+        gsap.to(heroStage, {
+          opacity: 0.14,
+          z: -165,
+          y: -32,
+          scale: 0.93,
+          ease: 'power2.in',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'bottom 78%',
+            end: 'bottom top',
+            scrub: 0.75,
+          },
+        });
+      }
+
+      // 3. Subsequent chapter depth transitions + line-by-line reveals + staggered depth items
+      const chapters = gsap.utils.toArray<HTMLElement>('[data-chapter]:not(#hero)', root);
+      chapters.forEach((chapter) => {
+        const stage = chapter.querySelector<HTMLElement>('[data-chapter-stage]');
+        if (stage) {
+          gsap.fromTo(
+            stage,
+            { opacity: 0.12, z: -135, y: 44, scale: 0.94 },
+            {
+              opacity: 1,
+              z: 0,
+              y: 0,
+              scale: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: chapter,
+                start: 'top 92%',
+                end: 'top 38%',
+                scrub: 0.75,
+              },
+            }
+          );
+
+          gsap.to(stage, {
+            opacity: 0.16,
+            z: -165,
+            y: -34,
+            scale: 0.93,
+            ease: 'power2.in',
+            scrollTrigger: {
+              trigger: chapter,
+              start: 'bottom 68%',
+              end: 'bottom top',
+              scrub: 0.75,
+            },
+          });
+        }
+
+        const lines = chapter.querySelectorAll<HTMLElement>('[data-line-reveal]');
+        if (lines.length) {
+          gsap.fromTo(
+            lines,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              stagger: 0.09,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: chapter,
+                start: 'top 76%',
+                once: true,
+              },
+            }
+          );
+        }
+
+        const depthItems = chapter.querySelectorAll<HTMLElement>('[data-depth-item]');
+        if (depthItems.length) {
+          gsap.fromTo(
+            depthItems,
+            { opacity: 0, z: -105, y: 38, scale: 0.93 },
+            {
+              opacity: 1,
+              z: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.72,
+              stagger: 0.11,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: chapter,
+                start: 'top 72%',
+                once: true,
+              },
+            }
+          );
+        }
+      });
+
+      ScrollTrigger.refresh();
+    }, root);
+
+    return () => {
+      ctx.revert();
+      resetScrollCameraState();
+    };
+  }, [isReducedMotion]);
+
+  // Animate newly switched tab items into depth smoothly
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root || isReducedMotion) return;
+    const items = root.querySelectorAll<HTMLElement>('#layers [data-depth-item]');
+    if (!items.length) return;
+    gsap.fromTo(
+      items,
+      { opacity: 0, z: -80, y: 28, scale: 0.95 },
+      { opacity: 1, z: 0, y: 0, scale: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out' }
+    );
+  }, [activeTab, isReducedMotion]);
+
   return (
-    <div className="flex-1 flex flex-col w-full font-sans selection:bg-amber-500/30 selection:text-amber-300 pt-24 sm:pt-28">
-      {/* 1. HERO SECTION: Intelligence Without Borders */}
-      <section className="relative overflow-hidden pt-6 pb-16 lg:py-16 px-4 sm:px-6 lg:px-8">
-        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+    <div
+      ref={containerRef}
+      className="flex-1 flex flex-col w-full font-sans selection:bg-[#F5C518]/30 selection:text-[#F5C518] pt-20 sm:pt-24 [perspective:1200px]"
+    >
+      {/* CHAPTER 1: HERO (1.28x viewport for brief statement hold) */}
+      <section
+        id="hero"
+        data-chapter
+        className="relative min-h-[108vh] lg:min-h-[128vh] px-4 sm:px-6 lg:px-8 [perspective:1200px]"
+      >
+        <div
+          data-chapter-stage
+          className="lg:sticky lg:top-24 min-h-[calc(100vh-6rem)] flex items-center py-8 lg:py-12 [transform-style:preserve-3d]"
+        >
+          <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Heading, Narrative & CTAs */}
-            <div className="lg:col-span-6 z-10 space-y-6">
-              <div className="inline-block">
-                <span className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.25em] text-amber-400 block mb-2">
-                  AFRICA ROOTED · GLOBALLY IMPACTFUL
-                </span>
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 leading-[1.12]">
-                  Intelligence <br />
-                  <span className="italic font-normal font-serif text-amber-200">Without</span> Borders
-                </h1>
-              </div>
+            <div className="lg:col-span-6 z-10">
+              <div className="p-6 sm:p-8 rounded-2xl bg-[#070b14]/78 border border-white/10 backdrop-blur-md space-y-6">
+                <div className="space-y-3">
+                  <span
+                    data-line-reveal
+                    className="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.22em] text-[#F5C518] block"
+                  >
+                    Africa Rooted · Globally Impactful
+                  </span>
 
-              <p className="text-white/80 text-base sm:text-lg leading-relaxed max-w-xl font-light">
-                The MoStar Intelligent System — a sovereign, transparent, and self-evolving network of AIs, built on truth, designed for people, and engineered for a better tomorrow.
-              </p>
+                  <h1 className="flex flex-col items-start gap-2 m-0" aria-label="Intelligence Without Borders">
+                    <SplitFlapText
+                      text="INTELLIGENCE"
+                      fontSize={36}
+                      padTo={12}
+                      tileRadius={6}
+                      tileColor="#0f172a"
+                      textColor="#F5C518"
+                      flipDuration={0.07}
+                      flipsPerChar={3}
+                      loop={false}
+                    />
+                    <SplitFlapText
+                      text="WITHOUT BORDERS"
+                      fontSize={36}
+                      padTo={15}
+                      tileRadius={6}
+                      tileColor="#0f172a"
+                      textColor="#f8fafc"
+                      flipDuration={0.07}
+                      flipsPerChar={3}
+                      loop={false}
+                    />
+                  </h1>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href={THE_GRID_REDIRECT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-black font-semibold text-sm tracking-wide shadow-[0_0_20px_rgba(245,158,11,0.4)] transition-all inline-flex items-center gap-2 group"
+                <p
+                  data-line-reveal
+                  className="text-slate-100 text-base sm:text-lg leading-relaxed max-w-xl"
                 >
-                  <span>Enter the Grid</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </a>
+                  The MoStar Intelligent System — a sovereign, transparent, and governed network of intelligence systems, built on truth, designed for people, and engineered for a better tomorrow.
+                </p>
 
-                <button
-                  onClick={() => setShowVisionModal(true)}
-                  className="px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-amber-500/40 text-amber-300 hover:text-white font-medium text-sm tracking-wide transition-all inline-flex items-center gap-2.5 backdrop-blur-sm"
-                >
-                  <div className="w-5 h-5 rounded-full border border-amber-400 flex items-center justify-center text-amber-400">
-                    <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
-                  </div>
-                  <span>Explore Our Vision</span>
-                </button>
+                <div data-line-reveal className="flex flex-wrap items-center gap-3.5 pt-1">
+                  <a
+                    href={THE_GRID_REDIRECT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-3.5 rounded-full bg-[#F5C518] hover:bg-white text-[#070b14] font-semibold text-sm tracking-wide shadow-[0_0_22px_rgba(245,197,24,0.35)] transition-colors inline-flex items-center gap-2 group"
+                  >
+                    <span>Enter the Grid</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowVisionModal(true)}
+                    className="px-6 py-3.5 rounded-full bg-[#0d1424]/90 hover:bg-[#141E30] border border-[#F5C518]/45 text-[#F5C518] hover:text-white font-medium text-sm tracking-wide transition-colors inline-flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <span className="w-5 h-5 rounded-full border border-current flex items-center justify-center">
+                      <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                    </span>
+                    <span>Explore Our Vision</span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Portrait Guardian Artwork with Sacred Creed Overlay */}
+            {/* Right Column: Portrait Guardian Artwork (borderless editorial frame) */}
             <div className="lg:col-span-6 relative flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-lg lg:max-w-xl rounded-3xl overflow-hidden border border-amber-500/30 shadow-[0_0_50px_rgba(245,158,11,0.15)] group">
+              <div className="relative w-full max-w-lg lg:max-w-xl rounded-2xl overflow-hidden bg-[#070b14] shadow-[0_24px_60px_rgba(0,0,0,0.65)] group">
                 <img
                   src={heroGuardianImg}
                   alt="MoStar Guardian - Africa Rooted Sovereign Intelligence"
                   referrerPolicy="no-referrer"
-                  className="w-full h-[460px] sm:h-[520px] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-[380px] sm:h-[480px] object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
 
-                {/* Gradient Vignette */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-transparent to-black/40 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-transparent to-black/50 pointer-events-none" />
 
-                {/* Top-Right Sacred Creed Overlay */}
-                <div className="absolute top-6 right-6 text-right font-serif pointer-events-none select-none">
-                  <p className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-amber-300/90 leading-relaxed uppercase">
+                <div className="absolute top-5 right-5 text-right font-serif pointer-events-none select-none bg-[#070b14]/70 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-[#F5C518]/20">
+                  <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] text-[#F5C518] leading-relaxed uppercase">
                     OUR PEOPLE <br />
                     OUR PLANET <br />
                     OUR INTELLIGENCE <br />
-                    <span className="text-amber-100 font-sans text-[10px] tracking-[0.3em]">A BRIGHTER TOMORROW</span>
+                    <span className="text-amber-100 font-sans text-[10px] tracking-[0.28em]">A BRIGHTER TOMORROW</span>
                   </p>
                 </div>
 
-                {/* Bottom Badge Tag */}
-                <div className="absolute bottom-4 left-4 right-4 p-3 rounded-2xl bg-black/70 backdrop-blur-md border border-amber-500/20 flex items-center justify-between text-xs font-mono">
-                  <span className="text-amber-400 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                    Sovereign Substrate Pilot
-                  </span>
-                  <span className="text-white/60">Afro-Futurist Cognitive Architecture</span>
+                <div className="absolute bottom-4 left-4 right-4 px-4 py-3 rounded-xl bg-[#070b14]/88 backdrop-blur-md border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <span className="text-[#F5C518]">Sovereign Substrate Pilot</span>
+                  <span className="text-slate-200">Afro-Futurist Cognitive Architecture</span>
                 </div>
               </div>
             </div>
-        </AnimatedSection>
+          </div>
+        </div>
       </section>
 
-        {/* 2. FOUR CORE PILLARS (Circular Gold Glyphs) */}
-        <section className="relative z-10 py-8 px-4 sm:px-6 lg:px-8 border-y border-amber-500/15 bg-black/30 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* CHAPTER 2: FOUR PILLARS (~1.05x viewport) */}
+      <section
+        id="pillars"
+        data-chapter
+        className="relative z-10 min-h-[95vh] lg:min-h-[108vh] flex items-center py-20 px-4 sm:px-6 lg:px-8 [perspective:1200px]"
+      >
+        <div
+          data-chapter-stage
+          className="max-w-7xl mx-auto w-full space-y-12 [transform-style:preserve-3d]"
+        >
+          <div className="space-y-4 border-b border-white/15 pb-8">
+            <span
+              data-line-reveal
+              className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#F5C518] block"
+            >
+              Chapter 02 · Constitutional Grounding
+            </span>
+            <h2 className="m-0">
+              <SplitFlapText
+                text="FOUR PILLARS"
+                fontSize={34}
+                padTo={12}
+                tileRadius={6}
+                tileColor="#0f172a"
+                textColor="#F5C518"
+                flipDuration={0.07}
+                flipsPerChar={3}
+                loop={false}
+                flipOnEnter
+              />
+            </h2>
+            <p
+              data-line-reveal
+              className="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed"
+            >
+              Every system component answers to four commitments anchored in sovereign stewardship, cultural continuity, and accountable human governance.
+            </p>
+          </div>
+
+          <div
+            data-depth-group
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 [transform-style:preserve-3d]"
+          >
             {/* Pillar 1: OUR PEOPLE */}
-            <div className="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.02] transition-colors">
-              <div className="w-14 h-14 rounded-full border border-amber-500/50 bg-amber-500/10 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <div data-depth-item className="flex flex-col gap-4 pt-4 border-t border-[#F5C518]/30">
+              <div className="w-14 h-14 rounded-full border border-[#F5C518]/50 bg-[#0d1424]/80 flex items-center justify-center text-[#F5C518] shrink-0">
                 <svg viewBox="0 0 24 24" className="w-7 h-7 stroke-current" fill="none" strokeWidth="1.75">
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" />
                 </svg>
               </div>
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
+                <h3 className="text-sm font-mono uppercase tracking-widest text-[#F5C518] font-bold">
                   OUR PEOPLE
-                </h4>
-                <p className="text-white/70 text-xs mt-0.5 leading-snug">
+                </h3>
+                <p className="text-slate-200 text-sm mt-2 leading-relaxed">
                   Inclusive growth through sovereign intelligence
                 </p>
               </div>
             </div>
 
             {/* Pillar 2: OUR PLANET */}
-            <div className="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.02] transition-colors">
-              <div className="w-14 h-14 rounded-full border border-amber-500/50 bg-amber-500/10 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <div data-depth-item className="flex flex-col gap-4 pt-4 border-t border-[#F5C518]/30">
+              <div className="w-14 h-14 rounded-full border border-[#F5C518]/50 bg-[#0d1424]/80 flex items-center justify-center text-[#F5C518] shrink-0">
                 <svg viewBox="0 0 24 24" className="w-7 h-7 stroke-current" fill="none" strokeWidth="1.75">
                   <circle cx="12" cy="12" r="9" />
                   <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-30 12 12)" />
                 </svg>
               </div>
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
+                <h3 className="text-sm font-mono uppercase tracking-widest text-[#F5C518] font-bold">
                   OUR PLANET
-                </h4>
-                <p className="text-white/70 text-xs mt-0.5 leading-snug">
+                </h3>
+                <p className="text-slate-200 text-sm mt-2 leading-relaxed">
                   A healthier, safer, and more resilient world
                 </p>
               </div>
             </div>
 
             {/* Pillar 3: OUR CULTURE */}
-            <div className="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.02] transition-colors">
-              <div className="w-14 h-14 rounded-full border border-amber-500/50 bg-amber-500/10 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <div data-depth-item className="flex flex-col gap-4 pt-4 border-t border-[#F5C518]/30">
+              <div className="w-14 h-14 rounded-full border border-[#F5C518]/50 bg-[#0d1424]/80 flex items-center justify-center text-[#F5C518] shrink-0">
                 <svg viewBox="0 0 24 24" className="w-7 h-7 stroke-current" fill="none" strokeWidth="1.75">
                   <path d="M12 2C6.5 2 2 6.5 2 12c0 5 4 9 9 9 1 0 1-1 1-2 0-.5 0-1-.5-1.5C9.5 16 9 14.5 9 13c0-3 2.5-5 5.5-5H18c2 0 4 2 4 4 0 5.5-4.5 10-10 10" />
                   <circle cx="8" cy="8" r="1.5" fill="currentColor" />
@@ -260,268 +592,391 @@ export const Docs: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
+                <h3 className="text-sm font-mono uppercase tracking-widest text-[#F5C518] font-bold">
                   OUR CULTURE
-                </h4>
-                <p className="text-white/70 text-xs mt-0.5 leading-snug">
+                </h3>
+                <p className="text-slate-200 text-sm mt-2 leading-relaxed">
                   Knowledge, heritage, and ancestral identity preserved
                 </p>
               </div>
             </div>
 
             {/* Pillar 4: OUR FUTURE */}
-            <div className="flex items-center gap-4 p-3 rounded-2xl hover:bg-white/[0.02] transition-colors">
-              <div className="w-14 h-14 rounded-full border border-amber-500/50 bg-amber-500/10 flex items-center justify-center text-amber-400 shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
+            <div data-depth-item className="flex flex-col gap-4 pt-4 border-t border-[#F5C518]/30">
+              <div className="w-14 h-14 rounded-full border border-[#F5C518]/50 bg-[#0d1424]/80 flex items-center justify-center text-[#F5C518] shrink-0">
                 <svg viewBox="0 0 24 24" className="w-7 h-7 stroke-current" fill="none" strokeWidth="1.75">
                   <path d="M18.178 8c5.096 0 5.096 8 0 8-2.67 0-4.555-2.474-6.178-5.333C10.377 7.807 8.491 5.333 5.822 5.333c-5.096 0-5.096 8 0 8 2.67 0 4.555-2.474 6.178-5.333C13.623 5.14 15.509 2.667 18.178 2.667" />
                 </svg>
               </div>
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">
+                <h3 className="text-sm font-mono uppercase tracking-widest text-[#F5C518] font-bold">
                   OUR FUTURE
-                </h4>
-                <p className="text-white/70 text-xs mt-0.5 leading-snug">
+                </h3>
+                <p className="text-slate-200 text-sm mt-2 leading-relaxed">
                   Technology governed strictly with human purpose
                 </p>
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. INTERACTIVE DOCUMENTATION HUB SELECTOR */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-7xl mx-auto">
-            {/* Tab Navigation Switcher */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 pb-4 border-b border-amber-500/15">
-              <div>
-                <span className="text-[11px] font-mono text-amber-400 tracking-[0.2em] uppercase block mb-1">
-                  Documentation Hub
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-white">
-                  MoStar Architecture & Principles
-                </h2>
-              </div>
-
-              {/* View Switcher Pills */}
-              <div className="flex items-center p-1 rounded-2xl bg-black/60 border border-white/10 text-xs font-mono">
-                <button
-                  onClick={() => setActiveTab('layers')}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 ${
-                    activeTab === 'layers'
-                      ? 'bg-amber-500 text-black font-semibold shadow-md'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>5-Pillar Blueprint</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab('principles')}
-                  className={`px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 ${
-                    activeTab === 'principles'
-                      ? 'bg-amber-500 text-black font-semibold shadow-md'
-                      : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Principle Papers</span>
-                </button>
-              </div>
+      {/* CHAPTER 3: FIVE CORE LAYERS & PRINCIPLE PAPERS HUB (~1.35x viewport, borderless Lusion style) */}
+      <section
+        id="layers"
+        data-chapter
+        className="relative z-10 min-h-[120vh] lg:min-h-[138vh] flex items-center py-20 px-4 sm:px-6 lg:px-8 scroll-mt-24 [perspective:1200px]"
+      >
+        <div
+          data-chapter-stage
+          className="max-w-7xl mx-auto w-full [transform-style:preserve-3d]"
+        >
+          {/* Header + View Switcher */}
+          <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/15">
+            <div className="space-y-3">
+              <span
+                data-line-reveal
+                className="text-[11px] font-mono text-[#F5C518] tracking-[0.22em] uppercase block"
+              >
+                Chapter 03 · Core Architecture
+              </span>
+              <h2 className="m-0">
+                <SplitFlapText
+                  key={activeTab}
+                  text={activeTab === 'layers' ? '5 CORE LAYERS' : 'PRINCIPLE PAPERS'}
+                  fontSize={32}
+                  padTo={16}
+                  tileRadius={6}
+                  tileColor="#0f172a"
+                  textColor="#F5C518"
+                  flipDuration={0.07}
+                  flipsPerChar={3}
+                  loop={false}
+                  flipOnEnter
+                />
+              </h2>
             </div>
 
-            {/* TAB 1: 5-PILLAR BLUEPRINT LAYERS */}
-            {activeTab === 'layers' && (
-              <div className="space-y-6">
-                <div className="flex items-center justify-between text-xs font-mono text-white/50 mb-2">
-                  <span>Showing 5 Core Intelligence Layers of the MoStar Grid</span>
-                  <Link to="/universe" className="text-amber-400 hover:text-amber-300 flex items-center gap-1">
-                    <span>View Constellation</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+              <button
+                type="button"
+                onClick={() => setActiveTab('layers')}
+                className={`px-4 py-2 rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'layers'
+                    ? 'bg-[#F5C518] text-[#070b14] font-bold'
+                    : 'bg-[#0d1424]/90 text-[#F5C518] hover:text-white border border-[#F5C518]/30'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>5 Core Layers</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('principles')}
+                className={`px-4 py-2 rounded-full transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                  activeTab === 'principles'
+                    ? 'bg-[#F5C518] text-[#070b14] font-bold'
+                    : 'bg-[#0d1424]/90 text-[#F5C518] hover:text-white border border-[#F5C518]/30'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Principle Papers</span>
+              </button>
+            </div>
+          </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-                  {INTELLIGENCE_LAYERS.map((layer) => (
-                    <div
-                      key={layer.id}
-                      className="rounded-2xl bg-[#0b101d] border border-amber-500/20 hover:border-amber-400/50 transition-all duration-300 overflow-hidden flex flex-col justify-between group shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
-                    >
-                      <div>
-                        {/* Card Image Header */}
-                        <div className="relative h-44 w-full overflow-hidden bg-black/50">
-                          <img
-                            src={layer.image}
-                            alt={layer.title}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#0b101d] via-transparent to-transparent pointer-events-none" />
-                          <span className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/70 backdrop-blur-md border border-amber-500/30 text-[10px] font-mono text-amber-300">
-                            {layer.code}
-                          </span>
-                          <span className="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono text-emerald-400 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            {layer.status}
-                          </span>
-                        </div>
+          {/* TAB 1: 5 CORE LAYERS (Borderless Lusion-style: Images + Unboxed Details only) */}
+          {activeTab === 'layers' && (
+            <div className="space-y-8">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-300">
+                <span data-line-reveal>Showing 5 Core Intelligence Layers of the MoStar Grid</span>
+                <Link
+                  to="/docs/principles"
+                  className="text-[#F5C518] hover:text-white flex items-center gap-1 transition-colors"
+                >
+                  <span>All Principle Papers</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
 
-                        {/* Card Content */}
-                        <div className="p-5">
-                          <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-300 transition-colors mb-3">
-                            {layer.title}
-                          </h3>
-
-                          {/* Bullets with glowing circle icon */}
-                          <ul className="space-y-2 text-xs text-white/75 font-sans">
-                            {layer.bullets.map((bullet, idx) => (
-                              <li key={idx} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full border border-amber-400 bg-amber-400/20 mt-1 shrink-0" />
-                                <span>{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+              <div
+                data-depth-group
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 [transform-style:preserve-3d]"
+              >
+                {INTELLIGENCE_LAYERS.map((layer, index) => (
+                  <article
+                    key={layer.id}
+                    data-depth-item
+                    className={`group flex flex-col justify-between ${
+                      index % 3 === 1 ? 'lg:translate-y-6' : ''
+                    }`}
+                  >
+                    <div>
+                      {/* Clean Borderless Media Plate (no enclosing card shell or pill badges) */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#070b14] mb-5">
+                        <img
+                          src={layer.image}
+                          alt={layer.title}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#070b14]/85 via-transparent to-transparent pointer-events-none" />
                       </div>
 
-                      {/* Footer Explore Link */}
-                      <div className="p-5 pt-0">
-                        <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                          <button
-                            onClick={() => setSelectedLayer(layer)}
-                            className="text-xs font-mono text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 group/btn"
-                          >
-                            <span>Explore Specs</span>
-                            <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
-                          </button>
-                          <Link
-                            to={layer.docLink}
-                            className="text-[11px] font-mono text-white/40 hover:text-white transition-colors"
-                          >
-                            Details ↗
-                          </Link>
+                      {/* Unboxed Typographic Details */}
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#F5C518]">
+                          <span>{layer.code}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-slate-300">{layer.status}</span>
                         </div>
+
+                        <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#F5C518] transition-colors">
+                          {layer.title}
+                        </h3>
+
+                        <ul className="space-y-2 text-xs sm:text-sm text-slate-200 font-sans pt-1">
+                          {layer.bullets.map((bullet, idx) => (
+                            <li
+                              key={idx}
+                              className="py-1.5 border-b border-white/10 last:border-b-0 text-slate-200"
+                            >
+                              {bullet}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
-                  ))}
-                </div>
+
+                    {/* Clean Inline Actions */}
+                    <div className="pt-5 mt-4 border-t border-white/15 flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedLayer(layer)}
+                        className="text-xs font-mono text-[#F5C518] hover:text-white inline-flex items-center gap-1.5 group/btn cursor-pointer transition-colors"
+                      >
+                        <span>Explore Specs</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                      </button>
+                      <Link
+                        to={layer.docLink}
+                        className="text-xs font-mono text-slate-200 hover:text-[#F5C518] transition-colors"
+                      >
+                        Paper ↗
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
-            )}
+            </div>
+          )}
 
-            {/* TAB 2: CANONICAL PRINCIPLE PAPERS */}
-            {activeTab === 'principles' && (
-              <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-white/50 mb-2 gap-2">
-                  <span>The Four Published Canonical Governance Principle Papers</span>
-                  <span className="text-amber-400/80">MoStar Intelligent Systems Ltd (RC 9753604)</span>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-6">
-                  {PRINCIPLES.map((paper, idx) => (
-                    <PrinciplePaperCard
-                      key={paper.id}
-                      paper={paper}
-                      number={idx + 1}
-                    />
-                  ))}
-                </div>
+          {/* TAB 2: CANONICAL PRINCIPLE PAPERS */}
+          {activeTab === 'principles' && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-slate-300 mb-2 gap-2">
+                <span>Published Canonical Governance Principle Papers</span>
+                <span className="text-[#F5C518]">MoStar Intelligent Systems Ltd (RC 9753604)</span>
               </div>
-            )}
-          </div>
-        </section>
 
-        {/* 5. THE MISSION BANNER (African Savannah Sunset) */}
-        <section className="relative overflow-hidden py-16 px-4 sm:px-6 lg:px-8 z-10">
-          <div className="max-w-7xl mx-auto rounded-3xl overflow-hidden relative border border-amber-500/25 shadow-2xl">
+              <div
+                data-depth-group
+                className="grid md:grid-cols-2 gap-6 [transform-style:preserve-3d]"
+              >
+                {PRINCIPLES.map((paper, idx) => (
+                  <div key={paper.id} data-depth-item>
+                    <PrinciplePaperCard paper={paper} number={idx + 1} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* CHAPTER 4: THE MISSION (#mission — 1.28x viewport for brief camera hold) */}
+      <section
+        id="mission"
+        data-chapter
+        className="relative overflow-x-clip min-h-[108vh] lg:min-h-[128vh] px-4 sm:px-6 lg:px-8 z-10 scroll-mt-24 [perspective:1200px]"
+      >
+        <div
+          data-chapter-stage
+          className="lg:sticky lg:top-24 min-h-[calc(100vh-6rem)] flex items-center py-10 [transform-style:preserve-3d]"
+        >
+          <div className="max-w-7xl mx-auto w-full rounded-3xl overflow-hidden relative border border-[#F5C518]/25 shadow-2xl min-h-[460px] flex items-center">
             <img
               src={missionSavannahImg}
               alt="African Savannah Sunset"
               referrerPolicy="no-referrer"
-              className="w-full h-[400px] sm:h-[420px] object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/85" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#070b14]/92 via-[#070b14]/72 to-[#070b14]/88" />
 
-            {/* Content inside Banner */}
-            <div className="absolute inset-0 p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 z-10">
+            <div className="relative z-10 w-full p-6 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10">
               {/* Left Quote */}
-              <div className="max-w-md space-y-3">
-                <blockquote className="font-serif italic text-lg sm:text-xl text-amber-100/95 leading-relaxed">
+              <div className="max-w-md space-y-4">
+                <blockquote
+                  data-line-reveal
+                  className="font-serif italic text-xl sm:text-2xl text-amber-100 leading-relaxed"
+                >
                   “Our roots give us depth. Our innovation gives us reach. Together, we build what lasts.”
                 </blockquote>
-                <p className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
+                <p
+                  data-line-reveal
+                  className="text-xs font-mono uppercase tracking-widest text-[#F5C518] font-bold"
+                >
                   — The MoStar Axiom
                 </p>
               </div>
 
-              {/* Right Mission Card */}
-              <div className="max-w-lg space-y-4 bg-black/60 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-amber-500/30">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-amber-400 block mb-1">
-                    THE MISSION
+              {/* Right Mission Content */}
+              <div className="max-w-lg w-full space-y-5 bg-[#070b14]/88 backdrop-blur-md p-6 sm:p-8 rounded-2xl border border-[#F5C518]/30 shadow-xl">
+                <div className="space-y-3">
+                  <span
+                    data-line-reveal
+                    className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#F5C518] block"
+                  >
+                    Chapter 04 · Sovereignty & Purpose
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                  <h2 className="m-0">
+                    <SplitFlapText
+                      text="THE MISSION"
+                      fontSize={28}
+                      padTo={11}
+                      tileRadius={6}
+                      tileColor="#0f172a"
+                      textColor="#F5C518"
+                      flipDuration={0.07}
+                      flipsPerChar={3}
+                      loop={false}
+                      flipOnEnter
+                    />
+                  </h2>
+                  <p
+                    data-line-reveal
+                    className="font-serif text-xl sm:text-2xl font-bold text-white leading-tight pt-1"
+                  >
                     A Resilient Africa. <br />
                     A Smarter World.
-                  </h3>
+                  </p>
                 </div>
-                <p className="text-white/80 text-xs sm:text-sm leading-relaxed font-light">
+                <p
+                  data-line-reveal
+                  className="text-slate-200 text-xs sm:text-sm leading-relaxed"
+                >
                   MoStar exists to ensure that intelligence elevates humanity — rooted in sovereign values, guided by verifiable truth, and bound to human decisions.
                 </p>
-                <Link
-                  to="/join"
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-black font-semibold text-xs font-mono uppercase tracking-wider shadow-[0_0_15px_rgba(245,158,11,0.4)] transition-all inline-flex items-center gap-2 group"
-                >
-                  <span>Join the Movement</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                <div data-line-reveal className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    to="/docs/principles"
+                    className="px-5 py-3 rounded-full bg-[#F5C518] hover:bg-white text-[#070b14] font-semibold text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center gap-2 group"
+                  >
+                    <span>Read Principle Papers</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </Link>
+                  <a
+                    href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
+                    className="px-5 py-3 rounded-full bg-[#0d1424]/90 hover:bg-[#141E30] border border-[#F5C518]/35 text-[#F5C518] hover:text-white text-xs font-mono uppercase tracking-wider transition-colors"
+                  >
+                    Contact Us
+                  </a>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
-        {/* 6. TRUSTED GLOBAL PARTNERS BAND */}
-        <section className="py-10 px-4 sm:px-6 lg:px-8 border-t border-amber-500/15 bg-[#0b1320]/50 relative z-10">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-              <span className="text-xs font-mono uppercase tracking-[0.25em] text-amber-400 font-semibold">
-                TRUSTED GLOBAL PARTNERS
-              </span>
-              <span className="text-xs font-mono text-white/40">
-                Cooperative consensus across institutional, scientific, and sovereign entities.
-              </span>
-            </div>
-
-            <div className="grid grid-cols-4 md:grid-cols-8 gap-4 items-center">
-              {GLOBAL_PARTNERS.map((partner) => (
-                <div
-                  key={partner.name}
-                  className="h-12 rounded-xl bg-white/[0.03] border border-white/10 hover:border-amber-500/40 transition-all flex items-center justify-center p-2 group"
-                  title={partner.name}
-                >
-                  <span className="text-xs sm:text-sm font-display font-bold tracking-wider text-white/60 group-hover:text-amber-300 transition-colors">
-                    {partner.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Traditional African Geometric Textile Ribbon */}
-        <div className="w-full h-7 overflow-hidden relative z-10">
-          <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 28">
-            <defs>
-              <pattern id="africanGeometricPatternDocs" width="40" height="28" patternUnits="userSpaceOnUse">
-                <rect width="40" height="28" fill="#78350f" />
-                <polygon points="0,0 20,14 0,28" fill="#1c1917" />
-                <polygon points="40,0 20,14 40,28" fill="#d97706" />
-                <polygon points="20,0 40,14 20,28" fill="#b45309" />
-                <polygon points="20,4 28,14 20,24 12,14" fill="#fef3c7" stroke="#92400e" strokeWidth="1" />
-                <circle cx="20" cy="14" r="2" fill="#78350f" />
-              </pattern>
-            </defs>
-            <rect width="1200" height="28" fill="url(#africanGeometricPatternDocs)" />
-          </svg>
         </div>
+      </section>
+
+      {/* CHAPTER 5: WHO WE BUILD FOR (~1.05x viewport) */}
+      <section
+        id="who-we-build-for"
+        data-chapter
+        className="relative z-10 min-h-[92vh] lg:min-h-[105vh] flex items-center py-20 px-4 sm:px-6 lg:px-8 scroll-mt-24 [perspective:1200px]"
+      >
+        <div
+          data-chapter-stage
+          className="max-w-7xl mx-auto w-full space-y-12 [transform-style:preserve-3d]"
+        >
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div className="space-y-3">
+              <span
+                data-line-reveal
+                className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#F5C518] block"
+              >
+                Chapter 05 · Institutional Stewardship
+              </span>
+              <h2 className="m-0">
+                <SplitFlapText
+                  text="WHO WE BUILD FOR"
+                  fontSize={30}
+                  padTo={16}
+                  tileRadius={6}
+                  tileColor="#0f172a"
+                  textColor="#F5C518"
+                  flipDuration={0.07}
+                  flipsPerChar={3}
+                  loop={false}
+                  flipOnEnter
+                />
+              </h2>
+            </div>
+
+            <span
+              data-line-reveal
+              className="text-xs sm:text-sm font-mono text-slate-300 max-w-md"
+            >
+              Cooperative consensus across institutional, scientific, and sovereign entities.
+            </span>
+          </div>
+
+          <div
+            data-depth-group
+            className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-8 [transform-style:preserve-3d]"
+          >
+            {BUILT_FOR_AUDIENCES.map((audience, idx) => (
+              <div
+                key={audience.name}
+                data-depth-item
+                className="pb-4 border-b border-white/15 hover:border-[#F5C518] transition-colors flex flex-col gap-1 group"
+                title={audience.name}
+              >
+                <span className="text-[10px] font-mono text-slate-400 tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="text-sm sm:text-base font-display font-bold tracking-wide text-slate-100 group-hover:text-[#F5C518] transition-colors">
+                  {audience.label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RESERVED PREVIEW GALLERY SECTION ABOVE FOOTER (Kept empty per launch directive) */}
+      <section
+        id="preview"
+        aria-label="Screenshot preview gallery (reserved)"
+        data-gallery-reserved="true"
+        className="relative z-10 scroll-mt-24 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8"
+      />
+
+      {/* Traditional African Geometric Textile Ribbon */}
+      <div className="w-full h-7 overflow-hidden relative z-10">
+        <svg className="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 28">
+          <defs>
+            <pattern id="africanGeometricPatternDocs" width="40" height="28" patternUnits="userSpaceOnUse">
+              <rect width="40" height="28" fill="#78350f" />
+              <polygon points="0,0 20,14 0,28" fill="#1c1917" />
+              <polygon points="40,0 20,14 40,28" fill="#d97706" />
+              <polygon points="20,0 40,14 20,28" fill="#b45309" />
+              <polygon points="20,4 28,14 20,24 12,14" fill="#fef3c7" stroke="#92400e" strokeWidth="1" />
+              <circle cx="20" cy="14" r="2" fill="#78350f" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="28" fill="url(#africanGeometricPatternDocs)" />
+        </svg>
+      </div>
 
       {/* DETAILED SPECIFICATION MODAL (when clicking "Explore Specs" on any layer) */}
       <AnimatePresence>
@@ -531,29 +986,28 @@ export const Docs: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#0b1020] border border-amber-500/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.3)] relative overflow-hidden"
+              className="bg-[#0b1020] border border-[#F5C518]/35 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_0_50px_rgba(245,197,24,0.25)] relative overflow-hidden"
             >
               <button
+                type="button"
                 onClick={() => setSelectedLayer(null)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                aria-label="Close specification modal"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2 mb-2">
-                <span className="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">
-                  {selectedLayer.code}
-                </span>
-                <span className="text-xs font-mono text-emerald-400">
-                  Status: {selectedLayer.status}
-                </span>
+              <div className="flex items-center gap-2 text-xs font-mono mb-2">
+                <span className="text-[#F5C518]">{selectedLayer.code}</span>
+                <span className="text-white/30" aria-hidden="true">·</span>
+                <span className="text-slate-300">Status: {selectedLayer.status}</span>
               </div>
 
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
                 {selectedLayer.title} Specification
               </h3>
 
-              <div className="h-48 w-full rounded-2xl overflow-hidden mb-6 border border-white/10">
+              <div className="h-48 w-full rounded-2xl overflow-hidden mb-6">
                 <img
                   src={selectedLayer.image}
                   alt={selectedLayer.title}
@@ -562,18 +1016,18 @@ export const Docs: React.FC = () => {
                 />
               </div>
 
-              <p className="text-white/80 text-sm leading-relaxed mb-6 font-light">
+              <p className="text-slate-200 text-sm leading-relaxed mb-6">
                 {selectedLayer.summary}
               </p>
 
-              <div className="bg-black/50 p-4 rounded-xl border border-white/10 mb-6">
-                <h4 className="text-xs font-mono text-amber-400 uppercase tracking-wider mb-2">
+              <div className="bg-black/45 p-4 rounded-xl border border-white/10 mb-6">
+                <h4 className="text-xs font-mono text-[#F5C518] uppercase tracking-wider mb-2">
                   Key Technical Capabilities
                 </h4>
-                <div className="grid sm:grid-cols-2 gap-2 text-xs text-white/80">
+                <div className="grid sm:grid-cols-2 gap-2 text-xs text-slate-200">
                   {selectedLayer.bullets.map((b, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#F5C518] shrink-0" />
                       <span>{b}</span>
                     </div>
                   ))}
@@ -582,17 +1036,18 @@ export const Docs: React.FC = () => {
 
               <div className="flex justify-end gap-3">
                 <button
+                  type="button"
                   onClick={() => setSelectedLayer(null)}
-                  className="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-xs font-mono tracking-wider transition-all"
+                  className="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-white text-xs font-mono tracking-wider transition-colors cursor-pointer"
                 >
                   Close
                 </button>
                 <Link
                   to={selectedLayer.docLink}
                   onClick={() => setSelectedLayer(null)}
-                  className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs font-mono tracking-wider transition-all flex items-center gap-1.5"
+                  className="px-5 py-2.5 rounded-full bg-[#F5C518] hover:bg-white text-[#070b14] font-semibold text-xs font-mono tracking-wider transition-colors flex items-center gap-1.5"
                 >
-                  <span>Open Deep Dive</span>
+                  <span>Open Principle Paper</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -609,28 +1064,30 @@ export const Docs: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#0b1020] border border-amber-500/40 rounded-3xl max-w-2xl w-full p-8 shadow-[0_0_50px_rgba(245,158,11,0.3)] relative"
+              className="bg-[#0b1020] border border-[#F5C518]/35 rounded-3xl max-w-2xl w-full p-8 shadow-[0_0_50px_rgba(245,197,24,0.25)] relative"
             >
               <button
+                type="button"
                 onClick={() => setShowVisionModal(false)}
-                className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-200 hover:text-white transition-colors cursor-pointer"
+                aria-label="Close vision modal"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-amber-400 block mb-1">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#F5C518] block mb-1">
                 SOVEREIGN VISION
               </span>
               <h3 className="font-serif text-3xl font-bold text-white mb-4">
                 Intelligence Without Borders
               </h3>
 
-              <p className="text-white/80 text-sm leading-relaxed mb-6 font-light">
+              <p className="text-slate-200 text-sm leading-relaxed mb-6">
                 MoStar envisions an Africa that authors its own algorithmic destiny. Rather than passively consuming foreign cognitive pipelines, MoStar harmonizes traditional African philosophical precepts—Ubuntu, custodianship, and communal testimony—with cutting-edge multi-agent reasoning.
               </p>
 
-              <div className="space-y-3 mb-6 font-mono text-xs text-white/70 bg-black/40 p-4 rounded-xl border border-white/10">
-                <div className="flex items-center gap-2 text-amber-300">
+              <div className="space-y-3 mb-6 font-mono text-xs text-slate-200 bg-black/40 p-4 rounded-xl border border-white/10">
+                <div className="flex items-center gap-2 text-[#F5C518]">
                   <Sparkles className="w-4 h-4" />
                   <strong>"Models propose. People decide. Guardians bound."</strong>
                 </div>
@@ -641,8 +1098,9 @@ export const Docs: React.FC = () => {
 
               <div className="flex justify-end gap-3">
                 <button
+                  type="button"
                   onClick={() => setShowVisionModal(false)}
-                  className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs font-mono tracking-wider transition-all"
+                  className="px-6 py-2.5 rounded-full bg-[#F5C518] hover:bg-white text-[#070b14] font-semibold text-xs font-mono tracking-wider transition-colors cursor-pointer"
                 >
                   Understood
                 </button>

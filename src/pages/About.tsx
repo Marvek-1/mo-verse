@@ -18,17 +18,17 @@ const About: React.FC = () => {
     <div className="flex-1 flex flex-col w-full pb-12">
       {/* Hero / Vision */}
       <section id="vision" className="relative pt-28 sm:pt-32 pb-12 px-4 sm:px-6 lg:px-8 z-10 scroll-mt-24">
-        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              GOVERNANCE HALL · COVENANT & IDENTITY
+        <AnimatedSection animation="fadeUp" className="max-w-7xl mx-auto text-center rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 p-6 sm:p-8 backdrop-blur-md shadow-xl">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-slate-200 font-mono text-xs uppercase tracking-[2px] mb-4 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0" />
+              <span>GOVERNANCE HALL · COVENANT & IDENTITY</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 tracking-tight">
               Who <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-gradient">We Are</span>
             </h1>
 
-            <div className="my-5 flex justify-center overflow-x-auto py-1">
+            <div className="my-5 flex justify-center overflow-x-hidden py-1">
               <SplitFlapText
                 words={[
                   'AFRICAN SOVEREIGN AI',
@@ -46,7 +46,7 @@ const About: React.FC = () => {
               />
             </div>
 
-            <p className="text-lg sm:text-xl text-[#CBD5E1] max-w-3xl mx-auto leading-relaxed font-light mb-8 italic">
+            <p className="text-lg sm:text-xl text-slate-100 max-w-3xl mx-auto leading-relaxed italic">
               "{ABOUT_DATA.vision}"
             </p>
         </AnimatedSection>

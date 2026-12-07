@@ -132,7 +132,7 @@ export const RightKnowledgeTree: React.FC = () => {
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <IconComp className="w-4 h-4 shrink-0" style={{ color: group.color }} />
-                          <span className="text-xs font-display font-bold text-white tracking-wide truncate">
+                          <span className="text-xs font-display font-bold text-white tracking-wide leading-snug">
                             {group.title}
                           </span>
                         </div>
@@ -175,7 +175,7 @@ export const RightKnowledgeTree: React.FC = () => {
                               >
                                 <div className="flex items-center gap-2 min-w-0">
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shrink-0 group-hover/item:scale-125 transition-transform" />
-                                  <span className="text-[11px] font-medium text-[#CBD5E1] group-hover/item:text-yellow-300 transition-colors truncate">
+                                  <span className="text-[11px] font-medium text-slate-200 group-hover/item:text-yellow-300 transition-colors leading-snug">
                                     {child.label}
                                   </span>
                                 </div>

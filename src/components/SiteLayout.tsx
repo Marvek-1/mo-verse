@@ -51,12 +51,22 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({ children }) => {
     ? { duration: 0.01 }
     : { duration: 0.34, ease: [0.22, 1, 0.36, 1] as const };
 
+  const isPrinciplesRoute = location.pathname.startsWith('/docs/principles');
+
   return (
     <div className="min-h-screen flex flex-col relative text-white selection:bg-amber-400/30 selection:text-amber-300">
-      {/* Persistent Three.js scroll-driven backdrop behind all routes */}
-      <Suspense fallback={<SceneFallback />}>
-        <PersistentScene3D />
-      </Suspense>
+      {/* Persistent Three.js scroll-driven backdrop (hidden behind Principle Papers for distraction-free reading) */}
+      {isPrinciplesRoute ? (
+        <div
+          aria-hidden="true"
+          data-scene-backdrop="solid"
+          className="fixed inset-0 z-0 pointer-events-none bg-[#0a0e17]"
+        />
+      ) : (
+        <Suspense fallback={<SceneFallback />}>
+          <PersistentScene3D />
+        </Suspense>
+      )}
 
       {/* Single shared navigation header */}
       <Navbar />

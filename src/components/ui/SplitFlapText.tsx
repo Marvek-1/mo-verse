@@ -80,6 +80,7 @@ export interface SplitFlapTextProps extends React.HTMLAttributes<HTMLDivElement>
   fontSize?: number | string;
   loop?: boolean;
   padTo?: number;
+  flipOnEnter?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -99,14 +100,17 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
   fontSize = 52,
   loop = true,
   padTo = 12,
+  flipOnEnter = false,
   className = '',
   style = {},
   ...props
 }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number | null>(null);
   const cycleTimerRef = useRef<number | null>(null);
   const currentTextRef = useRef('');
+  const hasFlippedEnterRef = useRef(false);
 
   const sourceWords = Array.isArray(words) && words.length > 0 ? words : DEFAULT_WORDS;
   const phrasesKey = typeof text === 'string' ? text : sourceWords.map(word => String(word ?? '')).join('\u001f');
@@ -139,13 +143,15 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
     const firstPhrase = normalizedPhrases[0] || '';
     currentTextRef.current = firstPhrase;
     setTiles(createTiles(firstPhrase));
+    hasFlippedEnterRef.current = false;
 
-    if (normalizedPhrases.length <= 1 || typeof window === 'undefined') {
+    if (typeof window === 'undefined') {
       return clearAnimation;
     }
 
     let phraseIndex = 0;
     let cancelled = false;
+    let observer: IntersectionObserver | null = null;
 
     const safeFlipMs = Math.max(40, (Number(flipDuration) || 0.12) * 1000);
     const safeStaggerMs = Math.max(0, (Number(stagger) || 0) * 1000);
@@ -153,7 +159,7 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
     const safeFlips = Math.max(0, Math.floor(Number(flipsPerChar) || 0));
     const activeCharset = resolveCharset(charset);
 
-    const animateTo = (targetPhrase: string) => {
+    const animateTo = (targetPhrase: string, forceFlip = false) => {
       if (prefersReducedMotion) {
         currentTextRef.current = targetPhrase;
         setTiles(createTiles(targetPhrase));
@@ -166,11 +172,12 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
       const plans = targetChars
         .map((targetChar, index) => {
           const fromChar = fromPhrase[index] || ' ';
-          if (fromChar === targetChar) return null;
+          if (!forceFlip && fromChar === targetChar) return null;
+          if (targetChar === ' ' && fromChar === ' ') return null;
 
           return {
             index,
-            from: fromChar,
+            from: forceFlip ? sampleChar(activeCharset) : fromChar,
             target: targetChar,
             sequence: buildSequence(targetChar, safeFlips, activeCharset),
             start: index * safeStaggerMs,
@@ -265,29 +272,47 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
       return totalDuration;
     };
 
-    const scheduleNext = (delay: number) => {
-      cycleTimerRef.current = window.setTimeout(() => {
-        if (cancelled) return;
+    if (flipOnEnter && !prefersReducedMotion && rootRef.current && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry?.isIntersecting && !hasFlippedEnterRef.current) {
+            hasFlippedEnterRef.current = true;
+            animateTo(firstPhrase, true);
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(rootRef.current);
+    }
 
-        const nextIndex = phraseIndex + 1;
+    if (normalizedPhrases.length > 1) {
+      const scheduleNext = (delay: number) => {
+        cycleTimerRef.current = window.setTimeout(() => {
+          if (cancelled) return;
 
-        if (nextIndex >= normalizedPhrases.length && !loop) return;
+          const nextIndex = phraseIndex + 1;
 
-        phraseIndex = nextIndex % normalizedPhrases.length;
-        const animationDuration = animateTo(normalizedPhrases[phraseIndex]);
-        scheduleNext(safeCycleDelay + animationDuration);
-      }, delay);
-    };
+          if (nextIndex >= normalizedPhrases.length && !loop) return;
 
-    scheduleNext(safeCycleDelay);
+          phraseIndex = nextIndex % normalizedPhrases.length;
+          const animationDuration = animateTo(normalizedPhrases[phraseIndex]);
+          scheduleNext(safeCycleDelay + animationDuration);
+        }, delay);
+      };
+
+      scheduleNext(safeCycleDelay);
+    }
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
       clearAnimation();
     };
-  }, [normalizedPhrases, width, loop, cycleDelay, flipDuration, stagger, flipsPerChar, charset, prefersReducedMotion]);
+  }, [normalizedPhrases, width, loop, cycleDelay, flipDuration, stagger, flipsPerChar, charset, prefersReducedMotion, flipOnEnter]);
 
-  const settledText = tiles
+  const settledText = (phrases[0] || '').trim() || tiles
     .map(tile => tile.current)
     .join('')
     .trimEnd();
@@ -304,6 +329,7 @@ export const SplitFlapText: React.FC<SplitFlapTextProps> = ({
 
   return (
     <div
+      ref={rootRef}
       className={`split-flap-text ${className}`.trim()}
       style={componentStyle}
       role="text"

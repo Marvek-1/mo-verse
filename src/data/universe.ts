@@ -446,3 +446,44 @@ export const UNIVERSE_SYSTEMS: UniverseSystem[] = [
     approvedBy: "Founder"
   }
 ];
+
+export const SYSTEM_DISPLAY_NAMES: Record<string, string> = {
+  "the-grid": "The Grid",
+  "truthengine-3": "Truth Engine 3.0",
+  "reasoning-core": "Reasoning Core",
+  "mostar-native": "MoStar Native",
+  "moscript": "MoScript",
+  "ibibio-language-layer": "Ibibio Language Layer",
+  "testimony-pilot": "Testimony Pilot",
+  "platform-api": "Platform API & Sovereign Pass",
+  "signal-observatory": "Geospatial Signal Observatory",
+  "afrotrack": "AfroTrack Supply Chain",
+  "flameborn": "Flameborn Health Guardians",
+  "sankofa-restoration": "SANKOFA Protocol Engine",
+  "adjudication": "Adjudication",
+  "radx-surveillance": "RAD-X Surveillance",
+  "deepcal-logistics": "DeepCAL Logistics",
+  "the-source": "The Source",
+  "sovereign-pass": "Sovereign Pass",
+  "the-core": "The Core Citadel",
+  "africa-renaissance": "Africa Renaissance Realm",
+  "the-oracle": "The Oracle Realm",
+  "memory-archives": "The Memory Archives",
+  "restoration": "The Restoration Realm",
+  "collaboration": "The Collaboration Realm",
+  "builder": "The Builder Realm",
+  "real-world": "The Real World",
+};
+
+export function getUniverseSystemLabel(id: string): string {
+  if (SYSTEM_DISPLAY_NAMES[id]) return SYSTEM_DISPLAY_NAMES[id];
+  const systemMatch = UNIVERSE_SYSTEMS.find((s) => s.id === id);
+  if (systemMatch) return systemMatch.name;
+  const realmMatch = UNIVERSE_REALMS.find((r) => r.id === id);
+  if (realmMatch) return realmMatch.name;
+  return id
+    .split('-')
+    .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+    .join(' ');
+}
+

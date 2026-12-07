@@ -216,15 +216,15 @@ answer  None active. The query is shown with the answer.
 `
   },
   {
-    id: "P-02",
+    id: "principle-02",
     slug: "keep-the-record-straight",
     title: "We keep the record straight.",
     claim: "Mistakes are corrected in the open. The error and its correction both stay on the record.",
     type: "Principle paper",
-    version: "v0.1",
+    version: "0.1",
     status: "Built",
     review: "Not peer reviewed",
-    last_verified: "2025-08-31",
+    last_verified: "2026-08-31",
     publisher: "MoStar Intelligent Systems Ltd (RC 9753604)",
     approved_by: "MoStar Technical Steering",
     abstract:
@@ -275,8 +275,8 @@ answer  None active. The query is shown with the answer.
     ],
     versionHistory: [
       {
-        version: "v0.1",
-        date: "2025-08-31",
+        version: "0.1",
+        date: "2026-08-31",
         note: "Initial specification of append-only correction logs."
       }
     ],
@@ -326,7 +326,7 @@ When an error in stored knowledge or telemetry is identified, the entry is not m
 
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| v0.1 | 2025-08-31 | Initial specification of dual-retention append-only audit protocol. |
+| 0.1 | 2026-08-31 | Initial specification of dual-retention append-only audit protocol. |
 
 ## 7. References
 
@@ -337,15 +337,15 @@ When an error in stored knowledge or telemetry is identified, the entry is not m
 This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It describes the current append-only file implementation. This document has not been submitted to independent peer review.`
   },
   {
-    id: "P-03",
+    id: "principle-03",
     slug: "keep-people-in-charge",
     title: "We keep people in charge.",
     claim: "The system proposes. Consequential actions wait for a person.",
     type: "Principle paper",
-    version: "v0.1",
+    version: "0.1",
     status: "Building",
     review: "Not peer reviewed",
-    last_verified: "2025-08-31",
+    last_verified: "2026-08-31",
     publisher: "MoStar Intelligent Systems Ltd (RC 9753604)",
     approved_by: "MoStar Technical Steering",
     abstract:
@@ -396,8 +396,8 @@ This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It de
     ],
     versionHistory: [
       {
-        version: "v0.1",
-        date: "2025-08-31",
+        version: "0.1",
+        date: "2026-08-31",
         note: "Initial publication documenting the human-in-the-loop execution seal architecture."
       }
     ],
@@ -447,7 +447,7 @@ No autonomous model in the MoStar architecture possesses the authority to dispat
 
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| v0.1 | 2025-08-31 | Publication of execution seal specifications and building status disclosure. |
+| 0.1 | 2026-08-31 | Publication of execution seal specifications and building status disclosure. |
 
 ## 7. References
 
@@ -458,15 +458,15 @@ No autonomous model in the MoStar architecture possesses the authority to dispat
 This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It accurately discloses the building status of end-to-end approver verification. This document has not been submitted to independent peer review.`
   },
   {
-    id: "P-04",
+    id: "principle-04",
     slug: "hold-knowledge-with-consent",
     title: "We hold knowledge with consent.",
     claim: "Our language and testimony work is designed around named sources, consent and the right to withdraw. Pilot design.",
     type: "Principle paper",
-    version: "v0.1",
+    version: "0.1",
     status: "Building",
     review: "Not peer reviewed",
-    last_verified: "2025-08-31",
+    last_verified: "2026-08-31",
     publisher: "MoStar Intelligent Systems Ltd (RC 9753604)",
     approved_by: "MoStar Technical Steering",
     abstract:
@@ -517,8 +517,8 @@ This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It ac
     ],
     versionHistory: [
       {
-        version: "v0.1",
-        date: "2025-08-31",
+        version: "0.1",
+        date: "2026-08-31",
         note: "Initial pilot design specification for consent-grounded knowledge management."
       }
     ],
@@ -573,7 +573,7 @@ MoStar rejects unconsented data scraping. All language assets, oral histories, a
 
 | Version | Date | Summary of Changes |
 | :--- | :--- | :--- |
-| v0.1 | 2025-08-31 | Initial publication of pilot design specifications for consent and withdrawal. |
+| 0.1 | 2026-08-31 | Initial publication of pilot design specifications for consent and withdrawal. |
 
 ## 7. References
 
@@ -585,7 +585,7 @@ MoStar rejects unconsented data scraping. All language assets, oral histories, a
 This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It describes pilot design specifications. This document has not been submitted to independent peer review.`
   },
   {
-    id: "P-05",
+    id: "principle-05",
     slug: "say-what-we-do-not-know",
     title: "We say what we do not know.",
     claim: "When an inquiry finds no verifiable record, the system reports explicit absence. It does not hallucinate, guess, or extrapolate beyond its stored evidence.",
@@ -621,7 +621,7 @@ This document is published by MoStar Intelligent Systems Ltd (RC 9753604). It de
       "Retrieval queries depend on index terminology and coverage completeness."
     ],
     versionHistory: [
-      { version: "v0.1", date: "2026-09-20", note: "Initial draft specification for epistemic humility." }
+      { version: "0.1", date: "2026-09-20", note: "Initial draft specification for epistemic humility." }
     ],
     references: [],
     markdownBody: `# Principle Paper 05: We say what we do not know.
@@ -640,7 +640,7 @@ When an inquiry finds no verifiable record, the system reports explicit absence.
 Published by MoStar Intelligent Systems Ltd (RC 9753604). Pilot specification.`
   },
   {
-    id: "P-06",
+    id: "principle-06",
     slug: "build-for-reciprocity",
     title: "We build for reciprocity.",
     claim: "Knowledge and intelligence systems operate on the principle of Ubuntu: collective custodianship, non-extractive cooperation, and shared flourishing.",
@@ -676,7 +676,7 @@ Published by MoStar Intelligent Systems Ltd (RC 9753604). Pilot specification.`
       "Reciprocity frameworks require ongoing community dialogue and participation."
     ],
     versionHistory: [
-      { version: "v0.1", date: "2026-09-20", note: "Initial draft specification for Ubuntu reciprocity." }
+      { version: "0.1", date: "2026-09-20", note: "Initial draft specification for Ubuntu reciprocity." }
     ],
     references: [],
     markdownBody: `# Principle Paper 06: We build for reciprocity.

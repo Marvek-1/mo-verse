@@ -1,82 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  Menu, 
-  X, 
-  Home,
+import React, { useState, useEffect } from 'react';
+import {
+  Menu,
+  X,
   FileText,
-  Shield,
-  Globe,
-  Navigation,
   Info,
-  Users,
-  Cpu,
-  ChevronDown,
-  Compass,
-  Zap,
-  Network,
+  Mail,
+  ArrowRight,
   Search,
-  Code2
 } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import BranchedMenu, { MenuItem } from './BranchedMenu';
-import {
-  Ms3TriangleDown,
-  G12MonadGold,
-  G14TriangleBlack,
-  Ms5LinkedSquares,
-} from './NavIcons';
-import { THE_GRID_REDIRECT_URL } from '@/config/navigation';
+import { THE_GRID_REDIRECT_URL, PUBLIC_CONTACT_EMAIL } from '@/config/navigation';
 import { translations, Locale } from '../data/i18n';
 import { useSmoothScroll } from '@/contexts/SmoothScrollContext';
 
-interface UniverseSubItem {
-  label: string;
-  sublabel: string;
-  path: string;
-  icon: React.ElementType;
-  isExternal?: boolean;
-}
-
-const universeItems: UniverseSubItem[] = [
-  {
-    label: 'The Universe & Realms',
-    sublabel: 'Celestial Cosmology & Architecture',
-    path: '/universe',
-    icon: Globe,
-  },
-  {
-    label: 'The Guardians',
-    sublabel: 'African Sovereign AI Guardians',
-    path: '/guardians',
-    icon: Shield,
-  },
-  {
-    label: 'MoScripts (.ms) Specification',
-    sublabel: 'Bounded Runtime & SANKOFA Seal',
-    path: '/moscripts',
-    icon: Code2,
-  },
-  {
-    label: 'Docs & Principles',
-    sublabel: 'CAMA Charter & P01–P06 Principle Papers',
-    path: '/docs',
-    icon: FileText,
-  },
-  {
-    label: 'The Grid',
-    sublabel: 'Sovereign Knowledge-Graph Substrate',
-    path: THE_GRID_REDIRECT_URL,
-    icon: Cpu,
-    isExternal: true,
-  },
-];
-
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isUniverseOpen, setIsUniverseOpen] = useState(false);
-  const [isMobileUniverseOpen, setIsMobileUniverseOpen] = useState(true);
-  const universeRef = useRef<HTMLDivElement>(null);
-  
+
   const navigate = useNavigate();
   const location = useLocation();
   const { scrollToTarget } = useSmoothScroll();
@@ -103,100 +42,65 @@ const Navbar: React.FC = () => {
 
   const t = translations[locale];
 
-  // Close universe dropdown on outside click
+  // Close mobile menu on Escape key or route change
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (universeRef.current && !universeRef.current.contains(event.target as Node)) {
-        setIsUniverseOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Close mobile menu on route change
   useEffect(() => {
     setIsMobileMenuOpen(false);
-    setIsUniverseOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
-  const isUniverseActive = ['/universe', '/guardians', '/docs', '/technologies', '/moscripts'].includes(location.pathname);
-
-  const branchedMenuItems: MenuItem[] = [
-    {
-      label: 'Sovereign Universe',
-      children: [
-        { value: '/universe', label: 'Realms & Cosmology', icon: Globe },
-        { value: '/guardians', label: 'The Guardians', icon: Shield },
-        { value: '/moscripts', label: 'MoScripts (.ms) Spec', icon: Code2, badge: 'Spec' },
-        { value: '/docs', label: 'Docs & Principles', icon: FileText },
-      ],
-    },
-    {
-      label: 'Architecture & Substrate',
-      children: [
-        { value: '/technologies', label: 'MoStar Technologies', icon: Cpu },
-        { value: '/#grid-architecture', label: 'Grid Architecture', icon: Network },
-        { value: THE_GRID_REDIRECT_URL, label: 'MoStar Grid', icon: Zap, isExternal: true },
-      ],
-    },
-    {
-      label: 'Circle & Governance',
-      children: [
-        { value: '/roadmap', label: 'Roadmap & Next', icon: Navigation },
-        { value: '/about', label: 'Mission & Vision', icon: Info },
-        { value: '/join', label: 'Join Circle', icon: Users },
-      ],
-    },
-  ];
-
-  const handleSelectBranchedMenu = (value: string, item: MenuItem) => {
-    setIsUniverseOpen(false);
+  const handleAboutClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     setIsMobileMenuOpen(false);
-    if (item.isExternal) {
-      window.open(value, '_blank');
-    } else if (value.includes('#')) {
-      const [path, hash] = value.split('#');
-      if (location.pathname !== path && path !== '') {
-        navigate(value);
+    if (location.pathname === '/') {
+      const el = document.getElementById('mission');
+      if (el) {
+        scrollToTarget('mission', -88);
       } else {
-        const el = document.getElementById(hash);
-        if (el) {
-          scrollToTarget(hash, -80);
-        } else {
-          navigate(value);
-        }
+        navigate('/#mission');
       }
     } else {
-      navigate(value);
+      navigate('/#mission');
     }
   };
 
-  // Mobile drawer button styling
-  const mobilePill = "inline-flex items-center gap-2.5 px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider font-bold transition-colors bg-[#141E30]/75 hover:bg-[#141E30]/90 text-[#CBD5E1] hover:text-white border border-[#35577D]/45 backdrop-blur-xl";
-  const mobilePillActive = "inline-flex items-center gap-2.5 px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider font-bold transition-colors bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D] backdrop-blur-xl shadow-[0_4px_20px_rgba(53,87,125,0.45)]";
+  const isPrinciplesActive = location.pathname.startsWith('/docs/principles');
+
+  const navLinkClass =
+    'flex items-center gap-1.5 px-3 py-1.5 font-mono text-xs font-semibold text-[#F5C518] hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0';
+  const mobileLinkClass =
+    'flex items-center gap-2.5 px-4 py-3 rounded-xl font-mono text-xs uppercase tracking-wider font-semibold transition-colors bg-[#0d1424]/95 hover:bg-[#141E30] text-[#F5C518] hover:text-white border border-[#F5C518]/20 hover:border-white/30';
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-3 sm:py-4 pointer-events-auto bg-transparent">
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
-        {/* Left: Brand Emblem / Tag Badge & Language Switcher */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <Link to="/" className="flex items-center group">
-            <span className="inline-block px-3.5 py-1.5 rounded-full font-mono font-bold text-[10px] sm:text-[11px] tracking-[2px] uppercase bg-[#141E30]/75 text-[#CBD5E1] group-hover:text-white border border-[#35577D]/45 group-hover:border-[#35577D]/85 shadow-[0_2px_8px_rgba(15,32,39,0.5)] backdrop-blur-xl transition-all">
+    <header className="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-3 sm:py-3.5 pointer-events-auto bg-[#070b14]/95 backdrop-blur-xl border-b border-[#F5C518]/25 shadow-[0_8px_32px_rgba(4,7,14,0.8)]">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zone 1: Brand Emblem + Language/Search */}
+        <div className="flex items-center gap-2.5 shrink-0 min-w-0">
+          <Link to="/" className="flex items-center group shrink-0">
+            <span className="font-mono font-bold text-[11px] sm:text-xs tracking-[2px] uppercase text-[#F5C518] group-hover:text-white transition-colors whitespace-nowrap shrink-0">
               {t.hero.tag}
             </span>
           </Link>
 
           {/* Language Switcher */}
-          <div className="flex items-center gap-1 bg-[#141E30]/85 backdrop-blur-xl border border-[#35577D]/45 rounded-full px-1.5 sm:px-2 py-1 text-xs font-mono shadow-[0_4px_16px_rgba(15,32,39,0.5)]">
+          <div className="hidden sm:flex items-center gap-0.5 bg-[#0d1424]/95 border border-[#F5C518]/25 rounded-full px-1.5 py-1 text-xs font-mono">
             {(['ibb', 'en', 'sw'] as Locale[]).map((lang) => (
               <button
                 key={lang}
+                type="button"
                 onClick={() => handleLocaleChange(lang)}
-                className={`px-2 py-0.5 rounded-full transition-all uppercase text-[10px] sm:text-[11px] font-mono font-bold cursor-pointer ${
+                className={`px-2 py-0.5 rounded-full transition-colors uppercase text-[10px] sm:text-[11px] font-mono font-bold cursor-pointer whitespace-nowrap shrink-0 ${
                   locale === lang
-                    ? 'bg-gradient-to-r from-[#141E30] to-[#35577D] text-white border border-[#35577D]/80 shadow-sm'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-[#F5C518]/15 text-white border border-[#F5C518]/50'
+                    : 'text-[#F5C518] hover:text-white'
                 }`}
                 aria-label={`Switch to ${lang.toUpperCase()}`}
               >
@@ -205,227 +109,135 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-          {/* Global Search Command Palette Trigger Button */}
+          {/* Search Command Palette Trigger */}
           <button
+            type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('mostar:open-command-palette'))}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141E30]/85 hover:bg-[#141E30] text-[#CBD5E1] hover:text-white border border-[#35577D]/45 hover:border-[#38BDF8]/60 text-xs font-mono backdrop-blur-xl shadow-[0_4px_16px_rgba(15,32,39,0.5)] transition-all cursor-pointer group"
-            aria-label="Open Global Search Command Palette (Ctrl+K)"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0d1424]/95 hover:bg-[#141E30] text-[#F5C518] hover:text-white border border-[#F5C518]/25 hover:border-white/35 text-xs font-mono transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            aria-label="Open Search Command Palette (Ctrl+K)"
           >
-            <Search className="w-3.5 h-3.5 text-[#38BDF8] group-hover:scale-110 transition-transform" />
-            <span className="hidden sm:inline text-[11px] font-bold">Search</span>
-            <kbd className="px-1.5 py-0.2 rounded text-[9px] bg-[#0c1522] border border-[#35577D]/50 text-[#CBD5E1] font-mono ml-0.5">
+            <Search className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-bold">Search</span>
+            <kbd className="px-1.5 py-0.2 rounded text-[9px] bg-[#070b14] border border-[#F5C518]/25 font-mono">
               ⌘K
             </kbd>
           </button>
         </div>
 
-        {/* Desktop Navigation: 4 Clean Labeled Links */}
-        <nav className="hidden lg:flex items-center justify-end space-x-2 xl:space-x-3 ml-auto">
-          {/* 1. Universe (with BranchedMenu dropdown) */}
-          <div className="relative" ref={universeRef}>
-            <button
-              onClick={() => setIsUniverseOpen(!isUniverseOpen)}
-              onMouseEnter={() => setIsUniverseOpen(true)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all cursor-pointer ${
-                isUniverseActive || isUniverseOpen
-                  ? 'bg-[#35577D]/50 text-white border border-[#38BDF8]/60 shadow-[0_0_12px_rgba(56,189,248,0.4)]'
-                  : 'text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60'
-              }`}
-              aria-label="Universe Menu"
-            >
-              <G12MonadGold size={18} />
-              <span>Universe</span>
-              <ChevronDown className={`w-3 h-3 transition-transform ${isUniverseOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {/* Floating Branch Lines under Universe button */}
-            {isUniverseOpen && (
-              <div 
-                onMouseLeave={() => setIsUniverseOpen(false)}
-                className="absolute top-full right-0 mt-1.5 w-[270px] z-50 animate-in fade-in slide-in-from-top-1 duration-200 pointer-events-auto"
-              >
-                <BranchedMenu
-                  items={branchedMenuItems}
-                  defaultOpen={[0, 1]}
-                  defaultActive={location.pathname}
-                  onSelect={handleSelectBranchedMenu}
-                  color="#f1f5f9"
-                  accentColor="#38bdf8"
-                  lineColor="#38bdf8"
-                  width={265}
-                  rowHeight={32}
-                  indent={32}
-                  trunk={18}
-                  radius={10}
-                  lineWidth={1.75}
-                  fontSize={12}
-                  drawDuration={350}
-                  foldDuration={250}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* 2. Roadmap */}
-          <Link
-            to="/roadmap"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all ${
-              location.pathname === '/roadmap' || location.pathname === '/next'
-                ? 'bg-[#35577D]/50 text-white border border-[#38BDF8]/60 shadow-[0_0_12px_rgba(56,189,248,0.4)]'
-                : 'text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60'
-            }`}
+        {/* Zone 2: Desktop Public Navigation (Gold #F5C518 links, white hover) */}
+        <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-7" aria-label="Primary Navigation">
+          <a
+            href="/#mission"
+            onClick={handleAboutClick}
+            className={navLinkClass}
           >
-            <Ms3TriangleDown size={18} />
-            <span>Roadmap</span>
-          </Link>
-
-          {/* 3. About */}
-          <Link
-            to="/about"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all ${
-              location.pathname === '/about'
-                ? 'bg-[#35577D]/50 text-white border border-[#38BDF8]/60 shadow-[0_0_12px_rgba(56,189,248,0.4)]'
-                : 'text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60'
-            }`}
-          >
-            <G14TriangleBlack size={18} />
             <span>About</span>
+          </a>
+
+          <Link
+            to="/docs/principles"
+            className={`${navLinkClass} ${isPrinciplesActive ? 'underline decoration-[#F5C518] underline-offset-8 text-white' : ''}`}
+          >
+            <span>Principle Papers</span>
           </Link>
 
-          {/* 4. Join Circle */}
-          <Link
-            to="/join"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-semibold transition-all ${
-              location.pathname === '/join'
-                ? 'bg-[#35577D]/50 text-white border border-[#38BDF8]/60 shadow-[0_0_12px_rgba(56,189,248,0.4)]'
-                : 'text-[#CBD5E1] hover:text-white hover:bg-[#141E30]/60'
-            }`}
+          <a
+            href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
+            className={navLinkClass}
           >
-            <Ms5LinkedSquares size={18} />
-            <span>Join Circle</span>
-          </Link>
+            <span>Contact</span>
+          </a>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 rounded-full bg-[#141E30]/85 backdrop-blur-xl border border-[#35577D]/45 text-[#CBD5E1] hover:bg-[#203A43] hover:text-white transition-colors shadow-lg cursor-pointer"
-          aria-label="Toggle mobile menu"
-        >
-          {isMobileMenuOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
+        {/* Zone 3: Primary CTA + Mobile Drawer Button */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href={THE_GRID_REDIRECT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5C518] hover:bg-white text-[#070b14] font-mono text-xs font-bold uppercase tracking-wider shadow-[0_0_20px_rgba(245,197,24,0.3)] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Enter the Grid</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#0d1424]/95 border border-[#F5C518]/30 text-[#F5C518] hover:text-white hover:border-white/40 transition-colors shadow-lg cursor-pointer shrink-0"
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Dropdown Panel (Opaque Blurred Panel + Gold #F5C518 links with white hover) */}
       <div
-        className={`lg:hidden absolute top-full left-0 w-full bg-[#0F2027]/96 backdrop-blur-2xl border-b border-[#35577D]/35 shadow-2xl transition-all duration-300 ease-in-out ${
-          isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
+        className={`lg:hidden absolute top-full left-0 w-full bg-[#070b14]/98 backdrop-blur-xl border-b border-[#F5C518]/25 shadow-2xl transition-all duration-300 ease-in-out ${
+          isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3 pointer-events-none'
         }`}
       >
-        <div className="py-5 px-4 flex flex-col space-y-2 max-h-[85vh] overflow-y-auto">
-          {/* Search Command Palette Trigger */}
-          <button
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              window.dispatchEvent(new CustomEvent('mostar:open-command-palette'));
-            }}
-            className={mobilePill}
-            aria-label="Open Search Command Palette"
-          >
-            <Search className="w-3.5 h-3.5 text-[#38BDF8]" />
-            <span>Search Palette (Ctrl+K)</span>
-          </button>
-
-          {/* Home */}
-          <Link
-            to="/"
-            className={location.pathname === '/' ? mobilePillActive : mobilePill}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <Home className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span>Home</span>
-          </Link>
-
-          {/* Grouped MoStar Universe (Accordion) */}
-          <div className="rounded-2xl bg-[#141E30]/70 border border-[#35577D]/40 p-3 backdrop-blur-xl">
-            <button
-              onClick={() => setIsMobileUniverseOpen(!isMobileUniverseOpen)}
-              className="w-full flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-[#93C5FD] py-1 cursor-pointer"
-            >
-              <span className="flex items-center gap-2">
-                <Globe className="w-3.5 h-3.5" />
-                MoStar Universe
-              </span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isMobileUniverseOpen ? 'rotate-180' : ''}`} />
-            </button>
-
-            {isMobileUniverseOpen && (
-              <div className="mt-2 pt-2 border-t border-[#35577D]/30 overflow-x-auto">
-                <BranchedMenu
-                  items={branchedMenuItems}
-                  defaultOpen={[0, 1]}
-                  defaultActive={location.pathname}
-                  onSelect={handleSelectBranchedMenu}
-                  color="#cbd5e1"
-                  accentColor="#38bdf8"
-                  lineColor="#35577D"
-                  width="100%"
-                  rowHeight={36}
-                  indent={32}
-                  trunk={12}
-                  radius={8}
-                  lineWidth={1.5}
-                  fontSize={12}
-                  drawDuration={300}
-                  foldDuration={200}
-                />
-              </div>
-            )}
+        <div className="py-5 px-4 flex flex-col space-y-2.5 max-h-[80vh] overflow-y-auto">
+          {/* Mobile Language Switcher */}
+          <div className="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#0d1424]/95 border border-[#F5C518]/20 sm:hidden">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F5C518]">Language</span>
+            <div className="flex items-center gap-1">
+              {(['ibb', 'en', 'sw'] as Locale[]).map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => handleLocaleChange(lang)}
+                  className={`px-2.5 py-1 rounded-full uppercase text-[11px] font-mono font-bold cursor-pointer transition-colors ${
+                    locale === lang
+                      ? 'bg-[#F5C518]/20 text-white border border-[#F5C518]/50'
+                      : 'text-[#F5C518] hover:text-white'
+                  }`}
+                >
+                  {lang === 'ibb' ? 'IBB' : lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Mission & Vision */}
-          <Link
-            to="/about#mission"
-            className={mobilePill}
-            onClick={() => setIsMobileMenuOpen(false)}
+          <a
+            href="/#mission"
+            onClick={handleAboutClick}
+            className={mobileLinkClass}
           >
-            <Compass className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span>Mission & Vision</span>
-          </Link>
-
-          {/* Roadmap */}
-          <Link
-            to="/roadmap"
-            className={location.pathname === '/roadmap' || location.pathname === '/next' ? mobilePillActive : mobilePill}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <Navigation className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span>Roadmap</span>
-          </Link>
-
-          {/* About */}
-          <Link
-            to="/about"
-            className={location.pathname === '/about' ? mobilePillActive : mobilePill}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            <Info className="w-3.5 h-3.5 text-[#93C5FD]" />
+            <Info className="w-4 h-4 shrink-0" />
             <span>About</span>
-          </Link>
+          </a>
 
-          {/* Join */}
           <Link
-            to="/join"
-            className={location.pathname === '/join' ? mobilePillActive : mobilePill}
+            to="/docs/principles"
+            className={`${mobileLinkClass} ${isPrinciplesActive ? 'text-white border-[#F5C518]/60 bg-[#141E30]' : ''}`}
             onClick={() => setIsMobileMenuOpen(false)}
           >
-            <Users className="w-3.5 h-3.5 text-[#93C5FD]" />
-            <span>Join Circle</span>
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Principle Papers</span>
           </Link>
+
+          <a
+            href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
+            onClick={() => setIsMobileMenuOpen(false)}
+            className={mobileLinkClass}
+          >
+            <Mail className="w-4 h-4 shrink-0" />
+            <span>Contact ({PUBLIC_CONTACT_EMAIL})</span>
+          </a>
+
+          <a
+            href={THE_GRID_REDIRECT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#F5C518] hover:bg-white text-[#070b14] font-mono text-xs font-bold uppercase tracking-wider transition-colors shadow-[0_0_20px_rgba(245,197,24,0.3)]"
+          >
+            <span>Enter the Grid</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </header>

@@ -134,9 +134,9 @@ export const MoScriptsPage: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col w-full pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto font-sans">
       {/* Header Hero */}
-      <AnimatedSection animation="fadeUp" className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-[#CBD5E1] font-mono text-xs uppercase tracking-[2.5px] mb-4 shadow-sm">
-            <Terminal className="w-3.5 h-3.5 text-[#38BDF8]" />
+      <AnimatedSection animation="fadeUp" className="text-center mb-12 rounded-3xl bg-[#0a101d]/88 border border-[#35577D]/50 p-6 sm:p-8 backdrop-blur-md shadow-xl">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#141E30] to-[#35577D] border border-[#35577D]/60 text-slate-200 font-mono text-xs uppercase tracking-[2px] mb-4 shadow-sm">
+            <Terminal className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
             <span>MOIS RUNTIME SPECIFICATION · MOSCRIPTS (.MS)</span>
           </div>
 
@@ -144,7 +144,7 @@ export const MoScriptsPage: React.FC = () => {
             MoScripts <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-gradient">.ms</span>
           </h1>
 
-          <div className="my-6 flex justify-center overflow-x-auto py-1">
+          <div className="my-6 flex justify-center overflow-x-hidden py-1">
             <SplitFlapText
               words={[
                 'BOUNDED SYNTAX RUNTIME',
@@ -162,7 +162,7 @@ export const MoScriptsPage: React.FC = () => {
             />
           </div>
 
-          <p className="text-base sm:text-lg text-[#CBD5E1] max-w-3xl mx-auto leading-relaxed font-light">
+          <p className="text-base sm:text-lg text-slate-200 max-w-3xl mx-auto leading-relaxed">
             A small, bounded runtime specification for describing, recording, and reviewing governed routines within the MoStar Grid. Engineered for explicit step bounds, source citation linking, and human sign-off.
           </p>
       </AnimatedSection>

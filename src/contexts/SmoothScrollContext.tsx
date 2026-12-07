@@ -1,5 +1,9 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollToTop: (immediate?: boolean) => void;
@@ -36,28 +40,33 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
         lenisRef.current.destroy();
         lenisRef.current = null;
       }
+      ScrollTrigger.refresh();
       return;
     }
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
-    let rafId = 0;
 
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    const onScroll = () => {
+      ScrollTrigger.update();
     };
+    lenis.on('scroll', onScroll);
 
-    rafId = requestAnimationFrame(raf);
+    const tickerFn = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tickerFn);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tickerFn);
+      lenis.off('scroll', onScroll);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -69,6 +78,7 @@ export const SmoothScrollProvider: React.FC<{ children: React.ReactNode }> = ({ 
         lenisRef.current.scrollTo(0, { immediate });
       }
       window.scrollTo({ top: 0, left: 0, behavior: immediate ? 'auto' : 'smooth' });
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     },
     []
   );
